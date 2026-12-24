@@ -1,6 +1,6 @@
 ---
 name: patternlint
-description: Check code against the user's own design patterns with the deterministic patternlint tool - file structure, file names, thread tags, arrows between files, controller/gateway levels, DFA + DAG pipelines, effects only in post, no many-to-many. Use when the user types /patternlint, asks to "lint check" the architecture or design pattern, asks which files are or can be threaded, or after writing or moving files in a project that has a patternlint.toml.
+description: Check code against its design pattern with the deterministic patternlint tool - file structure, file names, thread tags, arrows between files, controller/gateway levels, DFA + DAG pipelines, effects only in post, no many-to-many. Use when the user types /patternlint, asks to "lint check" the architecture or design pattern, asks which files are or can be threaded, or after writing or moving files in a project that has a patternlint.toml.
 ---
 
 # patternlint

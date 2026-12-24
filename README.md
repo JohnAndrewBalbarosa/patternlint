@@ -21,7 +21,11 @@ patternlint explain dag/flow-cycle  why a rule exists and how to fix it
 | `controller-gateway` | `cg/*` | main controller -> sub-controllers -> their own sub-gateway -> main gateway. One level at a time, only mains cross. |
 | `dfa-dag` | `dag/*` | `main` is a state machine, every state is one DAG (`pre -> nodes -> post`), only `post` lets something out. |
 
-`common/*` rules (names, thread tags, cycles, many-to-many) hold for both.
+`common/*` rules hold for both: names, thread tags, cycles, many-to-many, and shortcuts (A calls B, B calls C, and A also
+calls C). When two parts of a `dfa-dag` project really must talk directly, put a mediator between them in `mediators/`,
+with the reason on top: `direct: a <-> b: why`.
+
+`docs/index.html` shows every rule as a drawing you can click (text in Taglish). `examples/` has one project per pattern.
 
 ## Thread tags
 
@@ -53,13 +57,18 @@ In an old project, run `patternlint check --save-baseline` once. After that only
 
 ## Install
 
+You need Python 3.11+, Linux or macOS, and Claude Code if you want the hooks. To use only the linter, skip this and run
+`bin/patternlint`. The installer adds a link in `~/.local/bin`, a skill, and three hooks in Claude's `settings.json`.
+
 ```
+git clone https://github.com/JohnAndrewBalbarosa/patternlint && cd patternlint
 ./install.sh        checks the package, sets it up, reads it back, then lets Claude try it once
 ./uninstall.sh      takes it out again
 ```
 
 It finds Claude's folder by itself: `CLAUDE_CONFIG_DIR` in `.env` (see `.env.example`), then in the environment, then
-`~/.claude`. If anything is wrong it changes nothing. Your first `settings.json` is kept as `settings.json.bak-patternlint`.
+`~/.claude`. If the check before setup fails, nothing is changed. If a check after it
+fails, the files stay and it says which line failed; `./uninstall.sh` takes them out. Your first `settings.json` is kept as `settings.json.bak-patternlint`.
 The try-out starts Claude Haiku for one small edit; `./install.sh --no-claude-test` skips it.
 
 ## Pictures are required
@@ -83,3 +92,12 @@ Only names and dates are compared, so it knows that a plan exists, not that it i
 3. its name in `pipelines/scanning/post.py`, its rules in `config/rules/<prefix>.toml`
 
 patternlint follows the `dfa-dag` pattern itself: `patternlint check` in this folder must stay at 0 errors.
+Tests: `python3 -m unittest discover -s tests`.
+
+## Limits
+
+- Rust and TypeScript are read by their brackets and imports, not by a compiler. Macros can hide things.
+- `common/shortcut` finds a lot in code that was not written for these patterns. Start with a baseline there.
+- Tested on Linux with Python 3.13 only. The Rust example shows the shape and was never compiled.
+
+MIT license, see `LICENSE`.

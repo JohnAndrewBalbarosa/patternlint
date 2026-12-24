@@ -12,7 +12,7 @@ The tool decides, not you. Run it, report what it says, and never call code clea
    `patternlint explain <rule>` gives the reason and the fix.
 2. No `patternlint.toml` yet: the tool picks the pattern from the folder names. If it asks which pattern, look at the
    code and ask the user; write the file only when they agree.
-   - `controller-gateway`: main controller -> sub-controllers -> own sub-gateway -> main gateway. Only mains cross, no mediator.
+   - `controller-gateway`: main_controller -> its sub-controllers, main_gateway -> its sub-gateways, and one crossing: main_controller -> main_gateway. Subs return data up to their own main and never cross. No mediator.
    - `dfa-dag`: main is a state machine, each state is a DAG `pre -> nodes -> post`, effects only in `post`, direct
      links only through `mediators/<job>_mediator`.
 3. Group the report by rule, most serious first, in the user's language, with file:line. Say what the smallest fix is.

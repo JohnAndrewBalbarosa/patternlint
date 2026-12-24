@@ -45,7 +45,6 @@ class Unit:
     transitions: tuple[tuple[str, str, str], ...] = ()   # from, outcome, to
     catch_alls: tuple[int, ...] = ()
     job_writes: tuple[tuple[str, int], ...] = ()
-    name_sets: tuple[tuple[str, tuple[str, ...]], ...] = ()   # NAME = frozenset({"a", "b"})
     rust_mods: tuple[tuple[str, str, int], ...] = ()     # full module, #[path] file, line
     allows: tuple[tuple[int, str], ...] = ()             # line, rule allowed there
     flow: Flow | None = None

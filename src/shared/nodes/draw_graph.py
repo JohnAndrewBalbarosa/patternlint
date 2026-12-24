@@ -116,40 +116,44 @@ def draw_machine(units, config, y: float) -> tuple[list[str], float, float]:
     return out, width, y - top
 
 
+def draw_tree(owners: list[str], top: str, door: tuple[float, float], x: float, y: float, side: int, kind) -> list[str]:
+    """The groups of one main in a column beside it. side -1: left of the main, 1: right. Deeper groups step away from it."""
+    place = {o: (x + side * max(o.count("/") - 1, 0) * 26, y + i * 46) for i, o in enumerate(owners)}
+    near = 0 if side > 0 else 210                               # the edge of a box that looks at the main
+    lines, boxes = [], []
+    for owner, (left, row) in place.items():
+        above = owner.rsplit("/", 1)[0]
+        if above in place:
+            px, py = place[above]
+            lines.append(f'<path class="{kind(above, owner)}" d="M{px + near + side * 12:.0f} {py + 34:.0f}V{row + 17:.0f}H{left + near - side:.0f}">'
+                         f"<title>{escape(above)} -> {escape(owner)}</title></path>")
+        else:
+            lines.append(curve(door, (left + near - side, row + 17), kind(top, owner), f"{top} -> {owner}"))
+        boxes.append(box(left, row, 210, owner.split("/", 1)[-1], "gateway" if side > 0 else "", tip=owner))
+    return lines + boxes
+
+
 def draw_cascade(units, config, y: float) -> tuple[list[str], float, float]:
     project = gateway_project(units, config)
     calls = real_calls(units, project)
     kind = lambda a, b: "e" if (a, b) in calls else "e x"          # dashed: the folders promise it, the code does not call it
-    top_in, top_out = config["controller-gateway"]["main_controller"], config["controller-gateway"]["main_gateway"]
-    names = project.settings
+    top_in, top_out = project.settings["main_controller"], project.settings["main_gateway"]
     owners = {side: sorted({p.owner for p in project.places.values() if p.side == side}) for side in ("controller", "gateway")}
-    tall = max(len(owners["controller"]), len(owners["gateway"]), 1) * 46
-    middle = y + 20 + tall / 2 - 17
     if not owners["controller"] and not owners["gateway"]:
         return [f'<text class="h" x="20" y="{y:.0f}">No controllers or gateways yet</text>'], 0, 20
-    out = [f'<text class="h" x="20" y="{y:.0f}">One door in, one door out</text>'
-           f'<text class="s n" x="305" y="{y:.0f}">Solid: this call is in the code. Dashed: only the folder names say so, no call was found.</text>']
-    left = {o: (270 + max(o.count("/") - 1, 0) * 26, y + 20 + i * 46) for i, o in enumerate(owners["controller"])}
-    right, taken = {}, set()
-    for owner in owners["gateway"]:
-        pair = owner.replace(names["sub_gateways"], names["sub_controllers"], 1)
-        row = left[pair][1] if pair in left else y + 20 + next(i for i in range(999) if y + 20 + i * 46 not in taken | {p[1] for p in left.values()}) * 46
-        taken.add(row)
-        right[owner] = (640, row)
-        if pair in left:
-            out.append(curve((left[pair][0] + 210, row + 17), (639, row + 17), kind(pair, owner), f"{pair} -> {owner}"))
-        out.append(curve((850, row + 17), (929, middle + 17), kind(owner, top_out), f"{owner} -> {top_out}"))
-        tall = max(tall, row - y + 26)
-    for owner, (x, row) in left.items():
-        if owner.count("/") < 2 or owner.rsplit("/", 1)[0] not in left:
-            out.append(curve((190, middle + 17), (x - 1, row + 17), kind(top_in, owner), f"{top_in} -> {owner}"))
-        else:
-            px, py = left[owner.rsplit("/", 1)[0]]
-            out.append(f'<path class="{kind(owner.rsplit("/", 1)[0], owner)}" d="M{px + 12:.0f} {py + 34:.0f}V{row + 17:.0f}H{x - 1:.0f}"/>')
-    out += [box(20, middle, 170, names["main_controller"], "state"), box(930, middle, 170, names["main_gateway"], "gateway")]
-    out += [box(x, row, 210, o.split("/", 1)[-1], tip=o) for o, (x, row) in left.items()]
-    out += [box(x, row, 210, o.split("/", 1)[-1], "gateway", tip=o) for o, (x, row) in right.items()]
-    return out, 1130, tall + 70
+    tall = max(len(owners["controller"]), len(owners["gateway"])) * 46
+    start, middle = y + 20, y + 20 + tall / 2 - 23
+    rows = lambda side: start + (tall - len(owners[side]) * 46) / 2
+    deep = {side: max([o.count("/") - 1 for o in names if "/" in o] or [0]) * 26 for side, names in owners.items()}
+    left = 20 + deep["controller"]
+    first, second = left + 210 + 90, left + 210 + 90 + 170 + 110
+    out = [f'<text class="h" x="20" y="{y:.0f}">Only the two mains are connected</text>'
+           f'<text class="s n" x="400" y="{y:.0f}">Solid: this call is in the code. Dashed: only the folder names say so, no call was found.</text>']
+    out += draw_tree(owners["controller"], top_in, (first, middle + 17), left, rows("controller"), -1, kind)
+    out += draw_tree(owners["gateway"], top_out, (second + 170, middle + 17), second + 260, rows("gateway"), 1, kind)
+    out += [curve((first + 170, middle + 17), (second - 1, middle + 17), kind(top_in, top_out), f"{top_in} -> {top_out}"),
+            box(first, middle, 170, top_in, "state"), box(second, middle, 170, top_out, "gateway")]
+    return out, max(second + 260 + 210 + deep["gateway"] + 20, 900), tall + 50
 
 
 def draw_files(units, config: dict, findings: tuple[Finding, ...], y: float) -> tuple[list[str], float, float]:

@@ -1,8 +1,6 @@
-"""The data the images may touch."""
-from main_gateway.main import open_data
-
-DATA = frozenset({"captions"})
+"""One level deeper: the captions of the images."""
+from data_sources.disk import read_json
 
 
-def load(name: str):
-    return open_data(name, DATA)
+def read_captions() -> dict[str, str]:
+    return read_json("captions")

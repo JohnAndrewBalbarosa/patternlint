@@ -18,7 +18,7 @@ patternlint explain dag/flow-cycle  why a rule exists and how to fix it
 
 | Pattern | Rules | Shape |
 |---|---|---|
-| `controller-gateway` | `cg/*` | main controller -> sub-controllers -> their own sub-gateway -> main gateway. One level at a time, only mains cross. |
+| `controller-gateway` | `cg/*` | `main_controller` calls its sub-controllers, `main_gateway` calls its sub-gateways, and only the two mains are connected. One level at a time; results go back up as return values. |
 | `dfa-dag` | `dag/*` | `main` is a state machine, every state is one DAG (`pre -> nodes -> post`), only `post` lets something out. |
 
 `common/*` rules hold for both: names, thread tags, cycles, many-to-many, and shortcuts (A calls B, B calls C, and A also

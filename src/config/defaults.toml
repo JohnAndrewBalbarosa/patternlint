@@ -10,7 +10,7 @@ vendors = [
 ]
 
 # Files made to be used by many. Everything else must stay one-to-one, one-to-many or many-to-one.
-hubs = ["shared/*", "*/shared/*", "ports/*", "machine/*", "main_gateway/*", "settings.*", "*/__init__.py"]
+hubs = ["shared/*", "*/shared/*", "ports/*", "machine/*", "data_sources/*", "settings.*", "*/__init__.py"]
 
 [visuals]
 folder = "docs/visuals"      # graph.svg, graph.puml and index.html are drawn here; plan.* is yours
@@ -39,6 +39,6 @@ sub_controllers = "sub_controllers"
 main_gateway = "main_gateway"
 sub_gateways = "sub_gateways"
 shared = ["shared"]
-sources = ["data_sources", "adapters"]     # only the main gateway may open these
+sources = ["data_sources", "adapters"]     # only the gateway side may open these
 entries = ["main", "__main__", "cli", "app", "server"]
 entry_function = ""                        # empty: the name most sub-controllers already use

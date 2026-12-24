@@ -11,8 +11,8 @@ from pathlib import Path
 
 CG = {
     "main.py": "from main_controller.main import run\n\n\ndef start():\n    return run()\n",
-    "main_controller/main.py": "from sub_controllers.content.main import run as content\nfrom sub_controllers.forms.main import run as forms\n\n\ndef run():\n    return content(), forms()\n",
-    "main_gateway/main.py": "from data_sources.disk import store\n\n\ndef open_data(name):\n    return store(name)\n",
+    "main_controller/main.py": "from sub_controllers.content.main import run as content\nfrom sub_controllers.forms.main import run as forms\nfrom main_gateway.main import run as send\n\n\ndef run():\n    return send(content(1), forms(1))\n",
+    "main_gateway/main.py": "from sub_gateways.content.main import run as content\nfrom sub_gateways.forms.main import run as forms\n\n\ndef run(x, y):\n    return content(x), forms(y)\n",
     "data_sources/disk.py": "def store(name):\n    return name\n",
     "layout_lib/place_boxes.py": "def place_boxes(x):\n    return x\n",
     "text_lib/wrap_lines.py": "def wrap_lines(x):\n    return x\n",
@@ -21,12 +21,12 @@ CG = {
 for _group, _cut, _pack, _save, _send in (("content", "cut_text", "pack_text", "save_text", "send_text"),
                                           ("forms", "cut_fields", "pack_fields", "save_form", "send_form")):
     CG |= {
-        f"sub_controllers/{_group}/main.py": f"from sub_controllers.{_group}.{_cut} import {_cut}\nfrom sub_controllers.{_group}.{_pack} import {_pack}\nfrom sub_gateways.{_group}.main import run as send\n\n\ndef run():\n    return send({_pack}({_cut}(1)))\n",
+        f"sub_controllers/{_group}/main.py": f"from sub_controllers.{_group}.{_cut} import {_cut}\nfrom sub_controllers.{_group}.{_pack} import {_pack}\n\n\ndef run(x):\n    return {_pack}({_cut}(x))\n",
         f"sub_controllers/{_group}/{_cut}.py": f"def {_cut}(x):\n    return x\n",
         f"sub_controllers/{_group}/{_pack}.py": f"def {_pack}(x):\n    return x\n",
-        f"sub_gateways/{_group}/main.py": f"from main_gateway.main import open_data\nfrom sub_gateways.{_group}.{_save} import {_save}\nfrom sub_gateways.{_group}.{_send} import {_send}\n\n\ndef run(x):\n    return {_send}({_save}(open_data(x)))\n",
+        f"sub_gateways/{_group}/main.py": f"from sub_gateways.{_group}.{_save} import {_save}\nfrom sub_gateways.{_group}.{_send} import {_send}\n\n\ndef run(x):\n    return {_send}({_save}(x))\n",
         f"sub_gateways/{_group}/{_save}.py": f"def {_save}(x):\n    return x\n",
-        f"sub_gateways/{_group}/{_send}.py": f"def {_send}(x):\n    return x\n",
+        f"sub_gateways/{_group}/{_send}.py": f"from data_sources.disk import store\n\n\ndef {_send}(x):\n    return store(x)\n",
     }
 
 DAG = {
@@ -54,7 +54,6 @@ REASON = "# direct: fit_text <-> resize_image: the image shrinks until the text 
 MEDIATOR = "from shared.nodes.fit_text import fit_text\nfrom shared.nodes.resize_image import resize_image\n\n\ndef page_fit_mediator(page):\n    while not fit_text(page):\n        page = resize_image(page)\n    return page\n"
 SIDES = {"shared/nodes/fit_text.py": "def fit_text(x):\n    return True\n",
          "shared/nodes/resize_image.py": "def resize_image(x):\n    return x\n"}
-CORE = "sub_controllers/content/pack_text.py"
 DRAFT = "pipelines/drafting/"
 
 
@@ -65,11 +64,11 @@ def plus(files: dict, path: str, first: str = "", last: str = "") -> dict:
 # name of the drawing: (base project, changed files, rule that must fire or None when it must be clean)
 CASES = {
     "cg clean": (CG, {}, None),
-    "cg core-to-core": (CG, plus(CG, CORE, "from sub_gateways.content.save_text import save_text\n"), "cg/core-to-core"),
-    "cg skip-level": (CG, plus(CG, "main_controller/main.py", "from sub_controllers.content.cut_text import cut_text\n"), "cg/skip-level"),
-    "cg wrong-gateway": (CG, plus(CG, "sub_controllers/content/main.py", "from sub_gateways.forms.main import run as other\n"), "cg/wrong-gateway"),
+    "cg core-to-core": (CG, plus(CG, "sub_controllers/forms/pack_fields.py", "from sub_gateways.forms.save_form import save_form\n"), "cg/core-to-core"),
+    "cg skip-level": (CG, plus(CG, "main_controller/main.py", "from sub_controllers.content.pack_text import pack_text\n"), "cg/skip-level"),
+    "cg sub-crosses": (CG, plus(CG, "sub_controllers/content/main.py", "from sub_gateways.content.main import run as send\n"), "cg/sub-crosses"),
     "cg cross-group": (CG, plus(CG, "sub_controllers/content/main.py", "from sub_controllers.forms.main import run as other\n"), "cg/cross-group"),
-    "cg upward-import": (CG, plus(CG, "sub_controllers/content/cut_text.py", "from main_controller.main import run\n"), "cg/upward-import"),
+    "cg upward-import": (CG, plus(CG, "sub_controllers/content/pack_text.py", "from main_controller.main import run\n"), "cg/upward-import"),
     "cg library-cross": (CG, plus(CG, "layout_lib/place_boxes.py", "from text_lib.wrap_lines import wrap_lines\n"), "cg/library-cross"),
     "cg controller-acts": (CG, plus(CG, "sub_controllers/forms/pack_fields.py", "", "\n\ndef keep(path, x):\n    path.write_text(x)\n"), "cg/controller-acts"),
     "dag clean": (DAG, {}, None),

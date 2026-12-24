@@ -110,21 +110,24 @@ CASES = {
         ("cg-py", {"main_gateway/main.py": None}, {"main_gateway/open_log.py": "def open_log():\n    pass\n"}), ("cg-rs", {"main_controller/main.rs": None}, {})],
     "cg/sub-no-main": [
         ("cg-py", {"sub_controllers/pages/main.py": None}, {"sub_controllers/pages/parts/cut_more.py": ""}), ("cg-rs", {"sub_gateways/pages/main.rs": None, "sub_gateways/pages/load_all.rs": ""}, {})],
-    "cg/no-pair": [
-        ("cg-py", {"sub_gateways/pages/main.py": None}, FORMS), ("cg-rs", {"sub_controllers/mails/main.rs": None}, {})],
     "cg/skip-level": [
         ("cg-py", more(CG_PY, "main_controller/main.py", "from sub_controllers.pages.cut_pages import cut_pages\n"), {}),
-        ("cg-py", more(CG_PY, "sub_controllers/pages/main.py", "from main_gateway.main import open_data\n"), {}),
-        ("cg-rs", {"main_controller/main.rs": "pub fn run() { crate::sub_gateways::pages::main::load(); }\n"}, {"main_controller/main.rs": "pub fn run() { crate::main_gateway::main::open_data(\"x\"); }\n"})],
+        ("cg-py", more(CG_PY, "main_gateway/main.py", "from sub_gateways.pages.read_all import read_all\n") | {"sub_gateways/pages/read_all.py": "def read_all(): pass\n"},
+         {"sub_gateways/pages/read_all.py": "def read_all(): pass\n"} | more(CG_PY, "sub_gateways/pages/main.py", "from sub_gateways.pages.read_all import read_all\n")),
+        ("cg-rs", {"main_controller/main.rs": "pub fn run() { crate::sub_controllers::pages::cut_pages::cut_pages(String::new()); }\n"}, {})],
     "cg/upward-import": [
         ("cg-py", {"sub_controllers/pages/cut_pages.py": "from main_controller.main import run\n"}, {"sub_controllers/pages/cut_pages.py": "from shared.clean_text import clean_text\n"}),
+        ("cg-py", more(CG_PY, "sub_gateways/pages/main.py", "from main_gateway.main import open_data\n"), {}),
         ("cg-rs", {"sub_controllers/pages/cut_pages.rs": "use crate::main_controller::main::run;\n"}, {})],
     "cg/cross-group": [
         ("cg-py", more(CG_PY, "sub_controllers/pages/main.py", "from sub_controllers.mails.main import run as other\n"), more(CG_PY, "sub_controllers/pages/main.py", "from text_lib.wrap_lines import wrap_lines\n")),
         ("cg-rs", {"sub_controllers/mails/main.rs": "pub fn run() { super::super::pages::main::run(); }\n"}, {})],
-    "cg/wrong-gateway": [
-        ("cg-py", swap(CG_PY, "sub_controllers/pages/main.py", "sub_gateways.pages", "sub_gateways.mails"), {}),
-        ("cg-rs", {"sub_controllers/mails/main.rs": "use crate::sub_gateways::pages::main::load;\n"}, {})],
+    "cg/sub-crosses": [
+        ("cg-py", more(CG_PY, "sub_controllers/pages/main.py", "from sub_gateways.pages.main import load\n"), {}),
+        ("cg-py", more(CG_PY, "sub_controllers/pages/main.py", "from main_gateway.main import open_data\n"), {}),
+        ("cg-py", more(CG_PY, "main_controller/main.py", "from sub_gateways.pages.main import load\n"), {}),
+        ("cg-rs", {"sub_controllers/mails/main.rs": "use crate::sub_gateways::mails::main::load;\n"}, {}),
+        ("cg-rs", {"main_controller/main.rs": "pub fn run() { crate::sub_gateways::pages::main::load(); }\n"}, {"main_controller/main.rs": "pub fn run() { crate::main_gateway::main::open_data(\"x\"); }\n"})],
     "cg/gateway-calls-controller": [
         ("cg-py", more(CG_PY, "sub_gateways/pages/main.py", "from sub_controllers.pages.cut_pages import cut_pages\n"), more(CG_PY, "sub_gateways/pages/main.py", "from shared.clean_text import clean_text\n")),
         ("cg-rs", {"main_gateway/main.rs": "use crate::main_controller::main::run;\n"}, {})],
@@ -140,10 +143,9 @@ CASES = {
         ("cg-rs", {"sub_controllers/pages/cut_pages.rs": 'pub fn cut_pages() { std::fs::write("a", "b").unwrap(); }\n'}, {"sub_controllers/pages/cut_pages.rs": 'pub fn cut_pages() { let a = "fs::write"; }\n'})],
     "cg/connection-outside-gateway": [
         ("cg-py", {"text_lib/wrap_lines.py": "import sqlite3\n"}, more(CG_PY, "main_gateway/main.py", "import sqlite3\n")),
+        ("cg-py", {"sub_controllers/pages/cut_pages.py": "import data_sources.disk\n"}, more(CG_PY, "sub_gateways/pages/main.py", "import sqlite3\n")),
         ("cg-py", {"text_lib/wrap_lines.py": "import sqlite3\n"}, {"text_lib/wrap_lines.py": "from typing import TYPE_CHECKING\nif TYPE_CHECKING:\n    import sqlite3\n"}),
         ("cg-rs", {"text_lib/wrap.rs": "use rusqlite::Connection;\n"}, {"text_lib/wrap.rs": "use rusqlite_like::Connection;\n"})],
-    "cg/data-name-unknown": [
-        ("cg-py", swap(CG_PY, "sub_gateways/pages/main.py", "{'pages'}", "{'pagez'}"), swap(CG_PY, "sub_gateways/pages/main.py", "{'pages'}", "{'pages', 'forms'}"))],
     "cg/entry-name": [
         ("cg-py", FORMS | swap(FORMS, "sub_controllers/forms/main.py", "def run", "def start"), FORMS)],
     "cg/core-to-core": [

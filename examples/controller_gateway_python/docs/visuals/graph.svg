@@ -1,52 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 576" width="1670" height="576"><style>svg{background:#101418}text{font:13px system-ui,sans-serif;fill:#e9eef1;text-anchor:middle}.h{font-size:18px;font-weight:700;fill:#58c4dd;text-anchor:start}.s{font-size:11px;fill:#a3b1bb}.b{fill:#1d2932;stroke:#536573;stroke-width:1.4}.post,.gateway{stroke:#ff9f68}.pre{stroke:#83c167}.state{stroke:#f4d35e}.f{fill:#182027;stroke:#33414c}.bad .b,.b.bad{stroke:#ff6b6b;stroke-width:2.4}.e{fill:none;stroke:#8296a3;stroke-width:1.4;marker-end:url(#a)}.r{fill:none;stroke:#ff6b6b;stroke-width:2.2;marker-end:url(#r)}.s.n,.n{text-anchor:start}.x{stroke-dasharray:3 5;opacity:.75}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#8296a3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#ff6b6b"/></marker></defs>
-<text class="h" x="20" y="40">One door in, one door out</text><text class="s n" x="305" y="40">Solid: this call is in the code. Dashed: only the folder names say so, no call was found.</text>
-<path class="e" d="M480 77C560 77 560 77 639 77"><title>sub_controllers/articles -&gt; sub_gateways/articles</title></path>
-<path class="e" d="M850 77C890 77 890 129 929 129"><title>sub_gateways/articles -&gt; main_gateway</title></path>
-<path class="e" d="M506 123C572 123 572 123 639 123"><title>sub_controllers/articles/images -&gt; sub_gateways/articles/images</title></path>
-<path class="e" d="M850 123C890 123 890 129 929 129"><title>sub_gateways/articles/images -&gt; main_gateway</title></path>
-<path class="e" d="M480 169C560 169 560 169 639 169"><title>sub_controllers/readers -&gt; sub_gateways/readers</title></path>
-<path class="e" d="M850 169C890 169 890 129 929 129"><title>sub_gateways/readers -&gt; main_gateway</title></path>
-<path class="e" d="M190 129C230 129 230 77 269 77"><title>main_controller -&gt; sub_controllers/articles</title></path>
-<path class="e" d="M282 94V123H295"/>
-<path class="e" d="M190 129C230 129 230 169 269 169"><title>main_controller -&gt; sub_controllers/readers</title></path>
-<g><rect class="b state" x="20" y="112" width="170" height="34" rx="7"/><text x="105" y="134">main_controller</text></g>
-<g><rect class="b gateway" x="930" y="112" width="170" height="34" rx="7"/><text x="1015" y="134">main_gateway</text></g>
-<g><title>sub_controllers/articles</title><rect class="b " x="270" y="60" width="210" height="34" rx="7"/><text x="375" y="82">articles</text></g>
-<g><title>sub_controllers/articles/images</title><rect class="b " x="296" y="106" width="210" height="34" rx="7"/><text x="401" y="128">articles/images</text></g>
-<g><title>sub_controllers/readers</title><rect class="b " x="270" y="152" width="210" height="34" rx="7"/><text x="375" y="174">readers</text></g>
-<g><title>sub_gateways/articles</title><rect class="b gateway" x="640" y="60" width="210" height="34" rx="7"/><text x="745" y="82">articles</text></g>
-<g><title>sub_gateways/articles/images</title><rect class="b gateway" x="640" y="106" width="210" height="34" rx="7"/><text x="745" y="128">articles/images</text></g>
-<g><title>sub_gateways/readers</title><rect class="b gateway" x="640" y="152" width="210" height="34" rx="7"/><text x="745" y="174">readers</text></g>
-<text class="h" x="20" y="268">Files</text><text class="s n" x="75" y="268">Red breaks a rule, point at it to see why. Arrows into folders made to be shared are left out.</text>
-<path class="e" d="M250 308C300 308 300 396 349 396"><title>. -&gt; main_controller</title></path>
-<path class="e" d="M580 396C630 396 630 308 679 308"><title>main_controller -&gt; sub_controllers/articles</title></path>
-<path class="e" d="M580 396C630 396 630 452 679 452"><title>main_controller -&gt; sub_controllers/readers</title></path>
-<path class="e" d="M250 396C300 396 300 308 349 308"><title>main_gateway -&gt; data_sources</title></path>
-<path class="e" d="M910 308C960 308 960 308 1009 308"><title>sub_controllers/articles -&gt; sub_controllers/articles/images</title></path>
-<path class="e" d="M910 308C960 308 960 396 1009 396"><title>sub_controllers/articles -&gt; sub_gateways/articles</title></path>
-<path class="e" d="M1240 308C1290 308 1290 308 1339 308"><title>sub_controllers/articles/images -&gt; sub_gateways/articles/images</title></path>
-<path class="e" d="M910 452C960 452 960 484 1009 484"><title>sub_controllers/readers -&gt; sub_gateways/readers</title></path>
-<rect class="b f" x="20" y="292" width="230" height="66" rx="10"/><text class="n" x="30" y="312">top level/</text>
-<g><title>main.py</title><rect class="b " x="28" y="322" width="214" height="24" rx="7"/><text x="135" y="338">main.py</text></g>
-<rect class="b f" x="20" y="380" width="230" height="66" rx="10"/><text class="n" x="30" y="400">main_gateway/</text>
-<g><title>main_gateway/main.py</title><rect class="b " x="28" y="410" width="214" height="24" rx="7"/><text x="135" y="426">main.py</text></g>
-<rect class="b f" x="350" y="292" width="230" height="66" rx="10"/><text class="n" x="360" y="312">data_sources/</text>
-<g><title>data_sources/disk.py</title><rect class="b " x="358" y="322" width="214" height="24" rx="7"/><text x="465" y="338">disk.py</text></g>
-<rect class="b f" x="350" y="380" width="230" height="66" rx="10"/><text class="n" x="360" y="400">main_controller/</text>
-<g><title>main_controller/main.py</title><rect class="b " x="358" y="410" width="214" height="24" rx="7"/><text x="465" y="426">main.py</text></g>
-<rect class="b f" x="680" y="292" width="230" height="122" rx="10"/><text class="n" x="690" y="312">sub_controllers/articles/</text>
-<g><title>sub_controllers/articles/cut_text.py</title><rect class="b " x="688" y="322" width="214" height="24" rx="7"/><text x="795" y="338">cut_text.py</text></g>
-<g><title>sub_controllers/articles/main.py</title><rect class="b " x="688" y="350" width="214" height="24" rx="7"/><text x="795" y="366">main.py</text></g>
-<g><title>sub_controllers/articles/pack_page.py</title><rect class="b " x="688" y="378" width="214" height="24" rx="7"/><text x="795" y="394">pack_page.py</text></g>
-<rect class="b f" x="680" y="436" width="230" height="94" rx="10"/><text class="n" x="690" y="456">sub_controllers/readers/</text>
-<g><title>sub_controllers/readers/main.py</title><rect class="b " x="688" y="466" width="214" height="24" rx="7"/><text x="795" y="482">main.py</text></g>
-<g><title>sub_controllers/readers/pack_letter.py</title><rect class="b " x="688" y="494" width="214" height="24" rx="7"/><text x="795" y="510">pack_letter.py</text></g>
-<rect class="b f" x="1010" y="292" width="230" height="66" rx="10"/><text class="n" x="1020" y="312" textLength="210" lengthAdjust="spacingAndGlyphs">sub_controllers/articles/images/</text>
-<g><title>sub_controllers/articles/images/main.py</title><rect class="b " x="1018" y="322" width="214" height="24" rx="7"/><text x="1125" y="338">main.py</text></g>
-<rect class="b f" x="1010" y="380" width="230" height="66" rx="10"/><text class="n" x="1020" y="400">sub_gateways/articles/</text>
-<g><title>sub_gateways/articles/main.py</title><rect class="b " x="1018" y="410" width="214" height="24" rx="7"/><text x="1125" y="426">main.py</text></g>
-<rect class="b f" x="1010" y="468" width="230" height="66" rx="10"/><text class="n" x="1020" y="488">sub_gateways/readers/</text>
-<g><title>sub_gateways/readers/main.py</title><rect class="b " x="1018" y="498" width="214" height="24" rx="7"/><text x="1125" y="514">main.py</text></g>
-<rect class="b f" x="1340" y="292" width="230" height="66" rx="10"/><text class="n" x="1350" y="312" textLength="210" lengthAdjust="spacingAndGlyphs">sub_gateways/articles/images/</text>
-<g><title>sub_gateways/articles/images/main.py</title><rect class="b " x="1348" y="322" width="214" height="24" rx="7"/><text x="1455" y="338">main.py</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 640" width="1670" height="640"><style>svg{background:#101418}text{font:13px system-ui,sans-serif;fill:#e9eef1;text-anchor:middle}.h{font-size:18px;font-weight:700;fill:#58c4dd;text-anchor:start}.s{font-size:11px;fill:#a3b1bb}.b{fill:#1d2932;stroke:#536573;stroke-width:1.4}.post,.gateway{stroke:#ff9f68}.pre{stroke:#83c167}.state{stroke:#f4d35e}.f{fill:#182027;stroke:#33414c}.bad .b,.b.bad{stroke:#ff6b6b;stroke-width:2.4}.e{fill:none;stroke:#8296a3;stroke-width:1.4;marker-end:url(#a)}.r{fill:none;stroke:#ff6b6b;stroke-width:2.2;marker-end:url(#r)}.s.n,.n{text-anchor:start}.x{stroke-dasharray:3 5;opacity:.75}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#8296a3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#ff6b6b"/></marker></defs>
+<text class="h" x="20" y="40">Only the two mains are connected</text><text class="s n" x="400" y="40">Solid: this call is in the code. Dashed: only the folder names say so, no call was found.</text>
+<path class="e" d="M346 123C302 123 302 77 257 77"><title>main_controller -&gt; sub_controllers/articles</title></path>
+<path class="e" d="M244 94V123H231"><title>sub_controllers/articles -> sub_controllers/articles/images</title></path>
+<path class="e" d="M346 123C302 123 302 169 257 169"><title>main_controller -&gt; sub_controllers/readers</title></path>
+<g><title>sub_controllers/articles</title><rect class="b " x="46" y="60" width="210" height="34" rx="7"/><text x="151" y="82">articles</text></g>
+<g><title>sub_controllers/articles/images</title><rect class="b " x="20" y="106" width="210" height="34" rx="7"/><text x="125" y="128">articles/images</text></g>
+<g><title>sub_controllers/readers</title><rect class="b " x="46" y="152" width="210" height="34" rx="7"/><text x="151" y="174">readers</text></g>
+<path class="e" d="M796 123C840 123 840 77 885 77"><title>main_gateway -&gt; sub_gateways/articles</title></path>
+<path class="e" d="M898 94V123H911"><title>sub_gateways/articles -> sub_gateways/articles/images</title></path>
+<path class="e" d="M796 123C840 123 840 169 885 169"><title>main_gateway -&gt; sub_gateways/readers</title></path>
+<g><title>sub_gateways/articles</title><rect class="b gateway" x="886" y="60" width="210" height="34" rx="7"/><text x="991" y="82">articles</text></g>
+<g><title>sub_gateways/articles/images</title><rect class="b gateway" x="912" y="106" width="210" height="34" rx="7"/><text x="1017" y="128">articles/images</text></g>
+<g><title>sub_gateways/readers</title><rect class="b gateway" x="886" y="152" width="210" height="34" rx="7"/><text x="991" y="174">readers</text></g>
+<path class="e" d="M516 123C570 123 570 123 625 123"><title>main_controller -&gt; main_gateway</title></path>
+<g><rect class="b state" x="346" y="106" width="170" height="34" rx="7"/><text x="431" y="128">main_controller</text></g>
+<g><rect class="b gateway" x="626" y="106" width="170" height="34" rx="7"/><text x="711" y="128">main_gateway</text></g>
+<text class="h" x="20" y="248">Files</text><text class="s n" x="75" y="248">Red breaks a rule, point at it to see why. Arrows into folders made to be shared are left out.</text>
+<path class="e" d="M250 288C300 288 300 288 349 288"><title>. -&gt; main_controller</title></path>
+<path class="e" d="M580 288C630 288 630 288 679 288"><title>main_controller -&gt; main_gateway</title></path>
+<path class="e" d="M580 288C630 288 630 376 679 376"><title>main_controller -&gt; sub_controllers/articles</title></path>
+<path class="e" d="M580 288C630 288 630 520 679 520"><title>main_controller -&gt; sub_controllers/readers</title></path>
+<path class="e" d="M910 288C960 288 960 376 1009 376"><title>main_gateway -&gt; sub_gateways/articles</title></path>
+<path class="e" d="M910 288C960 288 960 464 1009 464"><title>main_gateway -&gt; sub_gateways/readers</title></path>
+<path class="e" d="M910 376C960 376 960 288 1009 288"><title>sub_controllers/articles -&gt; sub_controllers/articles/images</title></path>
+<path class="e" d="M1240 376C1290 376 1290 288 1339 288"><title>sub_gateways/articles -&gt; sub_gateways/articles/images</title></path>
+<rect class="b f" x="20" y="272" width="230" height="66" rx="10"/><text class="n" x="30" y="292">top level/</text>
+<g><title>main.py</title><rect class="b " x="28" y="302" width="214" height="24" rx="7"/><text x="135" y="318">main.py</text></g>
+<rect class="b f" x="20" y="360" width="230" height="66" rx="10"/><text class="n" x="30" y="380">data_sources/</text>
+<g><title>data_sources/disk.py</title><rect class="b " x="28" y="390" width="214" height="24" rx="7"/><text x="135" y="406">disk.py</text></g>
+<rect class="b f" x="350" y="272" width="230" height="66" rx="10"/><text class="n" x="360" y="292">main_controller/</text>
+<g><title>main_controller/main.py</title><rect class="b " x="358" y="302" width="214" height="24" rx="7"/><text x="465" y="318">main.py</text></g>
+<rect class="b f" x="680" y="272" width="230" height="66" rx="10"/><text class="n" x="690" y="292">main_gateway/</text>
+<g><title>main_gateway/main.py</title><rect class="b " x="688" y="302" width="214" height="24" rx="7"/><text x="795" y="318">main.py</text></g>
+<rect class="b f" x="680" y="360" width="230" height="122" rx="10"/><text class="n" x="690" y="380">sub_controllers/articles/</text>
+<g><title>sub_controllers/articles/cut_text.py</title><rect class="b " x="688" y="390" width="214" height="24" rx="7"/><text x="795" y="406">cut_text.py</text></g>
+<g><title>sub_controllers/articles/main.py</title><rect class="b " x="688" y="418" width="214" height="24" rx="7"/><text x="795" y="434">main.py</text></g>
+<g><title>sub_controllers/articles/pack_page.py</title><rect class="b " x="688" y="446" width="214" height="24" rx="7"/><text x="795" y="462">pack_page.py</text></g>
+<rect class="b f" x="680" y="504" width="230" height="94" rx="10"/><text class="n" x="690" y="524">sub_controllers/readers/</text>
+<g><title>sub_controllers/readers/main.py</title><rect class="b " x="688" y="534" width="214" height="24" rx="7"/><text x="795" y="550">main.py</text></g>
+<g><title>sub_controllers/readers/pack_letter.py</title><rect class="b " x="688" y="562" width="214" height="24" rx="7"/><text x="795" y="578">pack_letter.py</text></g>
+<rect class="b f" x="1010" y="272" width="230" height="66" rx="10"/><text class="n" x="1020" y="292" textLength="210" lengthAdjust="spacingAndGlyphs">sub_controllers/articles/images/</text>
+<g><title>sub_controllers/articles/images/main.py</title><rect class="b " x="1018" y="302" width="214" height="24" rx="7"/><text x="1125" y="318">main.py</text></g>
+<rect class="b f" x="1010" y="360" width="230" height="66" rx="10"/><text class="n" x="1020" y="380">sub_gateways/articles/</text>
+<g><title>sub_gateways/articles/main.py</title><rect class="b " x="1018" y="390" width="214" height="24" rx="7"/><text x="1125" y="406">main.py</text></g>
+<rect class="b f" x="1010" y="448" width="230" height="66" rx="10"/><text class="n" x="1020" y="468">sub_gateways/readers/</text>
+<g><title>sub_gateways/readers/main.py</title><rect class="b " x="1018" y="478" width="214" height="24" rx="7"/><text x="1125" y="494">main.py</text></g>
+<rect class="b f" x="1340" y="272" width="230" height="66" rx="10"/><text class="n" x="1350" y="292" textLength="210" lengthAdjust="spacingAndGlyphs">sub_gateways/articles/images/</text>
+<g><title>sub_gateways/articles/images/main.py</title><rect class="b " x="1348" y="302" width="214" height="24" rx="7"/><text x="1455" y="318">main.py</text></g>
 </svg>

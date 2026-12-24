@@ -1,4 +1,4 @@
-"""Both ends exist, every group has a main, and groups come in pairs."""
+"""Both ends exist and every group has a main."""
 from machine.job import Finding
 from shared.nodes.gateway_project import GatewayProject
 
@@ -13,10 +13,8 @@ def check_doors(project: GatewayProject) -> list[Finding]:
     for path, place in project.places.items():
         if place.side in groups:
             groups[place.side].setdefault(place.group, []).append((path, place))
-    for side, other, top in (("controller", "gateway", settings["sub_gateways"]), ("gateway", "controller", settings["sub_controllers"])):
-        for group, files in groups[side].items():
+    for side in groups.values():
+        for group, files in side.items():
             if not any(place.is_main for _, place in files):
                 found.append(Finding("cg/sub-no-main", files[0][0], 1, f"group {group} has no main"))
-            if group not in groups[other]:
-                found.append(Finding("cg/no-pair", files[0][0], 1, f"{top}/{group} does not exist"))
     return found

@@ -106,15 +106,6 @@ def unsafe_facts(tree) -> list[tuple[str, int]]:
     return sorted(set(facts), key=lambda fact: (fact[1], fact[0]))
 
 
-def constant_strings(node) -> tuple[str, ...] | None:
-    if isinstance(node, ast.Call) and dotted(node.func) in ("frozenset", "set") and node.args:
-        node = node.args[0]
-    if isinstance(node, (ast.Set, ast.Tuple, ast.List)) and node.elts \
-            and all(isinstance(e, ast.Constant) and isinstance(e.value, str) for e in node.elts):
-        return tuple(e.value for e in node.elts)
-    return None
-
-
 def case_transitions(case) -> list[tuple[str, str, str]]:
     """case (State.A, Outcome.X | Outcome.Y): return State.B"""
     pair = case.pattern.patterns if isinstance(case.pattern, ast.MatchSequence) else []
@@ -220,8 +211,6 @@ def parse_python(path: str, text: str, modules: dict[str, str]) -> tuple[Unit, d
         imports=tuple(imports),
         unsafe=tuple(unsafe_facts(tree)),
         job_writes=job_writes(tree.every),
-        name_sets=tuple((n.targets[0].id, strings) for n in tree.body if isinstance(n, ast.Assign)
-                        and isinstance(n.targets[0], ast.Name) and (strings := constant_strings(n.value))),
         **read_python_calls(tree.every),
         **machine_facts(tree),
     ), dict(bodies=bodies, decisions=decisions, names=names)

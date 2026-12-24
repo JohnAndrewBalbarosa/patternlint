@@ -67,9 +67,12 @@ def gateway_flow(units, config, as_json) -> str:
     calls = real_calls(units, project)
     if as_json:
         return json.dumps(sides | {"calls": sorted(calls)}, indent=1)
-    text = [project.settings["main_controller"] + "     (-> is a call in the code, .. is only promised by the folder names)"]
-    for owner in sides["controller"]:
-        pair = owner.replace(project.settings["sub_controllers"], project.settings["sub_gateways"], 1)
-        text.append("  " * owner.count("/") + owner.rsplit("/", 1)[-1] + (f"  {'->' if (owner, pair) in calls else '..'}  {pair}"
-                                                                         if pair in sides["gateway"] else ""))
+    top_in, top_out = project.settings["main_controller"], project.settings["main_gateway"]
+    mark = lambda a, b: "->" if (a, b) in calls else ".."
+    text = [f"{top_in}  {mark(top_in, top_out)}  {top_out}     (-> is a call in the code, .. is only promised by the folder names)"]
+    for side, top in (("controller", top_in), ("gateway", top_out)):
+        text += ["", top]
+        for owner in sides[side]:
+            above = owner.rsplit("/", 1)[0]
+            text.append("  " * owner.count("/") + f"{mark(above if above in sides[side] else top, owner)}  {owner.rsplit('/', 1)[-1]}")
     return "\n".join(text)

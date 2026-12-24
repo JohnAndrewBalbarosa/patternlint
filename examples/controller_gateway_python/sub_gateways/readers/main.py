@@ -1,12 +1,10 @@
-"""The data the readers group may touch."""
-from main_gateway.main import open_data, write_data
-
-DATA = frozenset({"readers", "letters"})
+"""Everything that is read or written for the readers."""
+from data_sources.disk import read_json, write_json
 
 
-def load(name: str):
-    return open_data(name, DATA)
+def load_readers() -> list[dict]:
+    return read_json("readers")
 
 
-def save(name: str, content) -> None:
-    write_data(name, content, DATA)
+def save_letters(letters: dict[str, str]) -> None:
+    write_json("letters", letters)

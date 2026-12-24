@@ -1,4 +1,4 @@
-"""Every group opens the same way, and sub-gateways only list data the main gateway has."""
+"""Every sub-controller opens the same way."""
 from collections import Counter
 
 from machine.job import Finding
@@ -15,10 +15,4 @@ def check_entries(project: GatewayProject) -> list[Finding]:
     if wanted:
         found += [Finding("cg/entry-name", unit.path, 1, f"has no {wanted}(), the others do") for unit in mains
                   if wanted not in {name for name, _ in unit.functions}]
-    known = {s for path, place in project.places.items() if place.side == "main-gateway"
-             for name, strings in by_path[path].name_sets if name == "DATA_NAMES" for s in strings}
-    for path, place in project.places.items():
-        if known and place.side == "gateway":
-            found += [Finding("cg/data-name-unknown", path, 1, f"'{s}' is not in the main gateway")
-                      for name, strings in by_path[path].name_sets if name == "DATA" for s in strings if s not in known]
     return found

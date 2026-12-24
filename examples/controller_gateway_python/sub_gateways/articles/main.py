@@ -1,12 +1,15 @@
-"""The data the articles group may touch."""
-from main_gateway.main import open_data, write_data
-
-DATA = frozenset({"articles", "page"})
-
-
-def load(name: str):
-    return open_data(name, DATA)
+"""Everything that is read or written for the articles. The main gateway picks it up from here."""
+from data_sources.disk import read_json, write_json
+from sub_gateways.articles.images.main import read_captions
 
 
-def save(name: str, content) -> None:
-    write_data(name, content, DATA)
+def load_articles() -> list[dict]:
+    return read_json("articles")
+
+
+def load_captions() -> dict[str, str]:
+    return read_captions()
+
+
+def save_page(page: str) -> None:
+    write_json("page", page)

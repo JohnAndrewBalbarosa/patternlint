@@ -1,19 +1,14 @@
-"""The one door out: every read and write passes here, and only by a name on the list."""
-from data_sources.disk import read_json, write_json
+"""The one door out: collects what the sub-gateways offer, and nothing else can be loaded or saved."""
+from sub_gateways.articles.main import load_articles, load_captions, save_page
+from sub_gateways.readers.main import load_readers, save_letters
 
-DATA_NAMES = frozenset({"articles", "captions", "readers", "page", "letters"})
-
-
-def check_name(name: str, allowed: frozenset[str]) -> None:
-    if name not in DATA_NAMES or name not in allowed:
-        raise PermissionError(f"this group may not touch {name}")
+LOAD = {"articles": load_articles, "captions": load_captions, "readers": load_readers}
+SAVE = {"page": save_page, "letters": save_letters}
 
 
-def open_data(name: str, allowed: frozenset[str]):
-    check_name(name, allowed)
-    return read_json(name)
+def load(name: str):
+    return LOAD[name]()
 
 
-def write_data(name: str, content, allowed: frozenset[str]) -> None:
-    check_name(name, allowed)
-    write_json(name, content)
+def save(name: str, content) -> None:
+    SAVE[name](content)

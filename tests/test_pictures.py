@@ -31,8 +31,7 @@ class Picture(unittest.TestCase):
 
 class Drawing(Picture):
     def test_well_formed(self):
-        odd = {"mail_lib/a.py": "import data_sources.disk\n", "sub_controllers/notes.py": "", "sub_gateways/more.py": "", "text_lib/<b>&'.py": "",
-               "sub_gateways/pages/main.py": CG_PY["sub_gateways/pages/main.py"].replace("{'pages'}", "{'a\\x08<b>'}")}
+        odd = {"mail_lib/a.py": "import data_sources.disk\n", "sub_controllers/notes.py": "", "sub_gateways/more.py": "", "text_lib/<b>&'.py": ""}
         for name, files in (("dag", DAG), ("rust", DAG_RS), ("ts", DAG_TS), ("cg", CG), ("odd", CG | odd), ("bare", {"patternlint.toml": CG_TOML, "a.py": ""})):
             with self.subTest(name), tempfile.TemporaryDirectory() as folder:
                 write(folder, files)
@@ -117,10 +116,13 @@ class SolidArrows(Picture):
                 self.assertEqual(self.pages(files), wanted)
                 (self.folder / "sub_controllers/__init__.py").unlink(missing_ok=True)
 
-    def test_controller_to_gateway(self):
-        svg = self.draw(CG | {"sub_controllers/pages/main.py": "def run(): pass\n"})
-        self.assertEqual(self.arrow(svg, "sub_controllers/pages", "sub_gateways/pages"), "e x")
-        self.assertEqual(self.arrow(svg, "sub_controllers/mails", "sub_gateways/mails"), "e")
+    def test_only_the_mains_are_joined(self):
+        svg = self.draw(CG)
+        self.assertEqual(self.arrow(svg, "main_controller", "main_gateway"), "e")
+        self.assertEqual(self.arrow(svg, "main_gateway", "sub_gateways/pages"), "e")
+        self.assertNotRegex(svg, "<title>sub_controllers/\\w+ -&gt; sub_gateways")
+        svg = self.draw(CG | {"main_controller/main.py": "def run(): pass\n"})
+        self.assertEqual(self.arrow(svg, "main_controller", "main_gateway"), "e x")
 
 
 class Visual(Picture):

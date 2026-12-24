@@ -236,19 +236,19 @@ export async function receiving(job: Job, ports: Ports): Promise<{ job: Job }> {
 
 def controller(group: str) -> dict[str, str]:
     return {
-        f"sub_controllers/{group}/main.py": f"from sub_controllers.{group}.cut_{group} import cut_{group}\nfrom sub_gateways.{group}.main import load\n\n\n"
-                                            f"def run():\n    return cut_{group}(load())\n",
+        f"sub_controllers/{group}/main.py": f"from sub_controllers.{group}.cut_{group} import cut_{group}\n\n\ndef run(text):\n    return cut_{group}(text)\n",
         f"sub_controllers/{group}/cut_{group}.py": f"def cut_{group}(text):\n    return text[:9]\n",
-        f"sub_gateways/{group}/main.py": f"from main_gateway.main import open_data\n\nDATA = frozenset({{'{group}'}})\n\n\ndef load():\n    return open_data('{group}')\n",
+        f"sub_gateways/{group}/main.py": f"from data_sources.disk import read\n\n\ndef load():\n    return read('{group}')\n",
     }
 
 
 CG_PY = {
     "patternlint.toml": CG_TOML,
     "main.py": "from main_controller.main import run\n\nrun()\n",
-    "main_controller/main.py": "from sub_controllers.pages.main import run as run_pages\nfrom sub_controllers.mails.main import run as run_mails\n\n\n"
-                               "def run():\n    return run_pages(), run_mails()\n",
-    "main_gateway/main.py": "from data_sources.disk import read\n\nDATA_NAMES = frozenset({'pages', 'mails', 'forms'})\n\n\ndef open_data(name):\n    return read(name)\n",
+    "main_controller/main.py": "from main_gateway.main import open_data\nfrom sub_controllers.pages.main import run as run_pages\nfrom sub_controllers.mails.main import run as run_mails\n\n\n"
+                               "def run():\n    return run_pages(open_data('pages')), run_mails(open_data('mails'))\n",
+    "main_gateway/main.py": "from sub_gateways.mails.main import load as load_mails\nfrom sub_gateways.pages.main import load as load_pages\n\n"
+                            "LOAD = {'pages': load_pages, 'mails': load_mails}\n\n\ndef open_data(name):\n    return LOAD[name]()\n",
     "data_sources/disk.py": "def read(name):\n    return open(name).read()\n",
     "text_lib/wrap_lines.py": "def wrap_lines(text):\n    return text\n",
     "layout_lib/place_boxes.py": "def place_boxes(boxes):\n    return boxes\n",
@@ -261,13 +261,14 @@ MODS = "mod main_controller { pub mod main; }\nmod main_gateway { pub mod main; 
 CG_RS = {
     "patternlint.toml": CG_TOML,
     "main.rs": MODS + "fn main() { main_controller::main::run(); }\n",
-    "main_controller/main.rs": "use crate::sub_controllers::{mails, pages};\n\npub fn run() { pages::main::run(); mails::main::run(); }\n",
-    "main_gateway/main.rs": "pub fn open_data(name: &str) -> String { std::fs::read_to_string(name).unwrap() }\n",
-    "sub_controllers/pages/main.rs": "use crate::sub_controllers::pages::cut_pages::cut_pages;\nuse crate::sub_gateways::pages::main::load;\n\npub fn run() -> String { cut_pages(load()) }\n",
+    "main_controller/main.rs": "use crate::main_gateway::main::open_data;\nuse crate::sub_controllers::{mails, pages};\n\n"
+                               "pub fn run() { pages::main::run(open_data(\"pages\")); mails::main::run(open_data(\"mails\")); }\n",
+    "main_gateway/main.rs": "use crate::sub_gateways::{mails, pages};\n\npub fn open_data(name: &str) -> String { if name == \"pages\" { pages::main::load() } else { mails::main::load() } }\n",
+    "sub_controllers/pages/main.rs": "use crate::sub_controllers::pages::cut_pages::cut_pages;\n\npub fn run(text: String) -> String { cut_pages(text) }\n",
     "sub_controllers/pages/cut_pages.rs": "pub fn cut_pages(text: String) -> String { text }\n",
-    "sub_controllers/mails/main.rs": "use crate::sub_gateways::mails::main::load;\n\npub fn run() -> String { load() }\n",
-    "sub_gateways/pages/main.rs": 'use crate::main_gateway::main::open_data;\n\npub fn load() -> String { open_data("pages") }\n',
-    "sub_gateways/mails/main.rs": 'use crate::main_gateway::main::open_data;\n\npub fn load() -> String { open_data("mails") }\n',
+    "sub_controllers/mails/main.rs": "pub fn run(text: String) -> String { text }\n",
+    "sub_gateways/pages/main.rs": 'pub fn load() -> String { std::fs::read_to_string("pages").unwrap() }\n',
+    "sub_gateways/mails/main.rs": 'pub fn load() -> String { std::fs::read_to_string("mails").unwrap() }\n',
 }
 BASES = {"dag-py": DAG_PY, "dag-rs": DAG_RS, "dag-ts": DAG_TS, "cg-py": CG_PY, "cg-rs": CG_RS}
 

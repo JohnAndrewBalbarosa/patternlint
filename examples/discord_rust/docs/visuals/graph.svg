@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2472 4256" width="2472" height="4256"><style>svg{background:#101418}text{font:13px system-ui,sans-serif;fill:#e9eef1;text-anchor:middle}.h{font-size:18px;font-weight:700;fill:#58c4dd;text-anchor:start}.s{font-size:11px;fill:#a3b1bb}.b{fill:#1d2932;stroke:#536573;stroke-width:1.4}.post,.gateway{stroke:#ff9f68}.pre{stroke:#83c167}.state{stroke:#f4d35e}.f{fill:#182027;stroke:#33414c}.bad .b,.b.bad{stroke:#ff6b6b;stroke-width:2.4}.e{fill:none;stroke:#8296a3;stroke-width:1.4;marker-end:url(#a)}.r{fill:none;stroke:#ff6b6b;stroke-width:2.2;marker-end:url(#r)}.s.n,.n{text-anchor:start}.x{stroke-dasharray:3 5;opacity:.75}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#8296a3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#ff6b6b"/></marker></defs>
+<text class="h" x="20" y="40">The machine: loops only here</text>
+<path class="e" stroke-dasharray="5 4" d="M1408 132H1417V222H1421V118H1409"><title>Sending -&gt; Sending Retry</title></path>
+<path class="e" d="M192 125C258 125 258 125 323 125"><title>Receiving -&gt; Drafting Announce</title></path>
+<path class="e" d="M192 125C258 125 258 173 323 173"><title>Receiving -&gt; Summarizing Tick</title></path>
+<path class="e" d="M192 125C258 125 258 77 323 77"><title>Receiving -&gt; Understanding Mention</title></path>
+<path class="e" d="M496 125C562 125 562 125 627 125"><title>Drafting -&gt; Reviewing Ready</title></path>
+<path class="e" d="M800 125C866 125 866 125 931 125"><title>Reviewing -&gt; Waiting Asked</title></path>
+<path class="e" d="M1104 125C1170 125 1170 125 1235 125"><title>Waiting -&gt; Sending Approved</title></path>
+<path class="e" d="M1408 125C1474 125 1474 125 1539 125"><title>Sending -&gt; Escalating GaveUp</title></path>
+<path class="e" d="M1712 125C1778 125 1778 125 1843 125"><title>Escalating -&gt; Recording Notified, Failed</title></path>
+<path class="e" d="M2016 125C2082 125 2082 125 2147 125"><title>Recording -&gt; Done Saved, Failed</title></path>
+<path class="e" stroke-dasharray="5 4" d="M1104 132H1117V240H513V118H497"><title>Waiting -&gt; Drafting Edit</title></path>
+<path class="e" d="M1408 132H1425V258H1818V132H1843"><title>Sending -&gt; Recording Sent</title></path>
+<path class="e" d="M496 180H517V276H1206V132H1235"><title>Summarizing -&gt; Sending Ready</title></path>
+<path class="e" d="M496 84H521V294H1202V132H1235"><title>Understanding -&gt; Sending Answer</title></path>
+<path class="e" d="M800 132H805V312H1526V132H1539"><title>Reviewing -&gt; Escalating Failed</title></path>
+<path class="e" d="M1104 132H1113V330H1826V132H1843"><title>Waiting -&gt; Recording Rejected, Expired</title></path>
+<path class="e" d="M496 132H509V348H1518V132H1539"><title>Drafting -&gt; Escalating Failed</title></path>
+<path class="e" d="M496 180H513V366H1514V132H1539"><title>Summarizing -&gt; Escalating Failed</title></path>
+<path class="e" d="M496 84H517V384H1510V132H1539"><title>Understanding -&gt; Escalating NeedOwner, Failed</title></path>
+<path class="e" d="M192 132H217V402H1506V132H1539"><title>Receiving -&gt; Escalating Failed</title></path>
+<path class="e" d="M192 132H197V420H2134V132H2147"><title>Receiving -&gt; Done Ignore</title></path>
+<g><title>Receiving</title><rect class="b state" x="20" y="108" width="172" height="34" rx="7"/><text x="106" y="130">Receiving</text></g>
+<g><title>Understanding</title><rect class="b state" x="324" y="60" width="172" height="34" rx="7"/><text x="410" y="82">Understanding</text></g>
+<g><title>Drafting</title><rect class="b state" x="324" y="108" width="172" height="34" rx="7"/><text x="410" y="130">Drafting</text></g>
+<g><title>Summarizing</title><rect class="b state" x="324" y="156" width="172" height="34" rx="7"/><text x="410" y="178">Summarizing</text></g>
+<g><title>Reviewing</title><rect class="b state" x="628" y="108" width="172" height="34" rx="7"/><text x="714" y="130">Reviewing</text></g>
+<g><title>Waiting</title><rect class="b state" x="932" y="108" width="172" height="34" rx="7"/><text x="1018" y="130">Waiting</text></g>
+<g><title>Sending</title><rect class="b state" x="1236" y="108" width="172" height="34" rx="7"/><text x="1322" y="130">Sending</text></g>
+<g><title>Escalating</title><rect class="b state" x="1540" y="108" width="172" height="34" rx="7"/><text x="1626" y="130">Escalating</text></g>
+<g><title>Recording</title><rect class="b state" x="1844" y="108" width="172" height="34" rx="7"/><text x="1930" y="130">Recording</text></g>
+<g><title>Done</title><rect class="b state" x="2148" y="108" width="172" height="34" rx="7"/><text x="2234" y="130">Done</text></g>
+<text class="s" x="1419" y="218">Retry</text>
+<text class="s" x="258" y="120">Announce</text>
+<text class="s" x="258" y="144">Tick</text>
+<text class="s" x="258" y="96">Mention</text>
+<text class="s" x="562" y="120">Ready</text>
+<text class="s" x="866" y="120">Asked</text>
+<text class="s" x="1170" y="120">Approved</text>
+<text class="s" x="1474" y="120">GaveUp</text>
+<text class="s" x="1778" y="120">Notified, Failed</text>
+<text class="s" x="2082" y="120">Saved, Failed</text>
+<text class="s" x="815" y="236">Edit</text>
+<text class="s" x="1622" y="254">Sent</text>
+<text class="s" x="862" y="272">Ready</text>
+<text class="s" x="862" y="290">Answer</text>
+<text class="s" x="1166" y="308">Failed</text>
+<text class="s" x="1470" y="326">Rejected, Expired</text>
+<text class="s" x="1014" y="344">Failed</text>
+<text class="s" x="1014" y="362">Failed</text>
+<text class="s" x="1014" y="380">NeedOwner, Failed</text>
+<text class="s" x="862" y="398">Failed</text>
+<text class="s" x="1166" y="416">Ignore</text>
+<text class="h" x="20" y="470">Drafting</text>
+<path class="e" d="M192 525C224 525 224 549 255 549"><title>pre -&gt; load_past </title></path>
+<path class="e" d="M192 525C224 525 224 501 255 501"><title>pre -&gt; load_persona </title></path>
+<path class="e" d="M428 549C460 549 460 525 491 525"><title>load_past -&gt; ask_ai </title></path>
+<path class="e" d="M428 501C460 501 460 525 491 525"><title>load_persona -&gt; ask_ai </title></path>
+<path class="e" d="M664 525C696 525 696 525 727 525"><title>ask_ai -&gt; check_draft </title></path>
+<path class="e" d="M900 525C932 525 932 525 963 525"><title>check_draft -&gt; post </title></path>
+<g><title>pipelines/drafting/pre.rs</title><rect class="b pre" x="20" y="508" width="172" height="34" rx="7"/><text x="106" y="530">pre</text></g>
+<g><title>pipelines/drafting/load_persona.rs</title><rect class="b node" x="256" y="484" width="172" height="34" rx="7"/><text x="342" y="506">load_persona</text></g>
+<g><title>pipelines/drafting/load_past.rs</title><rect class="b node" x="256" y="532" width="172" height="34" rx="7"/><text x="342" y="554">load_past</text></g>
+<g><title>shared/nodes/ask_ai.rs</title><rect class="b shared-node" x="492" y="508" width="172" height="34" rx="7"/><text x="578" y="530">ask_ai</text></g>
+<g><title>pipelines/drafting/check_draft.rs</title><rect class="b node" x="728" y="508" width="172" height="34" rx="7"/><text x="814" y="530">check_draft</text></g>
+<g><title>pipelines/drafting/post.rs</title><rect class="b post" x="964" y="508" width="172" height="34" rx="7"/><text x="1050" y="530">post</text></g>
+<text class="h" x="20" y="622">Escalating</text>
+<path class="e" d="M192 701C224 701 224 701 255 701"><title>pre -&gt; build_link </title></path>
+<path class="e" d="M192 701C224 701 224 749 255 749"><title>pre -&gt; build_notice </title></path>
+<path class="e" d="M192 701C224 701 224 653 255 653"><title>pre -&gt; build_summary </title></path>
+<path class="e" d="M428 701C460 701 460 701 491 701"><title>build_link -&gt; post </title></path>
+<path class="e" d="M428 749C460 749 460 701 491 701"><title>build_notice -&gt; post </title></path>
+<path class="e" d="M428 653C460 653 460 701 491 701"><title>build_summary -&gt; post </title></path>
+<g><title>pipelines/escalating/pre.rs</title><rect class="b pre" x="20" y="684" width="172" height="34" rx="7"/><text x="106" y="706">pre</text></g>
+<g><title>pipelines/escalating/build_summary.rs</title><rect class="b node" x="256" y="636" width="172" height="34" rx="7"/><text x="342" y="658">build_summary</text></g>
+<g><title>pipelines/escalating/build_link.rs</title><rect class="b node" x="256" y="684" width="172" height="34" rx="7"/><text x="342" y="706">build_link</text></g>
+<g><title>pipelines/escalating/build_notice.rs</title><rect class="b node" x="256" y="732" width="172" height="34" rx="7"/><text x="342" y="754">build_notice</text></g>
+<g><title>pipelines/escalating/post.rs</title><rect class="b post" x="492" y="684" width="172" height="34" rx="7"/><text x="578" y="706">post</text></g>
+<text class="h" x="20" y="822">Receiving</text>
+<path class="e" d="M192 901C224 901 224 901 255 901"><title>pre -&gt; check_author.threadsafe </title></path>
+<path class="e" d="M192 901C224 901 224 853 255 853"><title>pre -&gt; check_channel </title></path>
+<path class="e" d="M192 901C224 901 224 949 255 949"><title>pre -&gt; load_status </title></path>
+<path class="e" d="M428 901C460 901 460 901 491 901"><title>check_author.threadsafe -&gt; pick_route </title></path>
+<path class="e" d="M428 853C460 853 460 901 491 901"><title>check_channel -&gt; pick_route </title></path>
+<path class="e" d="M428 949C460 949 460 901 491 901"><title>load_status -&gt; pick_route </title></path>
+<path class="e" d="M664 901C696 901 696 901 727 901"><title>pick_route -&gt; post </title></path>
+<g><title>pipelines/receiving/pre.rs</title><rect class="b pre" x="20" y="884" width="172" height="34" rx="7"/><text x="106" y="906">pre</text></g>
+<g><title>pipelines/receiving/check_channel.rs</title><rect class="b node" x="256" y="836" width="172" height="34" rx="7"/><text x="342" y="858">check_channel</text></g>
+<g><title>pipelines/receiving/check_author.threadsafe.rs</title><rect class="b node" x="256" y="884" width="172" height="34" rx="7"/><text x="342" y="906" textLength="160" lengthAdjust="spacingAndGlyphs">check_author.threadsafe</text></g>
+<g><title>pipelines/receiving/load_status.rs</title><rect class="b node" x="256" y="932" width="172" height="34" rx="7"/><text x="342" y="954">load_status</text></g>
+<g><title>pipelines/receiving/pick_route.rs</title><rect class="b node" x="492" y="884" width="172" height="34" rx="7"/><text x="578" y="906">pick_route</text></g>
+<g><title>pipelines/receiving/post.rs</title><rect class="b post" x="728" y="884" width="172" height="34" rx="7"/><text x="814" y="906">post</text></g>
+<text class="h" x="20" y="1022">Recording</text>
+<path class="e" d="M192 1101C224 1101 224 1053 255 1053"><title>pre -&gt; build_decision </title></path>
+<path class="e" d="M192 1101C224 1101 224 1101 255 1101"><title>pre -&gt; build_stats </title></path>
+<path class="e" d="M192 1101C224 1101 224 1149 255 1149"><title>pre -&gt; find_expired </title></path>
+<path class="e" d="M428 1053C460 1053 460 1101 491 1101"><title>build_decision -&gt; post </title></path>
+<path class="e" d="M428 1101C460 1101 460 1101 491 1101"><title>build_stats -&gt; post </title></path>
+<path class="e" d="M428 1149C460 1149 460 1101 491 1101"><title>find_expired -&gt; post </title></path>
+<g><title>pipelines/recording/pre.rs</title><rect class="b pre" x="20" y="1084" width="172" height="34" rx="7"/><text x="106" y="1106">pre</text></g>
+<g><title>pipelines/recording/build_decision.rs</title><rect class="b node" x="256" y="1036" width="172" height="34" rx="7"/><text x="342" y="1058">build_decision</text></g>
+<g><title>pipelines/recording/build_stats.rs</title><rect class="b node" x="256" y="1084" width="172" height="34" rx="7"/><text x="342" y="1106">build_stats</text></g>
+<g><title>pipelines/recording/find_expired.rs</title><rect class="b node" x="256" y="1132" width="172" height="34" rx="7"/><text x="342" y="1154">find_expired</text></g>
+<g><title>pipelines/recording/post.rs</title><rect class="b post" x="492" y="1084" width="172" height="34" rx="7"/><text x="578" y="1106">post</text></g>
+<text class="h" x="20" y="1222">Reviewing</text>
+<path class="e" d="M192 1277C224 1277 224 1301 255 1301"><title>pre -&gt; build_buttons </title></path>
+<path class="e" d="M192 1277C224 1277 224 1253 255 1253"><title>pre -&gt; build_preview </title></path>
+<path class="e" d="M428 1301C460 1301 460 1277 491 1277"><title>build_buttons -&gt; post </title></path>
+<path class="e" d="M428 1253C460 1253 460 1277 491 1277"><title>build_preview -&gt; post </title></path>
+<g><title>pipelines/reviewing/pre.rs</title><rect class="b pre" x="20" y="1260" width="172" height="34" rx="7"/><text x="106" y="1282">pre</text></g>
+<g><title>pipelines/reviewing/build_preview.rs</title><rect class="b node" x="256" y="1236" width="172" height="34" rx="7"/><text x="342" y="1258">build_preview</text></g>
+<g><title>pipelines/reviewing/build_buttons.rs</title><rect class="b node" x="256" y="1284" width="172" height="34" rx="7"/><text x="342" y="1306">build_buttons</text></g>
+<g><title>pipelines/reviewing/post.rs</title><rect class="b post" x="492" y="1260" width="172" height="34" rx="7"/><text x="578" y="1282">post</text></g>
+<text class="h" x="20" y="1374">Sending</text>
+<path class="e" d="M192 1429C224 1429 224 1405 255 1405"><title>pre -&gt; check_target </title></path>
+<path class="e" d="M192 1429C224 1429 224 1453 255 1453"><title>pre -&gt; strip_pings </title></path>
+<path class="e" d="M428 1453C460 1453 460 1429 491 1429"><title>strip_pings -&gt; split_text </title></path>
+<path class="e" d="M664 1429C696 1429 696 1429 727 1429"><title>split_text -&gt; post </title></path>
+<path class="e" d="M428 1412H437V1502H710V1436H727"><title>check_target -&gt; post </title></path>
+<g><title>pipelines/sending/pre.rs</title><rect class="b pre" x="20" y="1412" width="172" height="34" rx="7"/><text x="106" y="1434">pre</text></g>
+<g><title>pipelines/sending/check_target.rs</title><rect class="b node" x="256" y="1388" width="172" height="34" rx="7"/><text x="342" y="1410">check_target</text></g>
+<g><title>pipelines/sending/strip_pings.rs</title><rect class="b node" x="256" y="1436" width="172" height="34" rx="7"/><text x="342" y="1458">strip_pings</text></g>
+<g><title>pipelines/sending/split_text.rs</title><rect class="b node" x="492" y="1412" width="172" height="34" rx="7"/><text x="578" y="1434">split_text</text></g>
+<g><title>pipelines/sending/post.rs</title><rect class="b post" x="728" y="1412" width="172" height="34" rx="7"/><text x="814" y="1434">post</text></g>
+<text class="h" x="20" y="1544">Summarizing</text>
+<path class="e" d="M192 1599C224 1599 224 1575 255 1575"><title>pre -&gt; load_messages </title></path>
+<path class="e" d="M192 1599C224 1599 224 1623 255 1623"><title>pre -&gt; load_stats </title></path>
+<path class="e" d="M428 1575C460 1575 460 1599 491 1599"><title>load_messages -&gt; group_topics </title></path>
+<path class="e" d="M664 1599C696 1599 696 1599 727 1599"><title>group_topics -&gt; ask_ai </title></path>
+<path class="e" d="M900 1599C932 1599 932 1599 963 1599"><title>ask_ai -&gt; post </title></path>
+<path class="e" d="M428 1630H437V1672H710V1606H727"><title>load_stats -&gt; ask_ai </title></path>
+<g><title>pipelines/summarizing/pre.rs</title><rect class="b pre" x="20" y="1582" width="172" height="34" rx="7"/><text x="106" y="1604">pre</text></g>
+<g><title>pipelines/summarizing/load_messages.rs</title><rect class="b node" x="256" y="1558" width="172" height="34" rx="7"/><text x="342" y="1580">load_messages</text></g>
+<g><title>pipelines/summarizing/load_stats.rs</title><rect class="b node" x="256" y="1606" width="172" height="34" rx="7"/><text x="342" y="1628">load_stats</text></g>
+<g><title>pipelines/summarizing/group_topics.rs</title><rect class="b node" x="492" y="1582" width="172" height="34" rx="7"/><text x="578" y="1604">group_topics</text></g>
+<g><title>shared/nodes/ask_ai.rs</title><rect class="b shared-node" x="728" y="1582" width="172" height="34" rx="7"/><text x="814" y="1604">ask_ai</text></g>
+<g><title>pipelines/summarizing/post.rs</title><rect class="b post" x="964" y="1582" width="172" height="34" rx="7"/><text x="1050" y="1604">post</text></g>
+<text class="h" x="20" y="1714">Understanding</text>
+<path class="e" d="M192 1793C224 1793 224 1841 255 1841"><title>pre -&gt; find_sensitive </title></path>
+<path class="e" d="M192 1793C224 1793 224 1745 255 1745"><title>pre -&gt; load_context </title></path>
+<path class="e" d="M192 1793C224 1793 224 1793 255 1793"><title>pre -&gt; load_persona </title></path>
+<path class="e" d="M428 1745C460 1745 460 1793 491 1793"><title>load_context -&gt; ask_ai </title></path>
+<path class="e" d="M428 1793C460 1793 460 1793 491 1793"><title>load_persona -&gt; ask_ai </title></path>
+<path class="e" d="M664 1793C696 1793 696 1793 727 1793"><title>ask_ai -&gt; apply_policy </title></path>
+<path class="e" d="M900 1793C932 1793 932 1793 963 1793"><title>apply_policy -&gt; post </title></path>
+<path class="e" d="M428 1848H437V1890H710V1800H727"><title>find_sensitive -&gt; apply_policy </title></path>
+<g><title>pipelines/understanding/pre.rs</title><rect class="b pre" x="20" y="1776" width="172" height="34" rx="7"/><text x="106" y="1798">pre</text></g>
+<g><title>pipelines/understanding/load_context.rs</title><rect class="b node" x="256" y="1728" width="172" height="34" rx="7"/><text x="342" y="1750">load_context</text></g>
+<g><title>pipelines/understanding/load_persona.rs</title><rect class="b node" x="256" y="1776" width="172" height="34" rx="7"/><text x="342" y="1798">load_persona</text></g>
+<g><title>pipelines/understanding/find_sensitive.rs</title><rect class="b node" x="256" y="1824" width="172" height="34" rx="7"/><text x="342" y="1846">find_sensitive</text></g>
+<g><title>shared/nodes/ask_ai.rs</title><rect class="b shared-node" x="492" y="1776" width="172" height="34" rx="7"/><text x="578" y="1798">ask_ai</text></g>
+<g><title>pipelines/understanding/apply_policy.rs</title><rect class="b node" x="728" y="1776" width="172" height="34" rx="7"/><text x="814" y="1798">apply_policy</text></g>
+<g><title>pipelines/understanding/post.rs</title><rect class="b post" x="964" y="1776" width="172" height="34" rx="7"/><text x="1050" y="1798">post</text></g>
+<text class="h" x="20" y="1952">Files</text><text class="s n" x="75" y="1952">Red breaks a rule, point at it to see why. Arrows into folders made to be shared are left out.</text>
+<path class="e" d="M250 1992C300 1992 300 1992 349 1992"><title>. -&gt; adapters/ai</title></path>
+<path class="e" d="M250 1992C300 1992 300 2108 349 2108"><title>. -&gt; adapters/config</title></path>
+<path class="e" d="M250 1992C300 1992 300 2196 349 2196"><title>. -&gt; adapters/messenger</title></path>
+<path class="e" d="M250 1992C300 1992 300 2284 349 2284"><title>. -&gt; adapters/storage</title></path>
+<path class="e" d="M250 1992C300 1992 300 2400 349 2400"><title>. -&gt; pipelines/drafting</title></path>
+<path class="e" d="M250 1992C300 1992 300 2628 349 2628"><title>. -&gt; pipelines/escalating</title></path>
+<path class="e" d="M250 1992C300 1992 300 2856 349 2856"><title>. -&gt; pipelines/receiving</title></path>
+<path class="e" d="M250 1992C300 1992 300 3112 349 3112"><title>. -&gt; pipelines/recording</title></path>
+<path class="e" d="M250 1992C300 1992 300 3340 349 3340"><title>. -&gt; pipelines/reviewing</title></path>
+<path class="e" d="M250 1992C300 1992 300 3540 349 3540"><title>. -&gt; pipelines/sending</title></path>
+<path class="e" d="M250 1992C300 1992 300 3768 349 3768"><title>. -&gt; pipelines/summarizing</title></path>
+<path class="e" d="M250 1992C300 1992 300 3996 349 3996"><title>. -&gt; pipelines/understanding</title></path>
+<path class="e" d="M580 3540C630 3540 630 1992 679 1992"><title>pipelines/sending -&gt; mediators</title></path>
+<rect class="b f" x="20" y="1976" width="230" height="66" rx="10"/><text class="n" x="30" y="1996">top level/</text>
+<g><title>main.rs</title><rect class="b " x="28" y="2006" width="214" height="24" rx="7"/><text x="135" y="2022">main.rs</text></g>
+<rect class="b f" x="20" y="2064" width="230" height="122" rx="10"/><text class="n" x="30" y="2084">machine/</text>
+<g><title>machine/gate.rs</title><rect class="b " x="28" y="2094" width="214" height="24" rx="7"/><text x="135" y="2110">gate.rs</text></g>
+<g><title>machine/job.rs</title><rect class="b " x="28" y="2122" width="214" height="24" rx="7"/><text x="135" y="2138">job.rs</text></g>
+<g><title>machine/state.rs</title><rect class="b " x="28" y="2150" width="214" height="24" rx="7"/><text x="135" y="2166">state.rs</text></g>
+<rect class="b f" x="20" y="2208" width="230" height="94" rx="10"/><text class="n" x="30" y="2228">ports/</text>
+<g><title>ports/read.rs</title><rect class="b " x="28" y="2238" width="214" height="24" rx="7"/><text x="135" y="2254">read.rs</text></g>
+<g><title>ports/write.rs</title><rect class="b " x="28" y="2266" width="214" height="24" rx="7"/><text x="135" y="2282">write.rs</text></g>
+<rect class="b f" x="20" y="2324" width="230" height="94" rx="10"/><text class="n" x="30" y="2344">shared/effects/</text>
+<g><title>shared/effects/save_record.rs</title><rect class="b " x="28" y="2354" width="214" height="24" rx="7"/><text x="135" y="2370">save_record.rs</text></g>
+<g><title>shared/effects/send_message.rs</title><rect class="b " x="28" y="2382" width="214" height="24" rx="7"/><text x="135" y="2398">send_message.rs</text></g>
+<rect class="b f" x="20" y="2440" width="230" height="66" rx="10"/><text class="n" x="30" y="2460">shared/nodes/</text>
+<g><title>shared/nodes/ask_ai.rs</title><rect class="b " x="28" y="2470" width="214" height="24" rx="7"/><text x="135" y="2486">ask_ai.rs</text></g>
+<rect class="b f" x="350" y="1976" width="230" height="94" rx="10"/><text class="n" x="360" y="1996">adapters/ai/</text>
+<g><title>adapters/ai/claude.rs</title><rect class="b " x="358" y="2006" width="214" height="24" rx="7"/><text x="465" y="2022">claude.rs</text></g>
+<g><title>adapters/ai/gemini.rs</title><rect class="b " x="358" y="2034" width="214" height="24" rx="7"/><text x="465" y="2050">gemini.rs</text></g>
+<rect class="b f" x="350" y="2092" width="230" height="66" rx="10"/><text class="n" x="360" y="2112">adapters/config/</text>
+<g><title>adapters/config/files.rs</title><rect class="b " x="358" y="2122" width="214" height="24" rx="7"/><text x="465" y="2138">files.rs</text></g>
+<rect class="b f" x="350" y="2180" width="230" height="66" rx="10"/><text class="n" x="360" y="2200">adapters/messenger/</text>
+<g><title>adapters/messenger/discord.rs</title><rect class="b " x="358" y="2210" width="214" height="24" rx="7"/><text x="465" y="2226">discord.rs</text></g>
+<rect class="b f" x="350" y="2268" width="230" height="94" rx="10"/><text class="n" x="360" y="2288">adapters/storage/</text>
+<g><title>adapters/storage/postgres.rs</title><rect class="b " x="358" y="2298" width="214" height="24" rx="7"/><text x="465" y="2314">postgres.rs</text></g>
+<g><title>adapters/storage/sqlite.rs</title><rect class="b " x="358" y="2326" width="214" height="24" rx="7"/><text x="465" y="2342">sqlite.rs</text></g>
+<rect class="b f" x="350" y="2384" width="230" height="206" rx="10"/><text class="n" x="360" y="2404">pipelines/drafting/</text>
+<g><title>pipelines/drafting/check_draft.rs</title><rect class="b " x="358" y="2414" width="214" height="24" rx="7"/><text x="465" y="2430">check_draft.rs</text></g>
+<g><title>pipelines/drafting/load_past.rs</title><rect class="b " x="358" y="2442" width="214" height="24" rx="7"/><text x="465" y="2458">load_past.rs</text></g>
+<g><title>pipelines/drafting/load_persona.rs</title><rect class="b " x="358" y="2470" width="214" height="24" rx="7"/><text x="465" y="2486">load_persona.rs</text></g>
+<g><title>pipelines/drafting/mod.rs</title><rect class="b " x="358" y="2498" width="214" height="24" rx="7"/><text x="465" y="2514">mod.rs</text></g>
+<g><title>pipelines/drafting/post.rs</title><rect class="b " x="358" y="2526" width="214" height="24" rx="7"/><text x="465" y="2542">post.rs</text></g>
+<g><title>pipelines/drafting/pre.rs</title><rect class="b " x="358" y="2554" width="214" height="24" rx="7"/><text x="465" y="2570">pre.rs</text></g>
+<rect class="b f" x="350" y="2612" width="230" height="206" rx="10"/><text class="n" x="360" y="2632">pipelines/escalating/</text>
+<g><title>pipelines/escalating/build_link.rs</title><rect class="b " x="358" y="2642" width="214" height="24" rx="7"/><text x="465" y="2658">build_link.rs</text></g>
+<g><title>pipelines/escalating/build_notice.rs</title><rect class="b " x="358" y="2670" width="214" height="24" rx="7"/><text x="465" y="2686">build_notice.rs</text></g>
+<g><title>pipelines/escalating/build_summary.rs</title><rect class="b " x="358" y="2698" width="214" height="24" rx="7"/><text x="465" y="2714">build_summary.rs</text></g>
+<g><title>pipelines/escalating/mod.rs</title><rect class="b " x="358" y="2726" width="214" height="24" rx="7"/><text x="465" y="2742">mod.rs</text></g>
+<g><title>pipelines/escalating/post.rs</title><rect class="b " x="358" y="2754" width="214" height="24" rx="7"/><text x="465" y="2770">post.rs</text></g>
+<g><title>pipelines/escalating/pre.rs</title><rect class="b " x="358" y="2782" width="214" height="24" rx="7"/><text x="465" y="2798">pre.rs</text></g>
+<rect class="b f" x="350" y="2840" width="230" height="234" rx="10"/><text class="n" x="360" y="2860">pipelines/receiving/</text>
+<g><title>pipelines/receiving/check_author.threadsafe.rs</title><rect class="b " x="358" y="2870" width="214" height="24" rx="7"/><text x="465" y="2886">check_author.threadsafe.rs</text></g>
+<g><title>pipelines/receiving/check_channel.rs</title><rect class="b " x="358" y="2898" width="214" height="24" rx="7"/><text x="465" y="2914">check_channel.rs</text></g>
+<g><title>pipelines/receiving/load_status.rs</title><rect class="b " x="358" y="2926" width="214" height="24" rx="7"/><text x="465" y="2942">load_status.rs</text></g>
+<g><title>pipelines/receiving/mod.rs</title><rect class="b " x="358" y="2954" width="214" height="24" rx="7"/><text x="465" y="2970">mod.rs</text></g>
+<g><title>pipelines/receiving/pick_route.rs</title><rect class="b " x="358" y="2982" width="214" height="24" rx="7"/><text x="465" y="2998">pick_route.rs</text></g>
+<g><title>pipelines/receiving/post.rs</title><rect class="b " x="358" y="3010" width="214" height="24" rx="7"/><text x="465" y="3026">post.rs</text></g>
+<g><title>pipelines/receiving/pre.rs</title><rect class="b " x="358" y="3038" width="214" height="24" rx="7"/><text x="465" y="3054">pre.rs</text></g>
+<rect class="b f" x="350" y="3096" width="230" height="206" rx="10"/><text class="n" x="360" y="3116">pipelines/recording/</text>
+<g><title>pipelines/recording/build_decision.rs</title><rect class="b " x="358" y="3126" width="214" height="24" rx="7"/><text x="465" y="3142">build_decision.rs</text></g>
+<g><title>pipelines/recording/build_stats.rs</title><rect class="b " x="358" y="3154" width="214" height="24" rx="7"/><text x="465" y="3170">build_stats.rs</text></g>
+<g><title>pipelines/recording/find_expired.rs</title><rect class="b " x="358" y="3182" width="214" height="24" rx="7"/><text x="465" y="3198">find_expired.rs</text></g>
+<g><title>pipelines/recording/mod.rs</title><rect class="b " x="358" y="3210" width="214" height="24" rx="7"/><text x="465" y="3226">mod.rs</text></g>
+<g><title>pipelines/recording/post.rs</title><rect class="b " x="358" y="3238" width="214" height="24" rx="7"/><text x="465" y="3254">post.rs</text></g>
+<g><title>pipelines/recording/pre.rs</title><rect class="b " x="358" y="3266" width="214" height="24" rx="7"/><text x="465" y="3282">pre.rs</text></g>
+<rect class="b f" x="350" y="3324" width="230" height="178" rx="10"/><text class="n" x="360" y="3344">pipelines/reviewing/</text>
+<g><title>pipelines/reviewing/build_buttons.rs</title><rect class="b " x="358" y="3354" width="214" height="24" rx="7"/><text x="465" y="3370">build_buttons.rs</text></g>
+<g><title>pipelines/reviewing/build_preview.rs</title><rect class="b " x="358" y="3382" width="214" height="24" rx="7"/><text x="465" y="3398">build_preview.rs</text></g>
+<g><title>pipelines/reviewing/mod.rs</title><rect class="b " x="358" y="3410" width="214" height="24" rx="7"/><text x="465" y="3426">mod.rs</text></g>
+<g><title>pipelines/reviewing/post.rs</title><rect class="b " x="358" y="3438" width="214" height="24" rx="7"/><text x="465" y="3454">post.rs</text></g>
+<g><title>pipelines/reviewing/pre.rs</title><rect class="b " x="358" y="3466" width="214" height="24" rx="7"/><text x="465" y="3482">pre.rs</text></g>
+<rect class="b f" x="350" y="3524" width="230" height="206" rx="10"/><text class="n" x="360" y="3544">pipelines/sending/</text>
+<g><title>pipelines/sending/check_target.rs</title><rect class="b " x="358" y="3554" width="214" height="24" rx="7"/><text x="465" y="3570">check_target.rs</text></g>
+<g><title>pipelines/sending/mod.rs</title><rect class="b " x="358" y="3582" width="214" height="24" rx="7"/><text x="465" y="3598">mod.rs</text></g>
+<g><title>pipelines/sending/post.rs</title><rect class="b " x="358" y="3610" width="214" height="24" rx="7"/><text x="465" y="3626">post.rs</text></g>
+<g><title>pipelines/sending/pre.rs</title><rect class="b " x="358" y="3638" width="214" height="24" rx="7"/><text x="465" y="3654">pre.rs</text></g>
+<g><title>pipelines/sending/split_text.rs</title><rect class="b " x="358" y="3666" width="214" height="24" rx="7"/><text x="465" y="3682">split_text.rs</text></g>
+<g><title>pipelines/sending/strip_pings.rs</title><rect class="b " x="358" y="3694" width="214" height="24" rx="7"/><text x="465" y="3710">strip_pings.rs</text></g>
+<rect class="b f" x="350" y="3752" width="230" height="206" rx="10"/><text class="n" x="360" y="3772">pipelines/summarizing/</text>
+<g><title>pipelines/summarizing/group_topics.rs</title><rect class="b " x="358" y="3782" width="214" height="24" rx="7"/><text x="465" y="3798">group_topics.rs</text></g>
+<g><title>pipelines/summarizing/load_messages.rs</title><rect class="b " x="358" y="3810" width="214" height="24" rx="7"/><text x="465" y="3826">load_messages.rs</text></g>
+<g><title>pipelines/summarizing/load_stats.rs</title><rect class="b " x="358" y="3838" width="214" height="24" rx="7"/><text x="465" y="3854">load_stats.rs</text></g>
+<g><title>pipelines/summarizing/mod.rs</title><rect class="b " x="358" y="3866" width="214" height="24" rx="7"/><text x="465" y="3882">mod.rs</text></g>
+<g><title>pipelines/summarizing/post.rs</title><rect class="b " x="358" y="3894" width="214" height="24" rx="7"/><text x="465" y="3910">post.rs</text></g>
+<g><title>pipelines/summarizing/pre.rs</title><rect class="b " x="358" y="3922" width="214" height="24" rx="7"/><text x="465" y="3938">pre.rs</text></g>
+<rect class="b f" x="350" y="3980" width="230" height="234" rx="10"/><text class="n" x="360" y="4000">pipelines/understanding/</text>
+<g><title>pipelines/understanding/apply_policy.rs</title><rect class="b " x="358" y="4010" width="214" height="24" rx="7"/><text x="465" y="4026">apply_policy.rs</text></g>
+<g><title>pipelines/understanding/find_sensitive.rs</title><rect class="b " x="358" y="4038" width="214" height="24" rx="7"/><text x="465" y="4054">find_sensitive.rs</text></g>
+<g><title>pipelines/understanding/load_context.rs</title><rect class="b " x="358" y="4066" width="214" height="24" rx="7"/><text x="465" y="4082">load_context.rs</text></g>
+<g><title>pipelines/understanding/load_persona.rs</title><rect class="b " x="358" y="4094" width="214" height="24" rx="7"/><text x="465" y="4110">load_persona.rs</text></g>
+<g><title>pipelines/understanding/mod.rs</title><rect class="b " x="358" y="4122" width="214" height="24" rx="7"/><text x="465" y="4138">mod.rs</text></g>
+<g><title>pipelines/understanding/post.rs</title><rect class="b " x="358" y="4150" width="214" height="24" rx="7"/><text x="465" y="4166">post.rs</text></g>
+<g><title>pipelines/understanding/pre.rs</title><rect class="b " x="358" y="4178" width="214" height="24" rx="7"/><text x="465" y="4194">pre.rs</text></g>
+<rect class="b f" x="680" y="1976" width="230" height="66" rx="10"/><text class="n" x="690" y="1996">mediators/</text>
+<g><title>mediators/send_log_mediator.threaded.rs</title><rect class="b " x="688" y="2006" width="214" height="24" rx="7"/><text x="795" y="2022" textLength="202" lengthAdjust="spacingAndGlyphs">send_log_mediator.threaded.rs</text></g>
+</svg>

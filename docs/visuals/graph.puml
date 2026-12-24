@@ -1,0 +1,402 @@
+@startuml machine
+[*] --> Receiving
+Receiving --> Scanning : NeedsFiles
+Receiving --> Reporting : NeedsAnswer
+Receiving --> Guarding : NeedsGuard
+Receiving --> Installing : NeedsInstall
+Receiving --> Reporting : Failed
+Guarding --> Reporting : Guarded
+Installing --> Testing : Installed
+Installing --> Reporting : Failed
+Testing --> Reporting : Tested
+Scanning --> CheckingDfaDag : IsDfaDag
+Scanning --> CheckingControllerGateway : IsControllerGateway
+Scanning --> Reporting : Failed
+CheckingDfaDag --> Reporting : Checked
+CheckingControllerGateway --> Reporting : Checked
+Reporting --> Done : Reported
+Done --> [*]
+@enduml
+
+@startuml receiving
+component "pipelines/receiving/pre.py" as pipelines_sreceiving_spre_dpy
+component "pipelines/receiving/pick_command.py" as pipelines_sreceiving_spick__command_dpy
+component "pipelines/receiving/load_settings.py" as pipelines_sreceiving_sload__settings_dpy
+component "pipelines/receiving/post.py" as pipelines_sreceiving_spost_dpy
+pipelines_sreceiving_spre_dpy --> pipelines_sreceiving_spick__command_dpy
+pipelines_sreceiving_spick__command_dpy --> pipelines_sreceiving_sload__settings_dpy
+pipelines_sreceiving_sload__settings_dpy --> pipelines_sreceiving_spost_dpy
+pipelines_sreceiving_spick__command_dpy --> pipelines_sreceiving_spost_dpy
+@enduml
+
+@startuml guarding
+component "pipelines/guarding/pre.py" as pipelines_sguarding_spre_dpy
+component "pipelines/guarding/load_request.py" as pipelines_sguarding_sload__request_dpy
+component "pipelines/guarding/find_commands.py" as pipelines_sguarding_sfind__commands_dpy
+component "pipelines/guarding/load_projects.py" as pipelines_sguarding_sload__projects_dpy
+component "pipelines/guarding/check_plan.py" as pipelines_sguarding_scheck__plan_dpy
+component "pipelines/guarding/post.py" as pipelines_sguarding_spost_dpy
+pipelines_sguarding_sload__request_dpy --> pipelines_sguarding_sfind__commands_dpy
+pipelines_sguarding_spre_dpy --> pipelines_sguarding_sfind__commands_dpy
+pipelines_sguarding_sfind__commands_dpy --> pipelines_sguarding_sload__projects_dpy
+pipelines_sguarding_spre_dpy --> pipelines_sguarding_sload__projects_dpy
+pipelines_sguarding_sload__projects_dpy --> pipelines_sguarding_scheck__plan_dpy
+pipelines_sguarding_spre_dpy --> pipelines_sguarding_scheck__plan_dpy
+pipelines_sguarding_scheck__plan_dpy --> pipelines_sguarding_spost_dpy
+@enduml
+
+@startuml installing
+component "pipelines/installing/pre.py" as pipelines_sinstalling_spre_dpy
+component "shared/nodes/load_installation.py" as shared_snodes_sload__installation_dpy
+component "pipelines/installing/check_package.py" as pipelines_sinstalling_scheck__package_dpy
+component "pipelines/installing/build_plan.py" as pipelines_sinstalling_sbuild__plan_dpy
+component "pipelines/installing/post.py" as pipelines_sinstalling_spost_dpy
+pipelines_sinstalling_spre_dpy --> pipelines_sinstalling_scheck__package_dpy
+shared_snodes_sload__installation_dpy --> pipelines_sinstalling_scheck__package_dpy
+pipelines_sinstalling_scheck__package_dpy --> pipelines_sinstalling_sbuild__plan_dpy
+pipelines_sinstalling_spre_dpy --> pipelines_sinstalling_sbuild__plan_dpy
+shared_snodes_sload__installation_dpy --> pipelines_sinstalling_sbuild__plan_dpy
+pipelines_sinstalling_sbuild__plan_dpy --> pipelines_sinstalling_spost_dpy
+pipelines_sinstalling_scheck__package_dpy --> pipelines_sinstalling_spost_dpy
+@enduml
+
+@startuml testing
+component "pipelines/testing/pre.py" as pipelines_stesting_spre_dpy
+component "shared/nodes/load_installation.py" as shared_snodes_sload__installation_dpy
+component "pipelines/testing/check_installation.py" as pipelines_stesting_scheck__installation_dpy
+component "pipelines/testing/build_trial.py" as pipelines_stesting_sbuild__trial_dpy
+component "pipelines/testing/post.py" as pipelines_stesting_spost_dpy
+pipelines_stesting_spre_dpy --> pipelines_stesting_scheck__installation_dpy
+shared_snodes_sload__installation_dpy --> pipelines_stesting_scheck__installation_dpy
+pipelines_stesting_spre_dpy --> pipelines_stesting_sbuild__trial_dpy
+shared_snodes_sload__installation_dpy --> pipelines_stesting_sbuild__trial_dpy
+pipelines_stesting_sbuild__trial_dpy --> pipelines_stesting_spost_dpy
+pipelines_stesting_scheck__installation_dpy --> pipelines_stesting_spost_dpy
+@enduml
+
+@startuml scanning
+component "pipelines/scanning/pre.py" as pipelines_sscanning_spre_dpy
+component "pipelines/scanning/load_files.py" as pipelines_sscanning_sload__files_dpy
+component "pipelines/scanning/pick_pattern.py" as pipelines_sscanning_spick__pattern_dpy
+component "pipelines/scanning/parse_files.py" as pipelines_sscanning_sparse__files_dpy
+component "pipelines/scanning/load_visuals.py" as pipelines_sscanning_sload__visuals_dpy
+component "pipelines/scanning/post.py" as pipelines_sscanning_spost_dpy
+pipelines_sscanning_spre_dpy --> pipelines_sscanning_sload__files_dpy
+pipelines_sscanning_sload__files_dpy --> pipelines_sscanning_spick__pattern_dpy
+pipelines_sscanning_spre_dpy --> pipelines_sscanning_spick__pattern_dpy
+pipelines_sscanning_sload__files_dpy --> pipelines_sscanning_sparse__files_dpy
+pipelines_sscanning_spre_dpy --> pipelines_sscanning_sload__visuals_dpy
+pipelines_sscanning_sload__visuals_dpy --> pipelines_sscanning_spost_dpy
+pipelines_sscanning_sparse__files_dpy --> pipelines_sscanning_spost_dpy
+pipelines_sscanning_spick__pattern_dpy --> pipelines_sscanning_spost_dpy
+@enduml
+
+@startuml checking_dfa_dag
+component "pipelines/checking_dfa_dag/pre.py" as pipelines_schecking__dfa__dag_spre_dpy
+component "shared/nodes/check_names.py" as shared_snodes_scheck__names_dpy
+component "shared/nodes/check_connections.py" as shared_snodes_scheck__connections_dpy
+component "shared/nodes/check_shortcuts.py" as shared_snodes_scheck__shortcuts_dpy
+component "shared/nodes/check_visuals.py" as shared_snodes_scheck__visuals_dpy
+component "shared/nodes/check_threads.py" as shared_snodes_scheck__threads_dpy
+component "pipelines/checking_dfa_dag/check_places.py" as pipelines_schecking__dfa__dag_scheck__places_dpy
+component "pipelines/checking_dfa_dag/check_machine.py" as pipelines_schecking__dfa__dag_scheck__machine_dpy
+component "pipelines/checking_dfa_dag/check_dags.py" as pipelines_schecking__dfa__dag_scheck__dags_dpy
+component "pipelines/checking_dfa_dag/check_arrows.py" as pipelines_schecking__dfa__dag_scheck__arrows_dpy
+component "pipelines/checking_dfa_dag/check_effects.py" as pipelines_schecking__dfa__dag_scheck__effects_dpy
+component "pipelines/checking_dfa_dag/check_mediators.py" as pipelines_schecking__dfa__dag_scheck__mediators_dpy
+component "pipelines/checking_dfa_dag/post.py" as pipelines_schecking__dfa__dag_spost_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> shared_snodes_scheck__names_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> shared_snodes_scheck__connections_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> shared_snodes_scheck__shortcuts_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> shared_snodes_scheck__visuals_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> shared_snodes_scheck__threads_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> pipelines_schecking__dfa__dag_scheck__places_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> pipelines_schecking__dfa__dag_scheck__machine_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> pipelines_schecking__dfa__dag_scheck__dags_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> pipelines_schecking__dfa__dag_scheck__arrows_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> pipelines_schecking__dfa__dag_scheck__effects_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> pipelines_schecking__dfa__dag_scheck__mediators_dpy
+pipelines_schecking__dfa__dag_scheck__arrows_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+pipelines_schecking__dfa__dag_scheck__dags_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+pipelines_schecking__dfa__dag_scheck__effects_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+pipelines_schecking__dfa__dag_scheck__machine_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+pipelines_schecking__dfa__dag_scheck__mediators_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+pipelines_schecking__dfa__dag_scheck__places_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+shared_snodes_scheck__connections_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+shared_snodes_scheck__names_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+shared_snodes_scheck__shortcuts_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+shared_snodes_scheck__threads_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+shared_snodes_scheck__visuals_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+@enduml
+
+@startuml checking_controller_gateway
+component "pipelines/checking_controller_gateway/pre.py" as pipelines_schecking__controller__gateway_spre_dpy
+component "shared/nodes/check_names.py" as shared_snodes_scheck__names_dpy
+component "shared/nodes/check_connections.py" as shared_snodes_scheck__connections_dpy
+component "shared/nodes/check_shortcuts.py" as shared_snodes_scheck__shortcuts_dpy
+component "shared/nodes/check_visuals.py" as shared_snodes_scheck__visuals_dpy
+component "shared/nodes/check_threads.py" as shared_snodes_scheck__threads_dpy
+component "pipelines/checking_controller_gateway/check_doors.py" as pipelines_schecking__controller__gateway_scheck__doors_dpy
+component "pipelines/checking_controller_gateway/check_arrows.py" as pipelines_schecking__controller__gateway_scheck__arrows_dpy
+component "pipelines/checking_controller_gateway/check_actions.py" as pipelines_schecking__controller__gateway_scheck__actions_dpy
+component "pipelines/checking_controller_gateway/check_entries.py" as pipelines_schecking__controller__gateway_scheck__entries_dpy
+component "pipelines/checking_controller_gateway/post.py" as pipelines_schecking__controller__gateway_spost_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> shared_snodes_scheck__names_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> shared_snodes_scheck__connections_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> shared_snodes_scheck__shortcuts_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> shared_snodes_scheck__visuals_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> shared_snodes_scheck__threads_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> pipelines_schecking__controller__gateway_scheck__doors_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> pipelines_schecking__controller__gateway_scheck__arrows_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> pipelines_schecking__controller__gateway_scheck__actions_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> pipelines_schecking__controller__gateway_scheck__entries_dpy
+pipelines_schecking__controller__gateway_scheck__actions_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+pipelines_schecking__controller__gateway_scheck__arrows_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+pipelines_schecking__controller__gateway_scheck__doors_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+pipelines_schecking__controller__gateway_scheck__entries_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+shared_snodes_scheck__connections_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+shared_snodes_scheck__names_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+shared_snodes_scheck__shortcuts_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+shared_snodes_scheck__threads_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+shared_snodes_scheck__visuals_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+@enduml
+
+@startuml reporting
+component "pipelines/reporting/pre.py" as pipelines_sreporting_spre_dpy
+component "pipelines/reporting/load_baseline.py" as pipelines_sreporting_sload__baseline_dpy
+component "pipelines/reporting/filter_findings.py" as pipelines_sreporting_sfilter__findings_dpy
+component "pipelines/reporting/build_answer.py" as pipelines_sreporting_sbuild__answer_dpy
+component "pipelines/reporting/build_graph.py" as pipelines_sreporting_sbuild__graph_dpy
+component "pipelines/reporting/post.py" as pipelines_sreporting_spost_dpy
+pipelines_sreporting_spre_dpy --> pipelines_sreporting_sload__baseline_dpy
+pipelines_sreporting_sload__baseline_dpy --> pipelines_sreporting_sfilter__findings_dpy
+pipelines_sreporting_spre_dpy --> pipelines_sreporting_sfilter__findings_dpy
+pipelines_sreporting_sfilter__findings_dpy --> pipelines_sreporting_sbuild__answer_dpy
+pipelines_sreporting_spre_dpy --> pipelines_sreporting_sbuild__answer_dpy
+pipelines_sreporting_sfilter__findings_dpy --> pipelines_sreporting_sbuild__graph_dpy
+pipelines_sreporting_spre_dpy --> pipelines_sreporting_sbuild__graph_dpy
+pipelines_sreporting_sbuild__answer_dpy --> pipelines_sreporting_spost_dpy
+pipelines_sreporting_sbuild__graph_dpy --> pipelines_sreporting_spost_dpy
+pipelines_sreporting_sfilter__findings_dpy --> pipelines_sreporting_spost_dpy
+@enduml
+
+@startuml files
+component "main.py" as main_dpy
+component "adapters/console/terminal.py" as adapters_sconsole_sterminal_dpy
+component "adapters/files/disk.py" as adapters_sfiles_sdisk_dpy
+component "machine/gate.py" as machine_sgate_dpy
+component "machine/job.py" as machine_sjob_dpy
+component "machine/state.py" as machine_sstate_dpy
+component "pipelines/checking_controller_gateway/check_actions.py" as pipelines_schecking__controller__gateway_scheck__actions_dpy
+component "pipelines/checking_controller_gateway/check_arrows.py" as pipelines_schecking__controller__gateway_scheck__arrows_dpy
+component "pipelines/checking_controller_gateway/check_doors.py" as pipelines_schecking__controller__gateway_scheck__doors_dpy
+component "pipelines/checking_controller_gateway/check_entries.py" as pipelines_schecking__controller__gateway_scheck__entries_dpy
+component "pipelines/checking_controller_gateway/flow.py" as pipelines_schecking__controller__gateway_sflow_dpy
+component "pipelines/checking_controller_gateway/post.py" as pipelines_schecking__controller__gateway_spost_dpy
+component "pipelines/checking_controller_gateway/pre.py" as pipelines_schecking__controller__gateway_spre_dpy
+component "pipelines/checking_dfa_dag/check_arrows.py" as pipelines_schecking__dfa__dag_scheck__arrows_dpy
+component "pipelines/checking_dfa_dag/check_dags.py" as pipelines_schecking__dfa__dag_scheck__dags_dpy
+component "pipelines/checking_dfa_dag/check_effects.py" as pipelines_schecking__dfa__dag_scheck__effects_dpy
+component "pipelines/checking_dfa_dag/check_machine.py" as pipelines_schecking__dfa__dag_scheck__machine_dpy
+component "pipelines/checking_dfa_dag/check_mediators.py" as pipelines_schecking__dfa__dag_scheck__mediators_dpy
+component "pipelines/checking_dfa_dag/check_places.py" as pipelines_schecking__dfa__dag_scheck__places_dpy
+component "pipelines/checking_dfa_dag/flow.py" as pipelines_schecking__dfa__dag_sflow_dpy
+component "pipelines/checking_dfa_dag/post.py" as pipelines_schecking__dfa__dag_spost_dpy
+component "pipelines/checking_dfa_dag/pre.py" as pipelines_schecking__dfa__dag_spre_dpy
+component "pipelines/guarding/check_plan.py" as pipelines_sguarding_scheck__plan_dpy
+component "pipelines/guarding/find_commands.py" as pipelines_sguarding_sfind__commands_dpy
+component "pipelines/guarding/flow.py" as pipelines_sguarding_sflow_dpy
+component "pipelines/guarding/load_projects.py" as pipelines_sguarding_sload__projects_dpy
+component "pipelines/guarding/load_request.py" as pipelines_sguarding_sload__request_dpy
+component "pipelines/guarding/post.py" as pipelines_sguarding_spost_dpy
+component "pipelines/guarding/pre.py" as pipelines_sguarding_spre_dpy
+component "pipelines/installing/build_plan.py" as pipelines_sinstalling_sbuild__plan_dpy
+component "pipelines/installing/check_package.py" as pipelines_sinstalling_scheck__package_dpy
+component "pipelines/installing/flow.py" as pipelines_sinstalling_sflow_dpy
+component "pipelines/installing/post.py" as pipelines_sinstalling_spost_dpy
+component "pipelines/installing/pre.py" as pipelines_sinstalling_spre_dpy
+component "pipelines/receiving/flow.py" as pipelines_sreceiving_sflow_dpy
+component "pipelines/receiving/load_settings.py" as pipelines_sreceiving_sload__settings_dpy
+component "pipelines/receiving/pick_command.py" as pipelines_sreceiving_spick__command_dpy
+component "pipelines/receiving/post.py" as pipelines_sreceiving_spost_dpy
+component "pipelines/receiving/pre.py" as pipelines_sreceiving_spre_dpy
+component "pipelines/reporting/build_answer.py" as pipelines_sreporting_sbuild__answer_dpy
+component "pipelines/reporting/build_graph.py" as pipelines_sreporting_sbuild__graph_dpy
+component "pipelines/reporting/filter_findings.py" as pipelines_sreporting_sfilter__findings_dpy
+component "pipelines/reporting/flow.py" as pipelines_sreporting_sflow_dpy
+component "pipelines/reporting/load_baseline.py" as pipelines_sreporting_sload__baseline_dpy
+component "pipelines/reporting/post.py" as pipelines_sreporting_spost_dpy
+component "pipelines/reporting/pre.py" as pipelines_sreporting_spre_dpy
+component "pipelines/scanning/flow.py" as pipelines_sscanning_sflow_dpy
+component "pipelines/scanning/load_files.py" as pipelines_sscanning_sload__files_dpy
+component "pipelines/scanning/load_visuals.py" as pipelines_sscanning_sload__visuals_dpy
+component "pipelines/scanning/parse_files.py" as pipelines_sscanning_sparse__files_dpy
+component "pipelines/scanning/pick_pattern.py" as pipelines_sscanning_spick__pattern_dpy
+component "pipelines/scanning/post.py" as pipelines_sscanning_spost_dpy
+component "pipelines/scanning/pre.py" as pipelines_sscanning_spre_dpy
+component "pipelines/testing/build_trial.py" as pipelines_stesting_sbuild__trial_dpy
+component "pipelines/testing/check_installation.py" as pipelines_stesting_scheck__installation_dpy
+component "pipelines/testing/flow.py" as pipelines_stesting_sflow_dpy
+component "pipelines/testing/post.py" as pipelines_stesting_spost_dpy
+component "pipelines/testing/pre.py" as pipelines_stesting_spre_dpy
+component "ports/ports.py" as ports_sports_dpy
+component "ports/read.py" as ports_sread_dpy
+component "ports/write.py" as ports_swrite_dpy
+component "shared/nodes/blank_code.py" as shared_snodes_sblank__code_dpy
+component "shared/nodes/check_connections.py" as shared_snodes_scheck__connections_dpy
+component "shared/nodes/check_names.py" as shared_snodes_scheck__names_dpy
+component "shared/nodes/check_shortcuts.py" as shared_snodes_scheck__shortcuts_dpy
+component "shared/nodes/check_threads.py" as shared_snodes_scheck__threads_dpy
+component "shared/nodes/check_visuals.py" as shared_snodes_scheck__visuals_dpy
+component "shared/nodes/dag_project.py" as shared_snodes_sdag__project_dpy
+component "shared/nodes/draw_flow.py" as shared_snodes_sdraw__flow_dpy
+component "shared/nodes/draw_graph.py" as shared_snodes_sdraw__graph_dpy
+component "shared/nodes/draw_uml.py" as shared_snodes_sdraw__uml_dpy
+component "shared/nodes/find_vendor.py" as shared_snodes_sfind__vendor_dpy
+component "shared/nodes/gateway_project.py" as shared_snodes_sgateway__project_dpy
+component "shared/nodes/load_installation.py" as shared_snodes_sload__installation_dpy
+component "shared/nodes/name_parts.py" as shared_snodes_sname__parts_dpy
+component "shared/nodes/parse_braces.py" as shared_snodes_sparse__braces_dpy
+component "shared/nodes/parse_python.py" as shared_snodes_sparse__python_dpy
+component "shared/nodes/read_flow.py" as shared_snodes_sread__flow_dpy
+component "shared/nodes/read_functions.py" as shared_snodes_sread__functions_dpy
+component "shared/nodes/read_machine.py" as shared_snodes_sread__machine_dpy
+component "shared/nodes/read_python_calls.py" as shared_snodes_sread__python__calls_dpy
+component "shared/nodes/read_rust_paths.py" as shared_snodes_sread__rust__paths_dpy
+main_dpy --> adapters_sconsole_sterminal_dpy
+main_dpy --> adapters_sfiles_sdisk_dpy
+main_dpy --> machine_sgate_dpy
+main_dpy --> machine_sjob_dpy
+main_dpy --> machine_sstate_dpy
+main_dpy --> pipelines_schecking__controller__gateway_sflow_dpy
+main_dpy --> pipelines_schecking__dfa__dag_sflow_dpy
+main_dpy --> pipelines_sguarding_sflow_dpy
+main_dpy --> pipelines_sinstalling_sflow_dpy
+main_dpy --> pipelines_sreceiving_sflow_dpy
+main_dpy --> pipelines_sreporting_sflow_dpy
+main_dpy --> pipelines_sscanning_sflow_dpy
+main_dpy --> pipelines_stesting_sflow_dpy
+main_dpy --> ports_sports_dpy
+adapters_sfiles_sdisk_dpy --> machine_sjob_dpy
+machine_sgate_dpy --> machine_sstate_dpy
+pipelines_schecking__controller__gateway_scheck__actions_dpy --> machine_sjob_dpy
+pipelines_schecking__controller__gateway_scheck__actions_dpy --> shared_snodes_sfind__vendor_dpy
+pipelines_schecking__controller__gateway_scheck__arrows_dpy --> machine_sjob_dpy
+pipelines_schecking__controller__gateway_scheck__doors_dpy --> machine_sjob_dpy
+pipelines_schecking__controller__gateway_scheck__entries_dpy --> machine_sjob_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> pipelines_schecking__controller__gateway_scheck__actions_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> pipelines_schecking__controller__gateway_scheck__arrows_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> pipelines_schecking__controller__gateway_scheck__doors_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> pipelines_schecking__controller__gateway_scheck__entries_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> pipelines_schecking__controller__gateway_spost_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> pipelines_schecking__controller__gateway_spre_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> shared_snodes_scheck__connections_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> shared_snodes_scheck__names_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> shared_snodes_scheck__shortcuts_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> shared_snodes_scheck__threads_dpy
+pipelines_schecking__controller__gateway_sflow_dpy --> shared_snodes_scheck__visuals_dpy
+pipelines_schecking__controller__gateway_spost_dpy --> machine_sstate_dpy
+pipelines_schecking__controller__gateway_spre_dpy --> shared_snodes_sgateway__project_dpy
+pipelines_schecking__dfa__dag_scheck__arrows_dpy --> machine_sjob_dpy
+pipelines_schecking__dfa__dag_scheck__arrows_dpy --> shared_snodes_sfind__vendor_dpy
+pipelines_schecking__dfa__dag_scheck__dags_dpy --> machine_sjob_dpy
+pipelines_schecking__dfa__dag_scheck__dags_dpy --> shared_snodes_sdag__project_dpy
+pipelines_schecking__dfa__dag_scheck__effects_dpy --> machine_sjob_dpy
+pipelines_schecking__dfa__dag_scheck__machine_dpy --> machine_sjob_dpy
+pipelines_schecking__dfa__dag_scheck__machine_dpy --> shared_snodes_sdag__project_dpy
+pipelines_schecking__dfa__dag_scheck__mediators_dpy --> machine_sjob_dpy
+pipelines_schecking__dfa__dag_scheck__places_dpy --> machine_sjob_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_scheck__arrows_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_scheck__dags_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_scheck__effects_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_scheck__machine_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_scheck__mediators_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_scheck__places_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_spost_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> pipelines_schecking__dfa__dag_spre_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> shared_snodes_scheck__connections_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> shared_snodes_scheck__names_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> shared_snodes_scheck__shortcuts_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> shared_snodes_scheck__threads_dpy
+pipelines_schecking__dfa__dag_sflow_dpy --> shared_snodes_scheck__visuals_dpy
+pipelines_schecking__dfa__dag_spost_dpy --> machine_sstate_dpy
+pipelines_schecking__dfa__dag_spre_dpy --> shared_snodes_sdag__project_dpy
+pipelines_sguarding_scheck__plan_dpy --> shared_snodes_scheck__visuals_dpy
+pipelines_sguarding_sflow_dpy --> pipelines_sguarding_scheck__plan_dpy
+pipelines_sguarding_sflow_dpy --> pipelines_sguarding_sfind__commands_dpy
+pipelines_sguarding_sflow_dpy --> pipelines_sguarding_sload__projects_dpy
+pipelines_sguarding_sflow_dpy --> pipelines_sguarding_sload__request_dpy
+pipelines_sguarding_sflow_dpy --> pipelines_sguarding_spost_dpy
+pipelines_sguarding_sflow_dpy --> pipelines_sguarding_spre_dpy
+pipelines_sguarding_spost_dpy --> machine_sstate_dpy
+pipelines_sinstalling_sflow_dpy --> pipelines_sinstalling_sbuild__plan_dpy
+pipelines_sinstalling_sflow_dpy --> pipelines_sinstalling_scheck__package_dpy
+pipelines_sinstalling_sflow_dpy --> pipelines_sinstalling_spost_dpy
+pipelines_sinstalling_sflow_dpy --> pipelines_sinstalling_spre_dpy
+pipelines_sinstalling_sflow_dpy --> shared_snodes_sload__installation_dpy
+pipelines_sinstalling_spost_dpy --> machine_sstate_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_sload__settings_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_spick__command_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_spost_dpy
+pipelines_sreceiving_sflow_dpy --> pipelines_sreceiving_spre_dpy
+pipelines_sreceiving_spost_dpy --> machine_sstate_dpy
+pipelines_sreporting_sbuild__answer_dpy --> shared_snodes_sdraw__flow_dpy
+pipelines_sreporting_sbuild__graph_dpy --> shared_snodes_sdraw__graph_dpy
+pipelines_sreporting_sbuild__graph_dpy --> shared_snodes_sdraw__uml_dpy
+pipelines_sreporting_sflow_dpy --> pipelines_sreporting_sbuild__answer_dpy
+pipelines_sreporting_sflow_dpy --> pipelines_sreporting_sbuild__graph_dpy
+pipelines_sreporting_sflow_dpy --> pipelines_sreporting_sfilter__findings_dpy
+pipelines_sreporting_sflow_dpy --> pipelines_sreporting_sload__baseline_dpy
+pipelines_sreporting_sflow_dpy --> pipelines_sreporting_spost_dpy
+pipelines_sreporting_sflow_dpy --> pipelines_sreporting_spre_dpy
+pipelines_sreporting_spost_dpy --> machine_sstate_dpy
+pipelines_sscanning_sflow_dpy --> pipelines_sscanning_sload__files_dpy
+pipelines_sscanning_sflow_dpy --> pipelines_sscanning_sload__visuals_dpy
+pipelines_sscanning_sflow_dpy --> pipelines_sscanning_sparse__files_dpy
+pipelines_sscanning_sflow_dpy --> pipelines_sscanning_spick__pattern_dpy
+pipelines_sscanning_sflow_dpy --> pipelines_sscanning_spost_dpy
+pipelines_sscanning_sflow_dpy --> pipelines_sscanning_spre_dpy
+pipelines_sscanning_sparse__files_dpy --> shared_snodes_sname__parts_dpy
+pipelines_sscanning_sparse__files_dpy --> shared_snodes_sparse__braces_dpy
+pipelines_sscanning_sparse__files_dpy --> shared_snodes_sparse__python_dpy
+pipelines_sscanning_sparse__files_dpy --> shared_snodes_sread__flow_dpy
+pipelines_sscanning_spost_dpy --> machine_sstate_dpy
+pipelines_stesting_sflow_dpy --> pipelines_stesting_sbuild__trial_dpy
+pipelines_stesting_sflow_dpy --> pipelines_stesting_scheck__installation_dpy
+pipelines_stesting_sflow_dpy --> pipelines_stesting_spost_dpy
+pipelines_stesting_sflow_dpy --> pipelines_stesting_spre_dpy
+pipelines_stesting_sflow_dpy --> shared_snodes_sload__installation_dpy
+pipelines_stesting_spost_dpy --> machine_sstate_dpy
+shared_snodes_scheck__connections_dpy --> machine_sjob_dpy
+shared_snodes_scheck__names_dpy --> machine_sjob_dpy
+shared_snodes_scheck__shortcuts_dpy --> machine_sjob_dpy
+shared_snodes_scheck__shortcuts_dpy --> shared_snodes_scheck__connections_dpy
+shared_snodes_scheck__threads_dpy --> machine_sjob_dpy
+shared_snodes_scheck__threads_dpy --> shared_snodes_scheck__connections_dpy
+shared_snodes_scheck__visuals_dpy --> machine_sjob_dpy
+shared_snodes_sdraw__flow_dpy --> shared_snodes_sdag__project_dpy
+shared_snodes_sdraw__flow_dpy --> shared_snodes_sgateway__project_dpy
+shared_snodes_sdraw__graph_dpy --> shared_snodes_scheck__connections_dpy
+shared_snodes_sdraw__graph_dpy --> shared_snodes_sdag__project_dpy
+shared_snodes_sdraw__graph_dpy --> shared_snodes_sdraw__flow_dpy
+shared_snodes_sdraw__graph_dpy --> shared_snodes_sgateway__project_dpy
+shared_snodes_sdraw__uml_dpy --> shared_snodes_scheck__connections_dpy
+shared_snodes_sdraw__uml_dpy --> shared_snodes_sdag__project_dpy
+shared_snodes_sdraw__uml_dpy --> shared_snodes_sdraw__flow_dpy
+shared_snodes_sdraw__uml_dpy --> shared_snodes_sgateway__project_dpy
+shared_snodes_sparse__braces_dpy --> machine_sjob_dpy
+shared_snodes_sparse__braces_dpy --> shared_snodes_sblank__code_dpy
+shared_snodes_sparse__braces_dpy --> shared_snodes_sname__parts_dpy
+shared_snodes_sparse__braces_dpy --> shared_snodes_sread__functions_dpy
+shared_snodes_sparse__braces_dpy --> shared_snodes_sread__machine_dpy
+shared_snodes_sparse__braces_dpy --> shared_snodes_sread__rust__paths_dpy
+shared_snodes_sparse__python_dpy --> machine_sjob_dpy
+shared_snodes_sparse__python_dpy --> shared_snodes_sname__parts_dpy
+shared_snodes_sparse__python_dpy --> shared_snodes_sread__python__calls_dpy
+shared_snodes_sread__flow_dpy --> machine_sjob_dpy
+shared_snodes_sread__functions_dpy --> shared_snodes_sread__flow_dpy
+shared_snodes_sread__machine_dpy --> shared_snodes_sread__flow_dpy
+shared_snodes_sread__rust__paths_dpy --> machine_sjob_dpy
+shared_snodes_sread__rust__paths_dpy --> shared_snodes_sname__parts_dpy
+shared_snodes_sread__rust__paths_dpy --> shared_snodes_sread__flow_dpy
+@enduml

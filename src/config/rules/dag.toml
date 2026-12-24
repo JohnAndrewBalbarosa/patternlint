@@ -1,0 +1,160 @@
+[missing-file]
+severity = "error"
+title = "The machine files are missing"
+why = "main, machine/state, machine/gate and machine/job are where the story of the program is read."
+fix = "Create the missing file."
+[unknown-place]
+severity = "error"
+title = "File or folder outside the pattern"
+why = "If a file can sit anywhere, the folders stop telling you what the code does."
+fix = "Move it to the folder of its job, or add the folder to [dfa-dag] folders in patternlint.toml."
+[deep-folder]
+severity = "error"
+title = "No folders inside a pipeline"
+why = "One pipeline is one flat folder, so all its steps are seen at once."
+fix = "Move the file up. If it is really another pipeline, make it a state."
+[state-no-pipeline]
+severity = "error"
+title = "A state has no pipeline folder"
+why = "Each state is one function call in main and one folder."
+fix = "Create pipelines/<state>/, or list the state as terminal or parked."
+[pipeline-no-state]
+severity = "error"
+title = "A pipeline folder has no state"
+why = "Nothing in the machine can ever run it."
+fix = "Add the state, or delete the folder."
+[pipeline-parts]
+severity = "error"
+title = "Every pipeline has a flow, a pre and a post"
+why = "pre takes the data in, post lets it out, the flow file shows the order."
+fix = "Add the missing file: flow.py or mod.rs, pre, post."
+[state-name]
+severity = "error"
+title = "State names are PascalCase and start with an -ing word"
+why = "A state is something in progress: Sending, Reviewing. Only terminal states are different."
+fix = "Rename it, for example Send to Sending."
+[node-verb]
+severity = "warning"
+title = "Node names are verb_noun"
+why = "check_channel tells you what happens. channel does not."
+fix = "Start with a verb from the list, or add your verb to [dfa-dag] verbs."
+[node-function]
+severity = "error"
+title = "A node file has a function with the same name"
+why = "One node, one file, one job. The name in the flow is the name of the file."
+fix = "Rename the function or the file so they match."
+[flow-cycle]
+severity = "error"
+title = "The pipeline loops back"
+why = "Inside a state only a DAG is allowed. Loops belong to the machine."
+fix = "Return an outcome and let machine/gate send the job back to the state."
+[flow-decides]
+severity = "error"
+title = "The flow file has an if, a loop or a recursion"
+why = "The flow file is wiring only. A straight line of calls can never loop back."
+fix = "Put the decision in a node, or make it an outcome for the gate."
+[node-not-wired]
+severity = "error"
+title = "A node file is never used in its flow"
+why = "Dead steps make the drawing lie."
+fix = "Wire it in the flow file, or delete it."
+[node-not-reaching-post]
+severity = "error"
+title = "The result of a node never reaches post"
+why = "Either the step is not needed, or its result was forgotten."
+fix = "Pass its result on."
+[node-calls-node]
+severity = "error"
+title = "A node imports another step of the pipeline"
+why = "Then the order is no longer visible in the flow file."
+fix = "Let the flow file pass the result of one to the other."
+[wrong-import]
+severity = "error"
+title = "This arrow is not allowed"
+why = "Arrows go one way. Pipelines never call each other, and nodes only know ports."
+fix = "Shared code goes to shared/. Choosing an adapter happens in main."
+[state-loop]
+severity = "error"
+title = "A loop over states outside main"
+why = "Loops back are only allowed at the highest level."
+fix = "Move the loop to main."
+[transition-outside-gate]
+severity = "error"
+title = "The next state is chosen outside the gate"
+why = "All transitions are read in one file."
+fix = "Return an Outcome and let machine/gate choose."
+[state-not-in-main]
+severity = "error"
+title = "main never runs this state"
+why = "The machine would stop with an error when it gets there."
+fix = "Add it to the table or match in main."
+[state-not-in-gate]
+severity = "error"
+title = "The gate has no way out of this state"
+why = "The machine would get stuck here."
+fix = "Add its transitions in machine/gate."
+[state-unreachable]
+severity = "error"
+title = "No transition leads to this state"
+why = "It can never run."
+fix = "Add the transition, or remove the state."
+[state-dead-end]
+severity = "error"
+title = "This state can never reach the end"
+why = "The machine would run forever."
+fix = "Add a path to a terminal or parked state, like a retry limit that gives up."
+[catch-all]
+severity = "error"
+title = "No catch-all in main and the gate"
+why = "With _ => the compiler can no longer tell you that you forgot a state."
+fix = "Name every state."
+[effect-outside-post]
+severity = "error"
+title = "Only post may let something out"
+why = "pre and nodes can then be repeated safely, and there is one place to look when sending fails."
+fix = "Return the data and let post send, save, print or log it."
+[write-port-outside-post]
+severity = "error"
+title = "A write port or effect is used outside post"
+why = "A node that holds the write port can send."
+fix = "Give nodes the read port only."
+[job-changed]
+severity = "error"
+title = "pre or a node changes the Job"
+why = "Only post gives back a new Job. Others only read it."
+fix = "Return a new value instead."
+[vendor-outside-adapter]
+severity = "error"
+title = "An outside library is used outside adapters/"
+why = "Changing the provider should touch one adapter, not the pipelines."
+fix = "Call it in an adapter, behind a port."
+[post-no-log]
+severity = "hint"
+title = "post sends something but logs nothing"
+why = "If it is cut in the middle there is no trace of how far it got."
+fix = "Log pending, send, then log the result."
+[parallel-unsafe]
+severity = "error"
+title = "The flow starts this node in a thread, but it is not tagged threadsafe"
+why = "Nodes that run at the same time must not touch the same data."
+fix = "Make it safe and add the threadsafe tag."
+[mediator-name]
+severity = "error"
+title = "Middlemen are named <job>_mediator and live in mediators/"
+why = "Mediator is the standard name of this pattern, so everyone knows what the file does."
+fix = "Rename it, for example mediators/page_fit_mediator.threaded.rs."
+[mediator-sides]
+severity = "error"
+title = "A mediator connects at least two files"
+why = "With one side there is nothing to connect."
+fix = "Call the file directly, or add the other side."
+[side-knows-side]
+severity = "error"
+title = "The two sides of a mediator know each other or the mediator"
+why = "Only the mediator may know both. Each side can then keep its own data and run in its own thread."
+fix = "Remove the import and let the mediator pass the data."
+[mediator-no-reason]
+severity = "error"
+title = "A mediator says at the top why the direct connection is needed"
+why = "A direct connection is the exception. Whoever opens the file should see the reason first."
+fix = "Add a comment in the first 10 lines, for example: direct: page <-> printer: the page is cut until the printer says it fits"

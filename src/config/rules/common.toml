@@ -1,0 +1,75 @@
+[snake-case]
+severity = "error"
+title = "File and folder names are snake_case"
+why = "One spelling everywhere, so a name can be guessed without looking."
+fix = "Rename it, for example sendMessage.rs to send_message.rs. TypeScript may also use kebab-case."
+[vague-name]
+severity = "warning"
+title = "The file name must say its job"
+why = "utils or helpers can hold anything, so everything ends up there."
+fix = "Name it after what it does, or split it into one file per job."
+[bad-tag]
+severity = "error"
+title = "Unknown tag in the file name"
+why = "Only two tags exist: threaded and threadsafe."
+fix = "Rust and TypeScript: name.threaded.rs. Python: name_threaded.py, because a dotted name cannot be imported."
+[rust-path]
+severity = "error"
+title = "A tagged Rust file needs #[path] on its mod line"
+why = "mod resize; only looks for resize.rs, so resize.threaded.rs would not be found."
+fix = "Write #[path = \"resize.threaded.rs\"] above mod resize;"
+[parse-error]
+severity = "error"
+title = "The file could not be read as code"
+why = "Nothing in this file was checked."
+fix = "Fix the syntax error first."
+[import-cycle]
+severity = "error"
+title = "No back dependencies"
+why = "When A needs B and B needs A, neither can change or be read alone."
+fix = "Move what both need to shared/, or let a middleman call both."
+[thread-untagged]
+severity = "error"
+title = "The file starts threads but its name does not say so"
+why = "The name is the first warning that work here happens at the same time."
+fix = "Add the threaded tag to the file name."
+[thread-tag-wrong]
+severity = "error"
+title = "Tagged threaded but it starts no threads"
+why = "A wrong tag is worse than no tag."
+fix = "Remove the tag, or use threadsafe if it is only safe to run in threads."
+[threadsafe-wrong]
+severity = "error"
+title = "Tagged threadsafe but something in it is not"
+why = "Two threads could change the same thing at once."
+fix = "Take input, return output, change nothing else. Or remove the tag."
+[shared-write]
+severity = "error"
+title = "Starts threads and changes shared data with no lock"
+why = "This is where race conditions come from."
+fix = "Give each thread its own copy and merge after, or guard it with a lock."
+[threadable]
+severity = "hint"
+title = "Nothing found that stops this file from running in threads"
+why = "It could carry the threadsafe tag."
+fix = "Add the tag when you plan to run it in threads. The linter will then keep it true."
+[many-to-many]
+severity = "error"
+title = "No many-to-many connections"
+why = "With m callers and n targets there are m x n arrows to check. One file in the middle makes it m + n."
+fix = "Put one file between them, or move the targets to shared/ if everyone really needs them."
+[shortcut]
+severity = "error"
+title = "No triangles: a file and its parent do not share a parent"
+why = "If A calls B and B calls C, then A calling C too gives two ways to the same place, and the levels can no longer be read."
+fix = "Let B pass on what A needs: an adapter, a controller above both, or inheritance. Last resort in dfa-dag: a mediator that says why."
+[visuals-missing]
+severity = "error"
+title = "Every project has its picture in docs/visuals/"
+why = "The picture is the plan. No picture means nobody has agreed on the plan yet."
+fix = "With code: run patternlint graph. Before any code: draw the plan with the user and save it as docs/visuals/plan.puml and plan.svg."
+[visuals-old]
+severity = "error"
+title = "The pictures are older than the code"
+why = "A picture that is behind the code is worse than none, because it looks true."
+fix = "Run patternlint check in the project. It draws them again from the code."

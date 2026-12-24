@@ -1,0 +1,75 @@
+[missing-main]
+severity = "error"
+title = "One door in, one door out"
+why = "The main controller and the main gateway are the two ends of every workflow."
+fix = "Create main_controller/ and main_gateway/, or map your folder names in patternlint.toml."
+[sub-no-main]
+severity = "error"
+title = "A group has no main file"
+why = "Every level is opened the same way: through its main."
+fix = "Add main.py to the group folder."
+[no-pair]
+severity = "error"
+title = "A sub-controller and its sub-gateway come in pairs"
+why = "The data on the left has one matching door on the right."
+fix = "Create the folder with the same name on the other side, or move the group."
+[skip-level]
+severity = "error"
+title = "Drill down one level at a time"
+why = "If levels can be skipped, the workflow can no longer be followed from the top."
+fix = "Call the main of the next level and let it call further down."
+[upward-import]
+severity = "error"
+title = "A lower level calls a higher one"
+why = "Results go back up as return values, not as calls."
+fix = "Return the data, or move the shared part to shared/."
+[cross-group]
+severity = "error"
+title = "Two groups talk directly"
+why = "A bug in one group could then come from any other."
+fix = "Move the shared part to shared/, or let the level above call both."
+[wrong-gateway]
+severity = "error"
+title = "A sub-controller uses the gateway of another group"
+why = "Each group only reaches the data its own gateway lists."
+fix = "Use the group's own sub-gateway and list the data there."
+[gateway-calls-controller]
+severity = "error"
+title = "A gateway calls a controller"
+why = "Controllers hold data and order. Gateways do. The arrow only goes right."
+fix = "Pass the data in as an argument."
+[library-up]
+severity = "error"
+title = "A library calls a controller or gateway"
+why = "A library is told what to do and does not know who is asking."
+fix = "Take the data or the connection as an argument."
+[library-cross]
+severity = "error"
+title = "Two libraries talk directly"
+why = "Library code should stand alone, so a workflow is never hidden between libraries."
+fix = "Move the common part to shared/, or let the controller pass the result from one to the other."
+[controller-acts]
+severity = "error"
+title = "A controller does something to the outside"
+why = "A controller only gets, cuts up and packs data."
+fix = "Move the write, send or run to the gateway."
+[connection-outside-gateway]
+severity = "error"
+title = "A connection is opened outside the gateway"
+why = "One door out: every read and write can be logged and limited in one place."
+fix = "Ask the group's gateway for the data."
+[data-name-unknown]
+severity = "error"
+title = "A sub-gateway lists data the main gateway does not have"
+why = "It would be refused when the program runs."
+fix = "Fix the name, or add it to the main gateway."
+[entry-name]
+severity = "warning"
+title = "This sub-controller opens differently from the others"
+why = "A consistent workflow means every group starts with the same function."
+fix = "Rename its entry function."
+[core-to-core]
+severity = "error"
+title = "Core code on the controller side touches core code on the gateway side"
+why = "Only the mains cross over. A shortcut below them hides part of the workflow."
+fix = "Go up to the sub-controller main and let it call the sub-gateway main. This pattern has no mediator."

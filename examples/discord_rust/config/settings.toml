@@ -1,0 +1,4 @@
+provider = "claude"        # claude | gemini
+storage = "sqlite"         # sqlite | postgres
+allowed_channels = ["general", "help"]
+owner = "owner-dm"

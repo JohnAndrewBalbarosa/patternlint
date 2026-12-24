@@ -1,0 +1,44 @@
+# Defaults of the tool. A project overrides them in its own patternlint.toml.
+root = ""
+exclude = ["tests/*", "*/tests/*", "test_*", "*/test_*", "*.test.ts", "*.test.tsx", "tests.rs", "*/tests.rs", "conftest.py", "*/conftest.py", "examples/*", "benches/*"]
+vague_names = ["utils", "util", "helpers", "helper", "misc", "common", "stuff", "manager", "temp", "new", "final"]
+vendors = [
+  "requests", "httpx", "aiohttp", "urllib.request", "sqlite3", "psycopg", "psycopg2", "pymongo", "redis", "smtplib",
+  "imaplib", "subprocess", "socket", "boto3", "anthropic", "openai", "discord", "playwright", "selenium",
+  "reqwest", "rusqlite", "sqlx", "serenity", "twilight_http", "hyper", "std::process::Command", "std::net", "tokio::net", "tokio::process",
+  "axios", "pg", "better-sqlite3", "mongodb", "nodemailer", "child_process", "node:child_process", "discord.js",
+]
+
+# Files made to be used by many. Everything else must stay one-to-one, one-to-many or many-to-one.
+hubs = ["shared/*", "*/shared/*", "ports/*", "machine/*", "main_gateway/*", "settings.*", "*/__init__.py"]
+
+[visuals]
+folder = "docs/visuals"      # graph.svg, graph.puml and index.html are drawn here; plan.* is yours
+margin_minutes = 5           # how far the pictures may be behind the code
+uml = [".puml", ".mmd"]      # one of these, so a program can read the plan
+images = [".svg", ".png"]    # and one of these, so a person can
+gated = ["git commit", "git push", "gh repo create", "gh pr create", "gh release create"]
+
+[severity]
+
+[dfa-dag]
+terminal = ["Done"]          # the machine stops here for good
+parked = []                  # the machine stops here and waits for a person, like Waiting
+folders = ["machine", "pipelines", "shared", "ports", "adapters", "mediators", "config", "clients"]
+verbs = [
+  "apply", "ask", "build", "check", "clamp", "classify", "clean", "compute", "count", "cut", "decide", "draw", "fetch",
+  "fill", "filter", "find", "format", "group", "list", "load", "make", "match", "measure", "merge", "order", "pack",
+  "parse", "pick", "plan", "rank", "read", "render", "resize", "resolve", "score", "select", "set", "sort", "split",
+  "strip", "trim", "validate",
+]
+effect_verbs = ["send", "save", "write", "switch", "delete", "publish", "move", "run", "show", "notify"]
+
+[controller-gateway]
+main_controller = "main_controller"
+sub_controllers = "sub_controllers"
+main_gateway = "main_gateway"
+sub_gateways = "sub_gateways"
+shared = ["shared"]
+sources = ["data_sources", "adapters"]     # only the main gateway may open these
+entries = ["main", "__main__", "cli", "app", "server"]
+entry_function = ""                        # empty: the name most sub-controllers already use

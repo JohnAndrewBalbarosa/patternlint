@@ -1,0 +1,6 @@
+pattern = "dfa-dag"
+root = "src"
+
+[dfa-dag]
+terminal = ["Done"]
+parked = ["Waiting"]

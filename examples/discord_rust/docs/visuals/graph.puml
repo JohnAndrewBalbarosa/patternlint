@@ -1,0 +1,387 @@
+@startuml machine
+[*] --> Receiving
+Receiving --> Understanding : Mention
+Receiving --> Drafting : Announce
+Receiving --> Summarizing : Tick
+Receiving --> Done : Ignore
+Receiving --> Escalating : Failed
+Understanding --> Sending : Answer
+Understanding --> Escalating : NeedOwner
+Understanding --> Escalating : Failed
+Drafting --> Reviewing : Ready
+Drafting --> Escalating : Failed
+Reviewing --> Waiting : Asked
+Reviewing --> Escalating : Failed
+Waiting --> Sending : Approved
+Waiting --> Drafting : Edit
+Waiting --> Recording : Rejected
+Waiting --> Recording : Expired
+Summarizing --> Sending : Ready
+Summarizing --> Escalating : Failed
+Sending --> Recording : Sent
+Sending --> Sending : Retry
+Sending --> Escalating : GaveUp
+Escalating --> Recording : Notified
+Escalating --> Recording : Failed
+Recording --> Done : Saved
+Recording --> Done : Failed
+Done --> [*]
+@enduml
+
+@startuml receiving
+component "pipelines/receiving/pre.rs" as pipelines_sreceiving_spre_drs
+component "pipelines/receiving/check_channel.rs" as pipelines_sreceiving_scheck__channel_drs
+component "pipelines/receiving/check_author.threadsafe.rs" as pipelines_sreceiving_scheck__author_dthreadsafe_drs
+component "pipelines/receiving/load_status.rs" as pipelines_sreceiving_sload__status_drs
+component "pipelines/receiving/pick_route.rs" as pipelines_sreceiving_spick__route_drs
+component "pipelines/receiving/post.rs" as pipelines_sreceiving_spost_drs
+pipelines_sreceiving_spre_drs --> pipelines_sreceiving_scheck__channel_drs
+pipelines_sreceiving_spre_drs --> pipelines_sreceiving_scheck__author_dthreadsafe_drs
+pipelines_sreceiving_spre_drs --> pipelines_sreceiving_sload__status_drs
+pipelines_sreceiving_scheck__author_dthreadsafe_drs --> pipelines_sreceiving_spick__route_drs
+pipelines_sreceiving_scheck__channel_drs --> pipelines_sreceiving_spick__route_drs
+pipelines_sreceiving_sload__status_drs --> pipelines_sreceiving_spick__route_drs
+pipelines_sreceiving_spick__route_drs --> pipelines_sreceiving_spost_drs
+@enduml
+
+@startuml understanding
+component "pipelines/understanding/pre.rs" as pipelines_sunderstanding_spre_drs
+component "pipelines/understanding/load_context.rs" as pipelines_sunderstanding_sload__context_drs
+component "pipelines/understanding/load_persona.rs" as pipelines_sunderstanding_sload__persona_drs
+component "pipelines/understanding/find_sensitive.rs" as pipelines_sunderstanding_sfind__sensitive_drs
+component "shared/nodes/ask_ai.rs" as shared_snodes_sask__ai_drs
+component "pipelines/understanding/apply_policy.rs" as pipelines_sunderstanding_sapply__policy_drs
+component "pipelines/understanding/post.rs" as pipelines_sunderstanding_spost_drs
+pipelines_sunderstanding_spre_drs --> pipelines_sunderstanding_sload__context_drs
+pipelines_sunderstanding_spre_drs --> pipelines_sunderstanding_sload__persona_drs
+pipelines_sunderstanding_spre_drs --> pipelines_sunderstanding_sfind__sensitive_drs
+pipelines_sunderstanding_sload__context_drs --> shared_snodes_sask__ai_drs
+pipelines_sunderstanding_sload__persona_drs --> shared_snodes_sask__ai_drs
+pipelines_sunderstanding_sfind__sensitive_drs --> pipelines_sunderstanding_sapply__policy_drs
+shared_snodes_sask__ai_drs --> pipelines_sunderstanding_sapply__policy_drs
+pipelines_sunderstanding_sapply__policy_drs --> pipelines_sunderstanding_spost_drs
+@enduml
+
+@startuml drafting
+component "pipelines/drafting/pre.rs" as pipelines_sdrafting_spre_drs
+component "pipelines/drafting/load_persona.rs" as pipelines_sdrafting_sload__persona_drs
+component "pipelines/drafting/load_past.rs" as pipelines_sdrafting_sload__past_drs
+component "shared/nodes/ask_ai.rs" as shared_snodes_sask__ai_drs
+component "pipelines/drafting/check_draft.rs" as pipelines_sdrafting_scheck__draft_drs
+component "pipelines/drafting/post.rs" as pipelines_sdrafting_spost_drs
+pipelines_sdrafting_spre_drs --> pipelines_sdrafting_sload__persona_drs
+pipelines_sdrafting_spre_drs --> pipelines_sdrafting_sload__past_drs
+pipelines_sdrafting_sload__past_drs --> shared_snodes_sask__ai_drs
+pipelines_sdrafting_sload__persona_drs --> shared_snodes_sask__ai_drs
+shared_snodes_sask__ai_drs --> pipelines_sdrafting_scheck__draft_drs
+pipelines_sdrafting_scheck__draft_drs --> pipelines_sdrafting_spost_drs
+@enduml
+
+@startuml reviewing
+component "pipelines/reviewing/pre.rs" as pipelines_sreviewing_spre_drs
+component "pipelines/reviewing/build_preview.rs" as pipelines_sreviewing_sbuild__preview_drs
+component "pipelines/reviewing/build_buttons.rs" as pipelines_sreviewing_sbuild__buttons_drs
+component "pipelines/reviewing/post.rs" as pipelines_sreviewing_spost_drs
+pipelines_sreviewing_spre_drs --> pipelines_sreviewing_sbuild__preview_drs
+pipelines_sreviewing_spre_drs --> pipelines_sreviewing_sbuild__buttons_drs
+pipelines_sreviewing_sbuild__buttons_drs --> pipelines_sreviewing_spost_drs
+pipelines_sreviewing_sbuild__preview_drs --> pipelines_sreviewing_spost_drs
+@enduml
+
+@startuml summarizing
+component "pipelines/summarizing/pre.rs" as pipelines_ssummarizing_spre_drs
+component "pipelines/summarizing/load_messages.rs" as pipelines_ssummarizing_sload__messages_drs
+component "pipelines/summarizing/load_stats.rs" as pipelines_ssummarizing_sload__stats_drs
+component "pipelines/summarizing/group_topics.rs" as pipelines_ssummarizing_sgroup__topics_drs
+component "shared/nodes/ask_ai.rs" as shared_snodes_sask__ai_drs
+component "pipelines/summarizing/post.rs" as pipelines_ssummarizing_spost_drs
+pipelines_ssummarizing_spre_drs --> pipelines_ssummarizing_sload__messages_drs
+pipelines_ssummarizing_spre_drs --> pipelines_ssummarizing_sload__stats_drs
+pipelines_ssummarizing_sload__messages_drs --> pipelines_ssummarizing_sgroup__topics_drs
+pipelines_ssummarizing_sgroup__topics_drs --> shared_snodes_sask__ai_drs
+pipelines_ssummarizing_sload__stats_drs --> shared_snodes_sask__ai_drs
+shared_snodes_sask__ai_drs --> pipelines_ssummarizing_spost_drs
+@enduml
+
+@startuml sending
+component "pipelines/sending/pre.rs" as pipelines_ssending_spre_drs
+component "pipelines/sending/check_target.rs" as pipelines_ssending_scheck__target_drs
+component "pipelines/sending/strip_pings.rs" as pipelines_ssending_sstrip__pings_drs
+component "pipelines/sending/split_text.rs" as pipelines_ssending_ssplit__text_drs
+component "pipelines/sending/post.rs" as pipelines_ssending_spost_drs
+pipelines_ssending_spre_drs --> pipelines_ssending_scheck__target_drs
+pipelines_ssending_spre_drs --> pipelines_ssending_sstrip__pings_drs
+pipelines_ssending_sstrip__pings_drs --> pipelines_ssending_ssplit__text_drs
+pipelines_ssending_scheck__target_drs --> pipelines_ssending_spost_drs
+pipelines_ssending_ssplit__text_drs --> pipelines_ssending_spost_drs
+@enduml
+
+@startuml escalating
+component "pipelines/escalating/pre.rs" as pipelines_sescalating_spre_drs
+component "pipelines/escalating/build_summary.rs" as pipelines_sescalating_sbuild__summary_drs
+component "pipelines/escalating/build_link.rs" as pipelines_sescalating_sbuild__link_drs
+component "pipelines/escalating/build_notice.rs" as pipelines_sescalating_sbuild__notice_drs
+component "pipelines/escalating/post.rs" as pipelines_sescalating_spost_drs
+pipelines_sescalating_spre_drs --> pipelines_sescalating_sbuild__summary_drs
+pipelines_sescalating_spre_drs --> pipelines_sescalating_sbuild__link_drs
+pipelines_sescalating_spre_drs --> pipelines_sescalating_sbuild__notice_drs
+pipelines_sescalating_sbuild__link_drs --> pipelines_sescalating_spost_drs
+pipelines_sescalating_sbuild__notice_drs --> pipelines_sescalating_spost_drs
+pipelines_sescalating_sbuild__summary_drs --> pipelines_sescalating_spost_drs
+@enduml
+
+@startuml recording
+component "pipelines/recording/pre.rs" as pipelines_srecording_spre_drs
+component "pipelines/recording/build_decision.rs" as pipelines_srecording_sbuild__decision_drs
+component "pipelines/recording/build_stats.rs" as pipelines_srecording_sbuild__stats_drs
+component "pipelines/recording/find_expired.rs" as pipelines_srecording_sfind__expired_drs
+component "pipelines/recording/post.rs" as pipelines_srecording_spost_drs
+pipelines_srecording_spre_drs --> pipelines_srecording_sbuild__decision_drs
+pipelines_srecording_spre_drs --> pipelines_srecording_sbuild__stats_drs
+pipelines_srecording_spre_drs --> pipelines_srecording_sfind__expired_drs
+pipelines_srecording_sbuild__decision_drs --> pipelines_srecording_spost_drs
+pipelines_srecording_sbuild__stats_drs --> pipelines_srecording_spost_drs
+pipelines_srecording_sfind__expired_drs --> pipelines_srecording_spost_drs
+@enduml
+
+@startuml files
+component "main.rs" as main_drs
+component "adapters/ai/claude.rs" as adapters_sai_sclaude_drs
+component "adapters/ai/gemini.rs" as adapters_sai_sgemini_drs
+component "adapters/config/files.rs" as adapters_sconfig_sfiles_drs
+component "adapters/messenger/discord.rs" as adapters_smessenger_sdiscord_drs
+component "adapters/storage/postgres.rs" as adapters_sstorage_spostgres_drs
+component "adapters/storage/sqlite.rs" as adapters_sstorage_ssqlite_drs
+component "machine/gate.rs" as machine_sgate_drs
+component "machine/job.rs" as machine_sjob_drs
+component "machine/state.rs" as machine_sstate_drs
+component "mediators/send_log_mediator.threaded.rs" as mediators_ssend__log__mediator_dthreaded_drs
+component "pipelines/drafting/check_draft.rs" as pipelines_sdrafting_scheck__draft_drs
+component "pipelines/drafting/load_past.rs" as pipelines_sdrafting_sload__past_drs
+component "pipelines/drafting/load_persona.rs" as pipelines_sdrafting_sload__persona_drs
+component "pipelines/drafting/mod.rs" as pipelines_sdrafting_smod_drs
+component "pipelines/drafting/post.rs" as pipelines_sdrafting_spost_drs
+component "pipelines/drafting/pre.rs" as pipelines_sdrafting_spre_drs
+component "pipelines/escalating/build_link.rs" as pipelines_sescalating_sbuild__link_drs
+component "pipelines/escalating/build_notice.rs" as pipelines_sescalating_sbuild__notice_drs
+component "pipelines/escalating/build_summary.rs" as pipelines_sescalating_sbuild__summary_drs
+component "pipelines/escalating/mod.rs" as pipelines_sescalating_smod_drs
+component "pipelines/escalating/post.rs" as pipelines_sescalating_spost_drs
+component "pipelines/escalating/pre.rs" as pipelines_sescalating_spre_drs
+component "pipelines/receiving/check_author.threadsafe.rs" as pipelines_sreceiving_scheck__author_dthreadsafe_drs
+component "pipelines/receiving/check_channel.rs" as pipelines_sreceiving_scheck__channel_drs
+component "pipelines/receiving/load_status.rs" as pipelines_sreceiving_sload__status_drs
+component "pipelines/receiving/mod.rs" as pipelines_sreceiving_smod_drs
+component "pipelines/receiving/pick_route.rs" as pipelines_sreceiving_spick__route_drs
+component "pipelines/receiving/post.rs" as pipelines_sreceiving_spost_drs
+component "pipelines/receiving/pre.rs" as pipelines_sreceiving_spre_drs
+component "pipelines/recording/build_decision.rs" as pipelines_srecording_sbuild__decision_drs
+component "pipelines/recording/build_stats.rs" as pipelines_srecording_sbuild__stats_drs
+component "pipelines/recording/find_expired.rs" as pipelines_srecording_sfind__expired_drs
+component "pipelines/recording/mod.rs" as pipelines_srecording_smod_drs
+component "pipelines/recording/post.rs" as pipelines_srecording_spost_drs
+component "pipelines/recording/pre.rs" as pipelines_srecording_spre_drs
+component "pipelines/reviewing/build_buttons.rs" as pipelines_sreviewing_sbuild__buttons_drs
+component "pipelines/reviewing/build_preview.rs" as pipelines_sreviewing_sbuild__preview_drs
+component "pipelines/reviewing/mod.rs" as pipelines_sreviewing_smod_drs
+component "pipelines/reviewing/post.rs" as pipelines_sreviewing_spost_drs
+component "pipelines/reviewing/pre.rs" as pipelines_sreviewing_spre_drs
+component "pipelines/sending/check_target.rs" as pipelines_ssending_scheck__target_drs
+component "pipelines/sending/mod.rs" as pipelines_ssending_smod_drs
+component "pipelines/sending/post.rs" as pipelines_ssending_spost_drs
+component "pipelines/sending/pre.rs" as pipelines_ssending_spre_drs
+component "pipelines/sending/split_text.rs" as pipelines_ssending_ssplit__text_drs
+component "pipelines/sending/strip_pings.rs" as pipelines_ssending_sstrip__pings_drs
+component "pipelines/summarizing/group_topics.rs" as pipelines_ssummarizing_sgroup__topics_drs
+component "pipelines/summarizing/load_messages.rs" as pipelines_ssummarizing_sload__messages_drs
+component "pipelines/summarizing/load_stats.rs" as pipelines_ssummarizing_sload__stats_drs
+component "pipelines/summarizing/mod.rs" as pipelines_ssummarizing_smod_drs
+component "pipelines/summarizing/post.rs" as pipelines_ssummarizing_spost_drs
+component "pipelines/summarizing/pre.rs" as pipelines_ssummarizing_spre_drs
+component "pipelines/understanding/apply_policy.rs" as pipelines_sunderstanding_sapply__policy_drs
+component "pipelines/understanding/find_sensitive.rs" as pipelines_sunderstanding_sfind__sensitive_drs
+component "pipelines/understanding/load_context.rs" as pipelines_sunderstanding_sload__context_drs
+component "pipelines/understanding/load_persona.rs" as pipelines_sunderstanding_sload__persona_drs
+component "pipelines/understanding/mod.rs" as pipelines_sunderstanding_smod_drs
+component "pipelines/understanding/post.rs" as pipelines_sunderstanding_spost_drs
+component "pipelines/understanding/pre.rs" as pipelines_sunderstanding_spre_drs
+component "ports/read.rs" as ports_sread_drs
+component "ports/write.rs" as ports_swrite_drs
+component "shared/effects/save_record.rs" as shared_seffects_ssave__record_drs
+component "shared/effects/send_message.rs" as shared_seffects_ssend__message_drs
+component "shared/nodes/ask_ai.rs" as shared_snodes_sask__ai_drs
+main_drs --> adapters_sai_sclaude_drs
+main_drs --> adapters_sai_sgemini_drs
+main_drs --> adapters_sconfig_sfiles_drs
+main_drs --> adapters_smessenger_sdiscord_drs
+main_drs --> adapters_sstorage_spostgres_drs
+main_drs --> adapters_sstorage_ssqlite_drs
+main_drs --> machine_sgate_drs
+main_drs --> machine_sjob_drs
+main_drs --> machine_sstate_drs
+main_drs --> pipelines_sdrafting_smod_drs
+main_drs --> pipelines_sescalating_smod_drs
+main_drs --> pipelines_sreceiving_smod_drs
+main_drs --> pipelines_srecording_smod_drs
+main_drs --> pipelines_sreviewing_smod_drs
+main_drs --> pipelines_ssending_smod_drs
+main_drs --> pipelines_ssummarizing_smod_drs
+main_drs --> pipelines_sunderstanding_smod_drs
+main_drs --> ports_sread_drs
+main_drs --> ports_swrite_drs
+adapters_sai_sclaude_drs --> machine_sjob_drs
+adapters_sai_sclaude_drs --> ports_sread_drs
+adapters_sai_sgemini_drs --> machine_sjob_drs
+adapters_sai_sgemini_drs --> ports_sread_drs
+adapters_sconfig_sfiles_drs --> machine_sjob_drs
+adapters_sconfig_sfiles_drs --> ports_sread_drs
+adapters_smessenger_sdiscord_drs --> machine_sjob_drs
+adapters_smessenger_sdiscord_drs --> ports_sread_drs
+adapters_smessenger_sdiscord_drs --> ports_swrite_drs
+adapters_sstorage_spostgres_drs --> ports_swrite_drs
+adapters_sstorage_ssqlite_drs --> ports_swrite_drs
+machine_sgate_drs --> machine_sstate_drs
+mediators_ssend__log__mediator_dthreaded_drs --> ports_swrite_drs
+mediators_ssend__log__mediator_dthreaded_drs --> shared_seffects_ssave__record_drs
+mediators_ssend__log__mediator_dthreaded_drs --> shared_seffects_ssend__message_drs
+pipelines_sdrafting_scheck__draft_drs --> machine_sjob_drs
+pipelines_sdrafting_sload__past_drs --> machine_sjob_drs
+pipelines_sdrafting_sload__past_drs --> ports_sread_drs
+pipelines_sdrafting_sload__persona_drs --> machine_sjob_drs
+pipelines_sdrafting_sload__persona_drs --> ports_sread_drs
+pipelines_sdrafting_smod_drs --> machine_sjob_drs
+pipelines_sdrafting_smod_drs --> machine_sstate_drs
+pipelines_sdrafting_smod_drs --> pipelines_sdrafting_scheck__draft_drs
+pipelines_sdrafting_smod_drs --> pipelines_sdrafting_sload__past_drs
+pipelines_sdrafting_smod_drs --> pipelines_sdrafting_sload__persona_drs
+pipelines_sdrafting_smod_drs --> pipelines_sdrafting_spost_drs
+pipelines_sdrafting_smod_drs --> pipelines_sdrafting_spre_drs
+pipelines_sdrafting_smod_drs --> shared_snodes_sask__ai_drs
+pipelines_sdrafting_spost_drs --> machine_sjob_drs
+pipelines_sdrafting_spost_drs --> machine_sstate_drs
+pipelines_sdrafting_spost_drs --> ports_swrite_drs
+pipelines_sdrafting_spost_drs --> shared_seffects_ssave__record_drs
+pipelines_sdrafting_spre_drs --> machine_sjob_drs
+pipelines_sescalating_sbuild__link_drs --> machine_sjob_drs
+pipelines_sescalating_sbuild__notice_drs --> machine_sjob_drs
+pipelines_sescalating_sbuild__summary_drs --> machine_sjob_drs
+pipelines_sescalating_smod_drs --> machine_sjob_drs
+pipelines_sescalating_smod_drs --> machine_sstate_drs
+pipelines_sescalating_smod_drs --> pipelines_sescalating_sbuild__link_drs
+pipelines_sescalating_smod_drs --> pipelines_sescalating_sbuild__notice_drs
+pipelines_sescalating_smod_drs --> pipelines_sescalating_sbuild__summary_drs
+pipelines_sescalating_smod_drs --> pipelines_sescalating_spost_drs
+pipelines_sescalating_smod_drs --> pipelines_sescalating_spre_drs
+pipelines_sescalating_spost_drs --> machine_sjob_drs
+pipelines_sescalating_spost_drs --> machine_sstate_drs
+pipelines_sescalating_spost_drs --> ports_swrite_drs
+pipelines_sescalating_spost_drs --> shared_seffects_ssave__record_drs
+pipelines_sescalating_spost_drs --> shared_seffects_ssend__message_drs
+pipelines_sescalating_spre_drs --> machine_sjob_drs
+pipelines_sreceiving_scheck__author_dthreadsafe_drs --> machine_sjob_drs
+pipelines_sreceiving_scheck__channel_drs --> machine_sjob_drs
+pipelines_sreceiving_sload__status_drs --> machine_sjob_drs
+pipelines_sreceiving_sload__status_drs --> ports_sread_drs
+pipelines_sreceiving_smod_drs --> machine_sjob_drs
+pipelines_sreceiving_smod_drs --> machine_sstate_drs
+pipelines_sreceiving_smod_drs --> pipelines_sreceiving_scheck__author_dthreadsafe_drs
+pipelines_sreceiving_smod_drs --> pipelines_sreceiving_scheck__channel_drs
+pipelines_sreceiving_smod_drs --> pipelines_sreceiving_sload__status_drs
+pipelines_sreceiving_smod_drs --> pipelines_sreceiving_spick__route_drs
+pipelines_sreceiving_smod_drs --> pipelines_sreceiving_spost_drs
+pipelines_sreceiving_smod_drs --> pipelines_sreceiving_spre_drs
+pipelines_sreceiving_spick__route_drs --> machine_sjob_drs
+pipelines_sreceiving_spost_drs --> machine_sjob_drs
+pipelines_sreceiving_spost_drs --> machine_sstate_drs
+pipelines_sreceiving_spost_drs --> ports_swrite_drs
+pipelines_sreceiving_spost_drs --> shared_seffects_ssave__record_drs
+pipelines_sreceiving_spre_drs --> machine_sjob_drs
+pipelines_srecording_sbuild__decision_drs --> machine_sjob_drs
+pipelines_srecording_sbuild__stats_drs --> machine_sjob_drs
+pipelines_srecording_sfind__expired_drs --> machine_sjob_drs
+pipelines_srecording_sfind__expired_drs --> ports_sread_drs
+pipelines_srecording_smod_drs --> machine_sjob_drs
+pipelines_srecording_smod_drs --> machine_sstate_drs
+pipelines_srecording_smod_drs --> pipelines_srecording_sbuild__decision_drs
+pipelines_srecording_smod_drs --> pipelines_srecording_sbuild__stats_drs
+pipelines_srecording_smod_drs --> pipelines_srecording_sfind__expired_drs
+pipelines_srecording_smod_drs --> pipelines_srecording_spost_drs
+pipelines_srecording_smod_drs --> pipelines_srecording_spre_drs
+pipelines_srecording_spost_drs --> machine_sjob_drs
+pipelines_srecording_spost_drs --> machine_sstate_drs
+pipelines_srecording_spost_drs --> ports_swrite_drs
+pipelines_srecording_spost_drs --> shared_seffects_ssave__record_drs
+pipelines_srecording_spre_drs --> machine_sjob_drs
+pipelines_sreviewing_sbuild__buttons_drs --> machine_sjob_drs
+pipelines_sreviewing_sbuild__preview_drs --> machine_sjob_drs
+pipelines_sreviewing_smod_drs --> machine_sjob_drs
+pipelines_sreviewing_smod_drs --> machine_sstate_drs
+pipelines_sreviewing_smod_drs --> pipelines_sreviewing_sbuild__buttons_drs
+pipelines_sreviewing_smod_drs --> pipelines_sreviewing_sbuild__preview_drs
+pipelines_sreviewing_smod_drs --> pipelines_sreviewing_spost_drs
+pipelines_sreviewing_smod_drs --> pipelines_sreviewing_spre_drs
+pipelines_sreviewing_spost_drs --> machine_sjob_drs
+pipelines_sreviewing_spost_drs --> machine_sstate_drs
+pipelines_sreviewing_spost_drs --> ports_swrite_drs
+pipelines_sreviewing_spost_drs --> shared_seffects_ssave__record_drs
+pipelines_sreviewing_spost_drs --> shared_seffects_ssend__message_drs
+pipelines_sreviewing_spre_drs --> machine_sjob_drs
+pipelines_ssending_scheck__target_drs --> machine_sjob_drs
+pipelines_ssending_scheck__target_drs --> ports_sread_drs
+pipelines_ssending_smod_drs --> machine_sjob_drs
+pipelines_ssending_smod_drs --> machine_sstate_drs
+pipelines_ssending_smod_drs --> pipelines_ssending_scheck__target_drs
+pipelines_ssending_smod_drs --> pipelines_ssending_spost_drs
+pipelines_ssending_smod_drs --> pipelines_ssending_spre_drs
+pipelines_ssending_smod_drs --> pipelines_ssending_ssplit__text_drs
+pipelines_ssending_smod_drs --> pipelines_ssending_sstrip__pings_drs
+pipelines_ssending_spost_drs --> machine_sjob_drs
+pipelines_ssending_spost_drs --> machine_sstate_drs
+pipelines_ssending_spost_drs --> mediators_ssend__log__mediator_dthreaded_drs
+pipelines_ssending_spost_drs --> ports_swrite_drs
+pipelines_ssending_spre_drs --> machine_sjob_drs
+pipelines_ssending_sstrip__pings_drs --> machine_sjob_drs
+pipelines_ssummarizing_sgroup__topics_drs --> machine_sjob_drs
+pipelines_ssummarizing_sload__messages_drs --> machine_sjob_drs
+pipelines_ssummarizing_sload__messages_drs --> ports_sread_drs
+pipelines_ssummarizing_sload__stats_drs --> machine_sjob_drs
+pipelines_ssummarizing_sload__stats_drs --> ports_sread_drs
+pipelines_ssummarizing_smod_drs --> machine_sjob_drs
+pipelines_ssummarizing_smod_drs --> machine_sstate_drs
+pipelines_ssummarizing_smod_drs --> pipelines_ssummarizing_sgroup__topics_drs
+pipelines_ssummarizing_smod_drs --> pipelines_ssummarizing_sload__messages_drs
+pipelines_ssummarizing_smod_drs --> pipelines_ssummarizing_sload__stats_drs
+pipelines_ssummarizing_smod_drs --> pipelines_ssummarizing_spost_drs
+pipelines_ssummarizing_smod_drs --> pipelines_ssummarizing_spre_drs
+pipelines_ssummarizing_smod_drs --> shared_snodes_sask__ai_drs
+pipelines_ssummarizing_spost_drs --> machine_sjob_drs
+pipelines_ssummarizing_spost_drs --> machine_sstate_drs
+pipelines_ssummarizing_spost_drs --> ports_swrite_drs
+pipelines_ssummarizing_spost_drs --> shared_seffects_ssave__record_drs
+pipelines_ssummarizing_spre_drs --> machine_sjob_drs
+pipelines_sunderstanding_sapply__policy_drs --> machine_sjob_drs
+pipelines_sunderstanding_sfind__sensitive_drs --> machine_sjob_drs
+pipelines_sunderstanding_sload__context_drs --> machine_sjob_drs
+pipelines_sunderstanding_sload__context_drs --> ports_sread_drs
+pipelines_sunderstanding_sload__persona_drs --> machine_sjob_drs
+pipelines_sunderstanding_sload__persona_drs --> ports_sread_drs
+pipelines_sunderstanding_smod_drs --> machine_sjob_drs
+pipelines_sunderstanding_smod_drs --> machine_sstate_drs
+pipelines_sunderstanding_smod_drs --> pipelines_sunderstanding_sapply__policy_drs
+pipelines_sunderstanding_smod_drs --> pipelines_sunderstanding_sfind__sensitive_drs
+pipelines_sunderstanding_smod_drs --> pipelines_sunderstanding_sload__context_drs
+pipelines_sunderstanding_smod_drs --> pipelines_sunderstanding_sload__persona_drs
+pipelines_sunderstanding_smod_drs --> pipelines_sunderstanding_spost_drs
+pipelines_sunderstanding_smod_drs --> pipelines_sunderstanding_spre_drs
+pipelines_sunderstanding_smod_drs --> shared_snodes_sask__ai_drs
+pipelines_sunderstanding_spost_drs --> machine_sjob_drs
+pipelines_sunderstanding_spost_drs --> machine_sstate_drs
+pipelines_sunderstanding_spost_drs --> ports_swrite_drs
+pipelines_sunderstanding_spost_drs --> shared_seffects_ssave__record_drs
+pipelines_sunderstanding_spre_drs --> machine_sjob_drs
+ports_sread_drs --> machine_sjob_drs
+shared_seffects_ssave__record_drs --> ports_swrite_drs
+shared_seffects_ssend__message_drs --> ports_swrite_drs
+shared_snodes_sask__ai_drs --> machine_sjob_drs
+shared_snodes_sask__ai_drs --> ports_sread_drs
+@enduml

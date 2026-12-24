@@ -1,0 +1,53 @@
+@startuml levels
+component "data_sources" as data__sources
+component "main" as main
+component "main_controller" as main__controller
+component "main_gateway" as main__gateway
+component "sub_controllers/articles" as sub__controllers_sarticles
+component "sub_controllers/articles/images" as sub__controllers_sarticles_simages
+component "sub_controllers/readers" as sub__controllers_sreaders
+component "sub_gateways/articles" as sub__gateways_sarticles
+component "sub_gateways/articles/images" as sub__gateways_sarticles_simages
+component "sub_gateways/readers" as sub__gateways_sreaders
+main --> main__controller
+main__controller --> sub__controllers_sarticles
+main__controller --> sub__controllers_sreaders
+main__gateway --> data__sources
+sub__controllers_sarticles --> sub__controllers_sarticles_simages
+sub__controllers_sarticles --> sub__gateways_sarticles
+sub__controllers_sarticles_simages --> sub__gateways_sarticles_simages
+sub__controllers_sreaders --> sub__gateways_sreaders
+sub__gateways_sarticles --> main__gateway
+sub__gateways_sarticles_simages --> main__gateway
+sub__gateways_sreaders --> main__gateway
+@enduml
+
+@startuml files
+component "main.py" as main_dpy
+component "data_sources/disk.py" as data__sources_sdisk_dpy
+component "main_controller/main.py" as main__controller_smain_dpy
+component "main_gateway/main.py" as main__gateway_smain_dpy
+component "sub_controllers/articles/cut_text.py" as sub__controllers_sarticles_scut__text_dpy
+component "sub_controllers/articles/main.py" as sub__controllers_sarticles_smain_dpy
+component "sub_controllers/articles/pack_page.py" as sub__controllers_sarticles_spack__page_dpy
+component "sub_controllers/articles/images/main.py" as sub__controllers_sarticles_simages_smain_dpy
+component "sub_controllers/readers/main.py" as sub__controllers_sreaders_smain_dpy
+component "sub_controllers/readers/pack_letter.py" as sub__controllers_sreaders_spack__letter_dpy
+component "sub_gateways/articles/main.py" as sub__gateways_sarticles_smain_dpy
+component "sub_gateways/articles/images/main.py" as sub__gateways_sarticles_simages_smain_dpy
+component "sub_gateways/readers/main.py" as sub__gateways_sreaders_smain_dpy
+main_dpy --> main__controller_smain_dpy
+main__controller_smain_dpy --> sub__controllers_sarticles_smain_dpy
+main__controller_smain_dpy --> sub__controllers_sreaders_smain_dpy
+main__gateway_smain_dpy --> data__sources_sdisk_dpy
+sub__controllers_sarticles_smain_dpy --> sub__controllers_sarticles_scut__text_dpy
+sub__controllers_sarticles_smain_dpy --> sub__controllers_sarticles_simages_smain_dpy
+sub__controllers_sarticles_smain_dpy --> sub__controllers_sarticles_spack__page_dpy
+sub__controllers_sarticles_smain_dpy --> sub__gateways_sarticles_smain_dpy
+sub__controllers_sarticles_simages_smain_dpy --> sub__gateways_sarticles_simages_smain_dpy
+sub__controllers_sreaders_smain_dpy --> sub__controllers_sreaders_spack__letter_dpy
+sub__controllers_sreaders_smain_dpy --> sub__gateways_sreaders_smain_dpy
+sub__gateways_sarticles_smain_dpy --> main__gateway_smain_dpy
+sub__gateways_sarticles_simages_smain_dpy --> main__gateway_smain_dpy
+sub__gateways_sreaders_smain_dpy --> main__gateway_smain_dpy
+@enduml

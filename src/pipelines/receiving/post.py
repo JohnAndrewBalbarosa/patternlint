@@ -10,6 +10,8 @@ def post(job: Job, command: dict, settings: dict) -> tuple[Job, Outcome]:
                   error=settings.get("error", ""))
     if job.error:
         return job, Outcome.Failed
+    if job.command == "uml":
+        return job, Outcome.NeedsDrawings
     if job.command == "gate":
         return job, Outcome.NeedsGuard
     if job.command in ("install", "uninstall"):

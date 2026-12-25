@@ -23,7 +23,10 @@ def machine_uml(units, config) -> list[str]:
     gate = next((u for u in units if u.path.startswith("machine/") and u.stem == "gate"), None)
     lines, states = ["@startuml machine"], list(project.states)
     lines += [f"[*] --> {states[0]}"] if states else []
-    lines += [f"{a} --> {b} : {outcome}" for a, outcome, b in (gate.transitions if gate else ())]
+    steps = [(a, outcome, b) for a, outcome, b in (gate.transitions if gate else ()) if a in states and b in states]
+    drawn = {*states[:1], *project.settings["terminal"], *(state for a, _, b in steps for state in (a, b))}
+    lines += [f"state {s}" for s in states if s not in drawn]           # no arrow, but it is there
+    lines += [f"{a} --> {b} : {outcome}" for a, outcome, b in steps]
     lines += [f"{s} --> [*]" for s in states if s in project.settings["terminal"]] + ["@enduml"]
     for state in states:
         flow = project.pipelines.get(snake(state), {}).get("flow")

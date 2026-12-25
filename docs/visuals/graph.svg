@@ -1,287 +1,316 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 4654" width="1560" height="4654"><style>svg{background:#101418}text{font:13px system-ui,sans-serif;fill:#e9eef1;text-anchor:middle}.h{font-size:18px;font-weight:700;fill:#58c4dd;text-anchor:start}.s{font-size:11px;fill:#a3b1bb}.b{fill:#1d2932;stroke:#536573;stroke-width:1.4}.post,.gateway{stroke:#ff9f68}.pre{stroke:#83c167}.state{stroke:#f4d35e}.f{fill:#182027;stroke:#33414c}.bad .b,.b.bad{stroke:#ff6b6b;stroke-width:2.4}.e{fill:none;stroke:#8296a3;stroke-width:1.4;marker-end:url(#a)}.r{fill:none;stroke:#ff6b6b;stroke-width:2.2;marker-end:url(#r)}.s.n,.n{text-anchor:start}.x{stroke-dasharray:3 5;opacity:.75}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#8296a3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#ff6b6b"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1524 5073" width="1524" height="5073"><style>svg{background:#101418}text{font:13px system-ui,sans-serif;fill:#e9eef1;text-anchor:middle}.h{font-size:18px;font-weight:700;fill:#58c4dd;text-anchor:start}.s{font-size:11px;fill:#a3b1bb}.b{fill:#1d2932;stroke:#536573;stroke-width:1.4}.post,.gateway{stroke:#ff9f68}.pre{stroke:#83c167}.state{stroke:#f4d35e}.f{fill:#182027;stroke:#33414c}.bad .b,.b.bad{stroke:#ff6b6b;stroke-width:2.4}.e{fill:none;stroke:#8296a3;stroke-width:1.4;marker-end:url(#a)}.e.t{marker-end:none}.w{paint-order:stroke;stroke:#101418;stroke-width:4px;text-anchor:start}.r{fill:none;stroke:#ff6b6b;stroke-width:2.2;marker-end:url(#r)}.s.n,.n{text-anchor:start}.x{stroke-dasharray:3 5;opacity:.75}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#8296a3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#ff6b6b"/></marker></defs>
 <text class="h" x="20" y="40">The machine: loops only here</text>
-<path class="e" d="M192 125C258 125 258 77 323 77"><title>Receiving -&gt; Guarding NeedsGuard</title></path>
-<path class="e" d="M192 125C258 125 258 125 323 125"><title>Receiving -&gt; Installing NeedsInstall</title></path>
-<path class="e" d="M192 125C258 125 258 173 323 173"><title>Receiving -&gt; Scanning NeedsFiles</title></path>
-<path class="e" d="M496 125C562 125 562 77 627 77"><title>Installing -&gt; Testing Installed</title></path>
-<path class="e" d="M496 173C562 173 562 173 627 173"><title>Scanning -&gt; CheckingControllerGateway IsControllerGateway</title></path>
-<path class="e" d="M496 173C562 173 562 125 627 125"><title>Scanning -&gt; CheckingDfaDag IsDfaDag</title></path>
-<path class="e" d="M800 173C866 173 866 125 931 125"><title>CheckingControllerGateway -&gt; Reporting Checked</title></path>
-<path class="e" d="M800 125C866 125 866 125 931 125"><title>CheckingDfaDag -&gt; Reporting Checked</title></path>
-<path class="e" d="M800 77C866 77 866 125 931 125"><title>Testing -&gt; Reporting Tested</title></path>
-<path class="e" d="M1104 125C1170 125 1170 125 1235 125"><title>Reporting -&gt; Done Reported</title></path>
-<path class="e" d="M496 84H505V222H914V132H931"><title>Guarding -&gt; Reporting Guarded</title></path>
-<path class="e" d="M496 132H509V240H910V132H931"><title>Installing -&gt; Reporting Failed</title></path>
-<path class="e" d="M496 180H513V258H906V132H931"><title>Scanning -&gt; Reporting Failed</title></path>
-<path class="e" d="M192 132H213V276H902V132H931"><title>Receiving -&gt; Reporting NeedsAnswer, Failed</title></path>
-<g><title>Receiving</title><rect class="b state" x="20" y="108" width="172" height="34" rx="7"/><text x="106" y="130">Receiving</text></g>
-<g><title>Guarding</title><rect class="b state" x="324" y="60" width="172" height="34" rx="7"/><text x="410" y="82">Guarding</text></g>
-<g><title>Installing</title><rect class="b state" x="324" y="108" width="172" height="34" rx="7"/><text x="410" y="130">Installing</text></g>
-<g><title>Scanning</title><rect class="b state" x="324" y="156" width="172" height="34" rx="7"/><text x="410" y="178">Scanning</text></g>
-<g><title>Testing</title><rect class="b state" x="628" y="60" width="172" height="34" rx="7"/><text x="714" y="82">Testing</text></g>
-<g><title>CheckingDfaDag</title><rect class="b state" x="628" y="108" width="172" height="34" rx="7"/><text x="714" y="130">CheckingDfaDag</text></g>
-<g><title>CheckingControllerGateway</title><rect class="b state" x="628" y="156" width="172" height="34" rx="7"/><text x="714" y="178" textLength="160" lengthAdjust="spacingAndGlyphs">CheckingControllerGateway</text></g>
-<g><title>Reporting</title><rect class="b state" x="932" y="108" width="172" height="34" rx="7"/><text x="1018" y="130">Reporting</text></g>
-<g><title>Done</title><rect class="b state" x="1236" y="108" width="172" height="34" rx="7"/><text x="1322" y="130">Done</text></g>
-<text class="s" x="258" y="96">NeedsGuard</text>
-<text class="s" x="258" y="120">NeedsInstall</text>
-<text class="s" x="258" y="144">NeedsFiles</text>
-<text class="s" x="562" y="96">Installed</text>
-<text class="s" x="562" y="168">IsControllerGateway</text>
-<text class="s" x="562" y="144">IsDfaDag</text>
-<text class="s" x="866" y="144">Checked</text>
-<text class="s" x="866" y="120">Checked</text>
-<text class="s" x="866" y="96">Tested</text>
-<text class="s" x="1170" y="120">Reported</text>
-<text class="s" x="710" y="218">Guarded</text>
-<text class="s" x="710" y="236">Failed</text>
-<text class="s" x="710" y="254">Failed</text>
-<text class="s" x="558" y="272">NeedsAnswer, Failed</text>
-<text class="h" x="20" y="326">CheckingControllerGateway</text>
-<path class="e" d="M192 549C224 549 224 693 255 693"><title>pre -&gt; check_actions </title></path>
-<path class="e" d="M192 549C224 549 224 645 255 645"><title>pre -&gt; check_arrows </title></path>
-<path class="e" d="M192 549C224 549 224 597 255 597"><title>pre -&gt; check_doors </title></path>
-<path class="e" d="M192 549C224 549 224 741 255 741"><title>pre -&gt; check_entries </title></path>
-<path class="e" d="M192 549C224 549 224 405 255 405"><title>pre -&gt; check_connections </title></path>
-<path class="e" d="M192 549C224 549 224 357 255 357"><title>pre -&gt; check_names </title></path>
-<path class="e" d="M192 549C224 549 224 453 255 453"><title>pre -&gt; check_shortcuts </title></path>
-<path class="e" d="M192 549C224 549 224 549 255 549"><title>pre -&gt; check_threads </title></path>
-<path class="e" d="M192 549C224 549 224 501 255 501"><title>pre -&gt; check_visuals </title></path>
-<path class="e" d="M428 693C460 693 460 549 491 549"><title>check_actions -&gt; post </title></path>
-<path class="e" d="M428 645C460 645 460 549 491 549"><title>check_arrows -&gt; post </title></path>
-<path class="e" d="M428 597C460 597 460 549 491 549"><title>check_doors -&gt; post </title></path>
-<path class="e" d="M428 741C460 741 460 549 491 549"><title>check_entries -&gt; post </title></path>
-<path class="e" d="M428 405C460 405 460 549 491 549"><title>check_connections -&gt; post </title></path>
-<path class="e" d="M428 357C460 357 460 549 491 549"><title>check_names -&gt; post </title></path>
-<path class="e" d="M428 453C460 453 460 549 491 549"><title>check_shortcuts -&gt; post </title></path>
-<path class="e" d="M428 549C460 549 460 549 491 549"><title>check_threads -&gt; post </title></path>
-<path class="e" d="M428 501C460 501 460 549 491 549"><title>check_visuals -&gt; post </title></path>
-<g><title>pipelines/checking_controller_gateway/pre.py</title><rect class="b pre" x="20" y="532" width="172" height="34" rx="7"/><text x="106" y="554">pre</text></g>
-<g><title>shared/nodes/check_names.py</title><rect class="b shared-node" x="256" y="340" width="172" height="34" rx="7"/><text x="342" y="362">check_names</text></g>
-<g><title>shared/nodes/check_connections.py</title><rect class="b shared-node" x="256" y="388" width="172" height="34" rx="7"/><text x="342" y="410">check_connections</text></g>
-<g><title>shared/nodes/check_shortcuts.py</title><rect class="b shared-node" x="256" y="436" width="172" height="34" rx="7"/><text x="342" y="458">check_shortcuts</text></g>
-<g><title>shared/nodes/check_visuals.py</title><rect class="b shared-node" x="256" y="484" width="172" height="34" rx="7"/><text x="342" y="506">check_visuals</text></g>
-<g><title>shared/nodes/check_threads.py</title><rect class="b shared-node" x="256" y="532" width="172" height="34" rx="7"/><text x="342" y="554">check_threads</text></g>
-<g><title>pipelines/checking_controller_gateway/check_doors.py</title><rect class="b node" x="256" y="580" width="172" height="34" rx="7"/><text x="342" y="602">check_doors</text></g>
-<g><title>pipelines/checking_controller_gateway/check_arrows.py</title><rect class="b node" x="256" y="628" width="172" height="34" rx="7"/><text x="342" y="650">check_arrows</text></g>
-<g><title>pipelines/checking_controller_gateway/check_actions.py</title><rect class="b node" x="256" y="676" width="172" height="34" rx="7"/><text x="342" y="698">check_actions</text></g>
-<g><title>pipelines/checking_controller_gateway/check_entries.py</title><rect class="b node" x="256" y="724" width="172" height="34" rx="7"/><text x="342" y="746">check_entries</text></g>
-<g><title>pipelines/checking_controller_gateway/post.py</title><rect class="b post" x="492" y="532" width="172" height="34" rx="7"/><text x="578" y="554">post</text></g>
-<text class="h" x="20" y="814">CheckingDfaDag</text>
-<path class="e" d="M192 1085C224 1085 224 1229 255 1229"><title>pre -&gt; check_arrows </title></path>
-<path class="e" d="M192 1085C224 1085 224 1181 255 1181"><title>pre -&gt; check_dags </title></path>
-<path class="e" d="M192 1085C224 1085 224 1277 255 1277"><title>pre -&gt; check_effects </title></path>
-<path class="e" d="M192 1085C224 1085 224 1133 255 1133"><title>pre -&gt; check_machine </title></path>
-<path class="e" d="M192 1085C224 1085 224 1325 255 1325"><title>pre -&gt; check_mediators </title></path>
-<path class="e" d="M192 1085C224 1085 224 1085 255 1085"><title>pre -&gt; check_places </title></path>
-<path class="e" d="M192 1085C224 1085 224 893 255 893"><title>pre -&gt; check_connections </title></path>
-<path class="e" d="M192 1085C224 1085 224 845 255 845"><title>pre -&gt; check_names </title></path>
-<path class="e" d="M192 1085C224 1085 224 941 255 941"><title>pre -&gt; check_shortcuts </title></path>
-<path class="e" d="M192 1085C224 1085 224 1037 255 1037"><title>pre -&gt; check_threads </title></path>
-<path class="e" d="M192 1085C224 1085 224 989 255 989"><title>pre -&gt; check_visuals </title></path>
-<path class="e" d="M428 1229C460 1229 460 1085 491 1085"><title>check_arrows -&gt; post </title></path>
-<path class="e" d="M428 1181C460 1181 460 1085 491 1085"><title>check_dags -&gt; post </title></path>
-<path class="e" d="M428 1277C460 1277 460 1085 491 1085"><title>check_effects -&gt; post </title></path>
-<path class="e" d="M428 1133C460 1133 460 1085 491 1085"><title>check_machine -&gt; post </title></path>
-<path class="e" d="M428 1325C460 1325 460 1085 491 1085"><title>check_mediators -&gt; post </title></path>
-<path class="e" d="M428 1085C460 1085 460 1085 491 1085"><title>check_places -&gt; post </title></path>
-<path class="e" d="M428 893C460 893 460 1085 491 1085"><title>check_connections -&gt; post </title></path>
-<path class="e" d="M428 845C460 845 460 1085 491 1085"><title>check_names -&gt; post </title></path>
-<path class="e" d="M428 941C460 941 460 1085 491 1085"><title>check_shortcuts -&gt; post </title></path>
-<path class="e" d="M428 1037C460 1037 460 1085 491 1085"><title>check_threads -&gt; post </title></path>
-<path class="e" d="M428 989C460 989 460 1085 491 1085"><title>check_visuals -&gt; post </title></path>
-<g><title>pipelines/checking_dfa_dag/pre.py</title><rect class="b pre" x="20" y="1068" width="172" height="34" rx="7"/><text x="106" y="1090">pre</text></g>
-<g><title>shared/nodes/check_names.py</title><rect class="b shared-node" x="256" y="828" width="172" height="34" rx="7"/><text x="342" y="850">check_names</text></g>
-<g><title>shared/nodes/check_connections.py</title><rect class="b shared-node" x="256" y="876" width="172" height="34" rx="7"/><text x="342" y="898">check_connections</text></g>
-<g><title>shared/nodes/check_shortcuts.py</title><rect class="b shared-node" x="256" y="924" width="172" height="34" rx="7"/><text x="342" y="946">check_shortcuts</text></g>
-<g><title>shared/nodes/check_visuals.py</title><rect class="b shared-node" x="256" y="972" width="172" height="34" rx="7"/><text x="342" y="994">check_visuals</text></g>
-<g><title>shared/nodes/check_threads.py</title><rect class="b shared-node" x="256" y="1020" width="172" height="34" rx="7"/><text x="342" y="1042">check_threads</text></g>
-<g><title>pipelines/checking_dfa_dag/check_places.py</title><rect class="b node" x="256" y="1068" width="172" height="34" rx="7"/><text x="342" y="1090">check_places</text></g>
-<g><title>pipelines/checking_dfa_dag/check_machine.py</title><rect class="b node" x="256" y="1116" width="172" height="34" rx="7"/><text x="342" y="1138">check_machine</text></g>
-<g><title>pipelines/checking_dfa_dag/check_dags.py</title><rect class="b node" x="256" y="1164" width="172" height="34" rx="7"/><text x="342" y="1186">check_dags</text></g>
-<g><title>pipelines/checking_dfa_dag/check_arrows.py</title><rect class="b node" x="256" y="1212" width="172" height="34" rx="7"/><text x="342" y="1234">check_arrows</text></g>
-<g><title>pipelines/checking_dfa_dag/check_effects.py</title><rect class="b node" x="256" y="1260" width="172" height="34" rx="7"/><text x="342" y="1282">check_effects</text></g>
-<g><title>pipelines/checking_dfa_dag/check_mediators.py</title><rect class="b node" x="256" y="1308" width="172" height="34" rx="7"/><text x="342" y="1330">check_mediators</text></g>
-<g><title>pipelines/checking_dfa_dag/post.py</title><rect class="b post" x="492" y="1068" width="172" height="34" rx="7"/><text x="578" y="1090">post</text></g>
-<text class="h" x="20" y="1398">Guarding</text>
-<path class="e" d="M192 1477C224 1477 224 1453 255 1453"><title>load_request -&gt; find_commands </title></path>
-<path class="e" d="M192 1429C224 1429 224 1453 255 1453"><title>pre -&gt; find_commands </title></path>
-<path class="e" d="M428 1453C460 1453 460 1453 491 1453"><title>find_commands -&gt; load_projects </title></path>
-<path class="e" d="M664 1453C696 1453 696 1453 727 1453"><title>load_projects -&gt; check_plan </title></path>
-<path class="e" d="M900 1453C932 1453 932 1453 963 1453"><title>check_plan -&gt; post </title></path>
-<path class="e" d="M192 1436H201V1526H474V1460H491"><title>pre -&gt; load_projects </title></path>
-<path class="e" d="M192 1436H205V1544H706V1460H727"><title>pre -&gt; check_plan </title></path>
-<g><title>pipelines/guarding/pre.py</title><rect class="b pre" x="20" y="1412" width="172" height="34" rx="7"/><text x="106" y="1434">pre</text></g>
-<g><title>pipelines/guarding/load_request.py</title><rect class="b node" x="20" y="1460" width="172" height="34" rx="7"/><text x="106" y="1482">load_request</text></g>
-<g><title>pipelines/guarding/find_commands.py</title><rect class="b node" x="256" y="1436" width="172" height="34" rx="7"/><text x="342" y="1458">find_commands</text></g>
-<g><title>pipelines/guarding/load_projects.py</title><rect class="b node" x="492" y="1436" width="172" height="34" rx="7"/><text x="578" y="1458">load_projects</text></g>
-<g><title>pipelines/guarding/check_plan.py</title><rect class="b node" x="728" y="1436" width="172" height="34" rx="7"/><text x="814" y="1458">check_plan</text></g>
-<g><title>pipelines/guarding/post.py</title><rect class="b post" x="964" y="1436" width="172" height="34" rx="7"/><text x="1050" y="1458">post</text></g>
-<text class="h" x="20" y="1586">Installing</text>
-<path class="e" d="M192 1617C224 1617 224 1641 255 1641"><title>pre -&gt; check_package </title></path>
-<path class="e" d="M192 1665C224 1665 224 1641 255 1641"><title>load_installation -&gt; check_package </title></path>
-<path class="e" d="M428 1641C460 1641 460 1641 491 1641"><title>check_package -&gt; build_plan </title></path>
-<path class="e" d="M664 1641C696 1641 696 1641 727 1641"><title>build_plan -&gt; post </title></path>
-<path class="e" d="M192 1624H201V1714H474V1648H491"><title>pre -&gt; build_plan </title></path>
-<path class="e" d="M192 1672H205V1732H470V1648H491"><title>load_installation -&gt; build_plan </title></path>
-<path class="e" d="M428 1648H445V1750H702V1648H727"><title>check_package -&gt; post </title></path>
-<g><title>pipelines/installing/pre.py</title><rect class="b pre" x="20" y="1600" width="172" height="34" rx="7"/><text x="106" y="1622">pre</text></g>
-<g><title>shared/nodes/load_installation.py</title><rect class="b shared-node" x="20" y="1648" width="172" height="34" rx="7"/><text x="106" y="1670">load_installation</text></g>
-<g><title>pipelines/installing/check_package.py</title><rect class="b node" x="256" y="1624" width="172" height="34" rx="7"/><text x="342" y="1646">check_package</text></g>
-<g><title>pipelines/installing/build_plan.py</title><rect class="b node" x="492" y="1624" width="172" height="34" rx="7"/><text x="578" y="1646">build_plan</text></g>
-<g><title>pipelines/installing/post.py</title><rect class="b post" x="728" y="1624" width="172" height="34" rx="7"/><text x="814" y="1646">post</text></g>
-<text class="h" x="20" y="1792">Receiving</text>
-<path class="e" d="M192 1823C224 1823 224 1823 255 1823"><title>pre -&gt; pick_command </title></path>
-<path class="e" d="M428 1823C460 1823 460 1823 491 1823"><title>pick_command -&gt; load_settings </title></path>
-<path class="e" d="M664 1823C696 1823 696 1823 727 1823"><title>load_settings -&gt; post </title></path>
-<path class="e" d="M428 1830H437V1872H710V1830H727"><title>pick_command -&gt; post </title></path>
-<g><title>pipelines/receiving/pre.py</title><rect class="b pre" x="20" y="1806" width="172" height="34" rx="7"/><text x="106" y="1828">pre</text></g>
-<g><title>pipelines/receiving/pick_command.py</title><rect class="b node" x="256" y="1806" width="172" height="34" rx="7"/><text x="342" y="1828">pick_command</text></g>
-<g><title>pipelines/receiving/load_settings.py</title><rect class="b node" x="492" y="1806" width="172" height="34" rx="7"/><text x="578" y="1828">load_settings</text></g>
-<g><title>pipelines/receiving/post.py</title><rect class="b post" x="728" y="1806" width="172" height="34" rx="7"/><text x="814" y="1828">post</text></g>
-<text class="h" x="20" y="1914">Reporting</text>
-<path class="e" d="M192 1969C224 1969 224 1969 255 1969"><title>pre -&gt; load_baseline </title></path>
-<path class="e" d="M428 1969C460 1969 460 1969 491 1969"><title>load_baseline -&gt; filter_findings </title></path>
-<path class="e" d="M664 1969C696 1969 696 1945 727 1945"><title>filter_findings -&gt; build_answer </title></path>
-<path class="e" d="M664 1969C696 1969 696 1993 727 1993"><title>filter_findings -&gt; build_graph </title></path>
-<path class="e" d="M900 1945C932 1945 932 1969 963 1969"><title>build_answer -&gt; post </title></path>
-<path class="e" d="M900 1993C932 1993 932 1969 963 1969"><title>build_graph -&gt; post </title></path>
-<path class="e" d="M192 1976H201V2042H474V1976H491"><title>pre -&gt; filter_findings </title></path>
-<path class="e" d="M664 1976H677V2060H942V1976H963"><title>filter_findings -&gt; post </title></path>
-<path class="e" d="M192 1976H209V2078H702V1952H727"><title>pre -&gt; build_answer </title></path>
-<path class="e" d="M192 1976H213V2096H698V2000H727"><title>pre -&gt; build_graph </title></path>
-<g><title>pipelines/reporting/pre.py</title><rect class="b pre" x="20" y="1952" width="172" height="34" rx="7"/><text x="106" y="1974">pre</text></g>
-<g><title>pipelines/reporting/load_baseline.py</title><rect class="b node" x="256" y="1952" width="172" height="34" rx="7"/><text x="342" y="1974">load_baseline</text></g>
-<g><title>pipelines/reporting/filter_findings.py</title><rect class="b node" x="492" y="1952" width="172" height="34" rx="7"/><text x="578" y="1974">filter_findings</text></g>
-<g><title>pipelines/reporting/build_answer.py</title><rect class="b node" x="728" y="1928" width="172" height="34" rx="7"/><text x="814" y="1950">build_answer</text></g>
-<g><title>pipelines/reporting/build_graph.py</title><rect class="b node" x="728" y="1976" width="172" height="34" rx="7"/><text x="814" y="1998">build_graph</text></g>
-<g><title>pipelines/reporting/post.py</title><rect class="b post" x="964" y="1952" width="172" height="34" rx="7"/><text x="1050" y="1974">post</text></g>
-<text class="h" x="20" y="2138">Scanning</text>
-<path class="e" d="M192 2193C224 2193 224 2169 255 2169"><title>pre -&gt; load_files </title></path>
-<path class="e" d="M192 2193C224 2193 224 2217 255 2217"><title>pre -&gt; load_visuals </title></path>
-<path class="e" d="M428 2169C460 2169 460 2217 491 2217"><title>load_files -&gt; parse_files </title></path>
-<path class="e" d="M428 2169C460 2169 460 2169 491 2169"><title>load_files -&gt; pick_pattern </title></path>
-<path class="e" d="M664 2217C696 2217 696 2193 727 2193"><title>parse_files -&gt; post </title></path>
-<path class="e" d="M664 2169C696 2169 696 2193 727 2193"><title>pick_pattern -&gt; post </title></path>
-<path class="e" d="M192 2200H201V2266H474V2176H491"><title>pre -&gt; pick_pattern </title></path>
-<path class="e" d="M428 2224H441V2284H706V2200H727"><title>load_visuals -&gt; post </title></path>
-<g><title>pipelines/scanning/pre.py</title><rect class="b pre" x="20" y="2176" width="172" height="34" rx="7"/><text x="106" y="2198">pre</text></g>
-<g><title>pipelines/scanning/load_files.py</title><rect class="b node" x="256" y="2152" width="172" height="34" rx="7"/><text x="342" y="2174">load_files</text></g>
-<g><title>pipelines/scanning/load_visuals.py</title><rect class="b node" x="256" y="2200" width="172" height="34" rx="7"/><text x="342" y="2222">load_visuals</text></g>
-<g><title>pipelines/scanning/pick_pattern.py</title><rect class="b node" x="492" y="2152" width="172" height="34" rx="7"/><text x="578" y="2174">pick_pattern</text></g>
-<g><title>pipelines/scanning/parse_files.py</title><rect class="b node" x="492" y="2200" width="172" height="34" rx="7"/><text x="578" y="2222">parse_files</text></g>
-<g><title>pipelines/scanning/post.py</title><rect class="b post" x="728" y="2176" width="172" height="34" rx="7"/><text x="814" y="2198">post</text></g>
-<text class="h" x="20" y="2326">Testing</text>
-<path class="e" d="M192 2357C224 2357 224 2405 255 2405"><title>pre -&gt; build_trial </title></path>
-<path class="e" d="M192 2357C224 2357 224 2357 255 2357"><title>pre -&gt; check_installation </title></path>
-<path class="e" d="M192 2405C224 2405 224 2405 255 2405"><title>load_installation -&gt; build_trial </title></path>
-<path class="e" d="M192 2405C224 2405 224 2357 255 2357"><title>load_installation -&gt; check_installation </title></path>
-<path class="e" d="M428 2405C460 2405 460 2381 491 2381"><title>build_trial -&gt; post </title></path>
-<path class="e" d="M428 2357C460 2357 460 2381 491 2381"><title>check_installation -&gt; post </title></path>
-<g><title>pipelines/testing/pre.py</title><rect class="b pre" x="20" y="2340" width="172" height="34" rx="7"/><text x="106" y="2362">pre</text></g>
-<g><title>shared/nodes/load_installation.py</title><rect class="b shared-node" x="20" y="2388" width="172" height="34" rx="7"/><text x="106" y="2410">load_installation</text></g>
-<g><title>pipelines/testing/check_installation.py</title><rect class="b node" x="256" y="2340" width="172" height="34" rx="7"/><text x="342" y="2362">check_installation</text></g>
-<g><title>pipelines/testing/build_trial.py</title><rect class="b node" x="256" y="2388" width="172" height="34" rx="7"/><text x="342" y="2410">build_trial</text></g>
-<g><title>pipelines/testing/post.py</title><rect class="b post" x="492" y="2364" width="172" height="34" rx="7"/><text x="578" y="2386">post</text></g>
-<text class="h" x="20" y="2498">Files</text><text class="s n" x="75" y="2498">Red breaks a rule, point at it to see why. Arrows into folders made to be shared are left out.</text>
-<path class="e" d="M250 2538C300 2538 300 2538 349 2538"><title>. -&gt; adapters/console</title></path>
-<path class="e" d="M250 2538C300 2538 300 2626 349 2626"><title>. -&gt; adapters/files</title></path>
-<path class="e" d="M250 2538C300 2538 300 2714 349 2714"><title>. -&gt; pipelines/checking_controller_gateway</title></path>
-<path class="e" d="M250 2538C300 2538 300 2970 349 2970"><title>. -&gt; pipelines/checking_dfa_dag</title></path>
-<path class="e" d="M250 2538C300 2538 300 3282 349 3282"><title>. -&gt; pipelines/guarding</title></path>
-<path class="e" d="M250 2538C300 2538 300 3538 349 3538"><title>. -&gt; pipelines/installing</title></path>
-<path class="e" d="M250 2538C300 2538 300 3738 349 3738"><title>. -&gt; pipelines/receiving</title></path>
-<path class="e" d="M250 2538C300 2538 300 3938 349 3938"><title>. -&gt; pipelines/reporting</title></path>
-<path class="e" d="M250 2538C300 2538 300 4194 349 4194"><title>. -&gt; pipelines/scanning</title></path>
-<path class="e" d="M250 2538C300 2538 300 4450 349 4450"><title>. -&gt; pipelines/testing</title></path>
-<rect class="b f" x="20" y="2522" width="230" height="66" rx="10"/><text class="n" x="30" y="2542">top level/</text>
-<g><title>main.py</title><rect class="b " x="28" y="2552" width="214" height="24" rx="7"/><text x="135" y="2568">main.py</text></g>
-<rect class="b f" x="20" y="2610" width="230" height="122" rx="10"/><text class="n" x="30" y="2630">machine/</text>
-<g><title>machine/gate.py</title><rect class="b " x="28" y="2640" width="214" height="24" rx="7"/><text x="135" y="2656">gate.py</text></g>
-<g><title>machine/job.py</title><rect class="b " x="28" y="2668" width="214" height="24" rx="7"/><text x="135" y="2684">job.py</text></g>
-<g><title>machine/state.py</title><rect class="b " x="28" y="2696" width="214" height="24" rx="7"/><text x="135" y="2712">state.py</text></g>
-<rect class="b f" x="20" y="2754" width="230" height="122" rx="10"/><text class="n" x="30" y="2774">ports/</text>
-<g><title>ports/ports.py</title><rect class="b " x="28" y="2784" width="214" height="24" rx="7"/><text x="135" y="2800">ports.py</text></g>
-<g><title>ports/read.py</title><rect class="b " x="28" y="2812" width="214" height="24" rx="7"/><text x="135" y="2828">read.py</text></g>
-<g><title>ports/write.py</title><rect class="b " x="28" y="2840" width="214" height="24" rx="7"/><text x="135" y="2856">write.py</text></g>
-<rect class="b f" x="20" y="2898" width="230" height="444" rx="10"/><text class="n" x="30" y="2918">shared/nodes/</text>
-<g><title>shared/nodes/blank_code.py</title><rect class="b " x="28" y="2928" width="214" height="24" rx="7"/><text x="135" y="2944">blank_code.py</text></g>
-<g><title>shared/nodes/check_connections.py</title><rect class="b " x="28" y="2956" width="214" height="24" rx="7"/><text x="135" y="2972">check_connections.py</text></g>
-<g><title>shared/nodes/check_names.py</title><rect class="b " x="28" y="2984" width="214" height="24" rx="7"/><text x="135" y="3000">check_names.py</text></g>
-<g><title>shared/nodes/check_shortcuts.py</title><rect class="b " x="28" y="3012" width="214" height="24" rx="7"/><text x="135" y="3028">check_shortcuts.py</text></g>
-<g><title>shared/nodes/check_threads.py</title><rect class="b " x="28" y="3040" width="214" height="24" rx="7"/><text x="135" y="3056">check_threads.py</text></g>
-<g><title>shared/nodes/check_visuals.py</title><rect class="b " x="28" y="3068" width="214" height="24" rx="7"/><text x="135" y="3084">check_visuals.py</text></g>
-<g><title>shared/nodes/dag_project.py</title><rect class="b " x="28" y="3096" width="214" height="24" rx="7"/><text x="135" y="3112">dag_project.py</text></g>
-<g><title>shared/nodes/draw_flow.py</title><rect class="b " x="28" y="3124" width="214" height="24" rx="7"/><text x="135" y="3140">draw_flow.py</text></g>
-<g><title>shared/nodes/draw_graph.py</title><rect class="b " x="28" y="3152" width="214" height="24" rx="7"/><text x="135" y="3168">draw_graph.py</text></g>
-<g><title>shared/nodes/draw_uml.py</title><rect class="b " x="28" y="3180" width="214" height="24" rx="7"/><text x="135" y="3196">draw_uml.py</text></g>
-<g><title>shared/nodes/find_vendor.py</title><rect class="b " x="28" y="3208" width="214" height="24" rx="7"/><text x="135" y="3224">find_vendor.py</text></g>
-<g><title>shared/nodes/gateway_project.py</title><rect class="b " x="28" y="3236" width="214" height="24" rx="7"/><text x="135" y="3252">gateway_project.py</text></g>
-<g><title>shared/nodes/load_installation.py</title><rect class="b " x="28" y="3264" width="214" height="24" rx="7"/><text x="135" y="3280">load_installation.py</text></g>
-<g><title>shared/nodes/name_parts.py</title><rect class="b " x="28" y="3292" width="214" height="24" rx="7"/><text x="135" y="3308">name_parts.py</text></g>
-<text class="s" x="135" y="3336">and 7 more files</text>
-<rect class="b f" x="350" y="2522" width="230" height="66" rx="10"/><text class="n" x="360" y="2542">adapters/console/</text>
-<g><title>adapters/console/terminal.py</title><rect class="b " x="358" y="2552" width="214" height="24" rx="7"/><text x="465" y="2568">terminal.py</text></g>
-<rect class="b f" x="350" y="2610" width="230" height="66" rx="10"/><text class="n" x="360" y="2630">adapters/files/</text>
-<g><title>adapters/files/disk.py</title><rect class="b " x="358" y="2640" width="214" height="24" rx="7"/><text x="465" y="2656">disk.py</text></g>
-<rect class="b f" x="350" y="2698" width="230" height="234" rx="10"/><text class="n" x="360" y="2718" textLength="210" lengthAdjust="spacingAndGlyphs">pipelines/checking_controller_gateway/</text>
-<g><title>pipelines/checking_controller_gateway/check_actions.py</title><rect class="b " x="358" y="2728" width="214" height="24" rx="7"/><text x="465" y="2744">check_actions.py</text></g>
-<g><title>pipelines/checking_controller_gateway/check_arrows.py</title><rect class="b " x="358" y="2756" width="214" height="24" rx="7"/><text x="465" y="2772">check_arrows.py</text></g>
-<g><title>pipelines/checking_controller_gateway/check_doors.py</title><rect class="b " x="358" y="2784" width="214" height="24" rx="7"/><text x="465" y="2800">check_doors.py</text></g>
-<g><title>pipelines/checking_controller_gateway/check_entries.py</title><rect class="b " x="358" y="2812" width="214" height="24" rx="7"/><text x="465" y="2828">check_entries.py</text></g>
-<g><title>pipelines/checking_controller_gateway/flow.py</title><rect class="b " x="358" y="2840" width="214" height="24" rx="7"/><text x="465" y="2856">flow.py</text></g>
-<g><title>pipelines/checking_controller_gateway/post.py</title><rect class="b " x="358" y="2868" width="214" height="24" rx="7"/><text x="465" y="2884">post.py</text></g>
-<g><title>pipelines/checking_controller_gateway/pre.py</title><rect class="b " x="358" y="2896" width="214" height="24" rx="7"/><text x="465" y="2912">pre.py</text></g>
-<rect class="b f" x="350" y="2954" width="230" height="290" rx="10"/><text class="n" x="360" y="2974">pipelines/checking_dfa_dag/</text>
-<g><title>pipelines/checking_dfa_dag/check_arrows.py</title><rect class="b " x="358" y="2984" width="214" height="24" rx="7"/><text x="465" y="3000">check_arrows.py</text></g>
-<g><title>pipelines/checking_dfa_dag/check_dags.py</title><rect class="b " x="358" y="3012" width="214" height="24" rx="7"/><text x="465" y="3028">check_dags.py</text></g>
-<g><title>pipelines/checking_dfa_dag/check_effects.py</title><rect class="b " x="358" y="3040" width="214" height="24" rx="7"/><text x="465" y="3056">check_effects.py</text></g>
-<g><title>pipelines/checking_dfa_dag/check_machine.py</title><rect class="b " x="358" y="3068" width="214" height="24" rx="7"/><text x="465" y="3084">check_machine.py</text></g>
-<g><title>pipelines/checking_dfa_dag/check_mediators.py</title><rect class="b " x="358" y="3096" width="214" height="24" rx="7"/><text x="465" y="3112">check_mediators.py</text></g>
-<g><title>pipelines/checking_dfa_dag/check_places.py</title><rect class="b " x="358" y="3124" width="214" height="24" rx="7"/><text x="465" y="3140">check_places.py</text></g>
-<g><title>pipelines/checking_dfa_dag/flow.py</title><rect class="b " x="358" y="3152" width="214" height="24" rx="7"/><text x="465" y="3168">flow.py</text></g>
-<g><title>pipelines/checking_dfa_dag/post.py</title><rect class="b " x="358" y="3180" width="214" height="24" rx="7"/><text x="465" y="3196">post.py</text></g>
-<g><title>pipelines/checking_dfa_dag/pre.py</title><rect class="b " x="358" y="3208" width="214" height="24" rx="7"/><text x="465" y="3224">pre.py</text></g>
-<rect class="b f" x="350" y="3266" width="230" height="234" rx="10"/><text class="n" x="360" y="3286">pipelines/guarding/</text>
-<g><title>pipelines/guarding/check_plan.py</title><rect class="b " x="358" y="3296" width="214" height="24" rx="7"/><text x="465" y="3312">check_plan.py</text></g>
-<g><title>pipelines/guarding/find_commands.py</title><rect class="b " x="358" y="3324" width="214" height="24" rx="7"/><text x="465" y="3340">find_commands.py</text></g>
-<g><title>pipelines/guarding/flow.py</title><rect class="b " x="358" y="3352" width="214" height="24" rx="7"/><text x="465" y="3368">flow.py</text></g>
-<g><title>pipelines/guarding/load_projects.py</title><rect class="b " x="358" y="3380" width="214" height="24" rx="7"/><text x="465" y="3396">load_projects.py</text></g>
-<g><title>pipelines/guarding/load_request.py</title><rect class="b " x="358" y="3408" width="214" height="24" rx="7"/><text x="465" y="3424">load_request.py</text></g>
-<g><title>pipelines/guarding/post.py</title><rect class="b " x="358" y="3436" width="214" height="24" rx="7"/><text x="465" y="3452">post.py</text></g>
-<g><title>pipelines/guarding/pre.py</title><rect class="b " x="358" y="3464" width="214" height="24" rx="7"/><text x="465" y="3480">pre.py</text></g>
-<rect class="b f" x="350" y="3522" width="230" height="178" rx="10"/><text class="n" x="360" y="3542">pipelines/installing/</text>
-<g><title>pipelines/installing/build_plan.py</title><rect class="b " x="358" y="3552" width="214" height="24" rx="7"/><text x="465" y="3568">build_plan.py</text></g>
-<g><title>pipelines/installing/check_package.py</title><rect class="b " x="358" y="3580" width="214" height="24" rx="7"/><text x="465" y="3596">check_package.py</text></g>
-<g><title>pipelines/installing/flow.py</title><rect class="b " x="358" y="3608" width="214" height="24" rx="7"/><text x="465" y="3624">flow.py</text></g>
-<g><title>pipelines/installing/post.py</title><rect class="b " x="358" y="3636" width="214" height="24" rx="7"/><text x="465" y="3652">post.py</text></g>
-<g><title>pipelines/installing/pre.py</title><rect class="b " x="358" y="3664" width="214" height="24" rx="7"/><text x="465" y="3680">pre.py</text></g>
-<rect class="b f" x="350" y="3722" width="230" height="178" rx="10"/><text class="n" x="360" y="3742">pipelines/receiving/</text>
-<g><title>pipelines/receiving/flow.py</title><rect class="b " x="358" y="3752" width="214" height="24" rx="7"/><text x="465" y="3768">flow.py</text></g>
-<g><title>pipelines/receiving/load_settings.py</title><rect class="b " x="358" y="3780" width="214" height="24" rx="7"/><text x="465" y="3796">load_settings.py</text></g>
-<g><title>pipelines/receiving/pick_command.py</title><rect class="b " x="358" y="3808" width="214" height="24" rx="7"/><text x="465" y="3824">pick_command.py</text></g>
-<g><title>pipelines/receiving/post.py</title><rect class="b " x="358" y="3836" width="214" height="24" rx="7"/><text x="465" y="3852">post.py</text></g>
-<g><title>pipelines/receiving/pre.py</title><rect class="b " x="358" y="3864" width="214" height="24" rx="7"/><text x="465" y="3880">pre.py</text></g>
-<rect class="b f" x="350" y="3922" width="230" height="234" rx="10"/><text class="n" x="360" y="3942">pipelines/reporting/</text>
-<g><title>pipelines/reporting/build_answer.py</title><rect class="b " x="358" y="3952" width="214" height="24" rx="7"/><text x="465" y="3968">build_answer.py</text></g>
-<g><title>pipelines/reporting/build_graph.py</title><rect class="b " x="358" y="3980" width="214" height="24" rx="7"/><text x="465" y="3996">build_graph.py</text></g>
-<g><title>pipelines/reporting/filter_findings.py</title><rect class="b " x="358" y="4008" width="214" height="24" rx="7"/><text x="465" y="4024">filter_findings.py</text></g>
-<g><title>pipelines/reporting/flow.py</title><rect class="b " x="358" y="4036" width="214" height="24" rx="7"/><text x="465" y="4052">flow.py</text></g>
-<g><title>pipelines/reporting/load_baseline.py</title><rect class="b " x="358" y="4064" width="214" height="24" rx="7"/><text x="465" y="4080">load_baseline.py</text></g>
-<g><title>pipelines/reporting/post.py</title><rect class="b " x="358" y="4092" width="214" height="24" rx="7"/><text x="465" y="4108">post.py</text></g>
-<g><title>pipelines/reporting/pre.py</title><rect class="b " x="358" y="4120" width="214" height="24" rx="7"/><text x="465" y="4136">pre.py</text></g>
-<rect class="b f" x="350" y="4178" width="230" height="234" rx="10"/><text class="n" x="360" y="4198">pipelines/scanning/</text>
-<g><title>pipelines/scanning/flow.py</title><rect class="b " x="358" y="4208" width="214" height="24" rx="7"/><text x="465" y="4224">flow.py</text></g>
-<g><title>pipelines/scanning/load_files.py</title><rect class="b " x="358" y="4236" width="214" height="24" rx="7"/><text x="465" y="4252">load_files.py</text></g>
-<g><title>pipelines/scanning/load_visuals.py</title><rect class="b " x="358" y="4264" width="214" height="24" rx="7"/><text x="465" y="4280">load_visuals.py</text></g>
-<g><title>pipelines/scanning/parse_files.py</title><rect class="b " x="358" y="4292" width="214" height="24" rx="7"/><text x="465" y="4308">parse_files.py</text></g>
-<g><title>pipelines/scanning/pick_pattern.py</title><rect class="b " x="358" y="4320" width="214" height="24" rx="7"/><text x="465" y="4336">pick_pattern.py</text></g>
-<g><title>pipelines/scanning/post.py</title><rect class="b " x="358" y="4348" width="214" height="24" rx="7"/><text x="465" y="4364">post.py</text></g>
-<g><title>pipelines/scanning/pre.py</title><rect class="b " x="358" y="4376" width="214" height="24" rx="7"/><text x="465" y="4392">pre.py</text></g>
-<rect class="b f" x="350" y="4434" width="230" height="178" rx="10"/><text class="n" x="360" y="4454">pipelines/testing/</text>
-<g><title>pipelines/testing/build_trial.py</title><rect class="b " x="358" y="4464" width="214" height="24" rx="7"/><text x="465" y="4480">build_trial.py</text></g>
-<g><title>pipelines/testing/check_installation.py</title><rect class="b " x="358" y="4492" width="214" height="24" rx="7"/><text x="465" y="4508">check_installation.py</text></g>
-<g><title>pipelines/testing/flow.py</title><rect class="b " x="358" y="4520" width="214" height="24" rx="7"/><text x="465" y="4536">flow.py</text></g>
-<g><title>pipelines/testing/post.py</title><rect class="b " x="358" y="4548" width="214" height="24" rx="7"/><text x="465" y="4564">post.py</text></g>
-<g><title>pipelines/testing/pre.py</title><rect class="b " x="358" y="4576" width="214" height="24" rx="7"/><text x="465" y="4592">pre.py</text></g>
+<path class="e" style="stroke:#8fd3a8" d="M850 85H986V150H999"><title>CheckingControllerGateway -&gt; Reporting Checked</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M850 215H986V150H999"><title>CheckingDfaDag -&gt; Reporting Checked</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 280H986V150H999"><title>CheckingDrawings -&gt; Reporting Checked, Failed</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 94H535V124H986V150H999"><title>Guarding -&gt; Reporting Guarded</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 159H535V189H986V150H999"><title>Installing -&gt; Reporting Failed</title></path>
+<path class="e" d="M528 150H542V150H677"><title>Installing -&gt; Testing Installed</title></path>
+<path class="e" d="M206 150H220V280H355"><title>Receiving -&gt; CheckingDrawings NeedsDrawings</title></path>
+<path class="e" d="M206 150H220V85H355"><title>Receiving -&gt; Guarding NeedsGuard</title></path>
+<path class="e" d="M206 150H220V150H355"><title>Receiving -&gt; Installing NeedsInstall</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M206 159H213V189H986V150H999"><title>Receiving -&gt; Reporting NeedsAnswer, Failed</title></path>
+<path class="e" d="M206 150H220V215H355"><title>Receiving -&gt; Scanning NeedsFiles</title></path>
+<path class="e" d="M1172 150H1186V150H1321"><title>Reporting -&gt; Done Reported</title></path>
+<path class="e" d="M528 215H542V85H677"><title>Scanning -&gt; CheckingControllerGateway IsControllerGateway</title></path>
+<path class="e" d="M528 215H542V215H677"><title>Scanning -&gt; CheckingDfaDag IsDfaDag</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M528 224H535V254H986V150H999"><title>Scanning -&gt; Reporting Failed</title></path>
+<path class="e" style="stroke:#8fd3a8" d="M850 150H986V150H999"><title>Testing -&gt; Reporting Tested</title></path>
+<text class="s w" style="fill:#8fd3a8" x="872" y="80">Checked</text>
+<text class="s w" style="fill:#8fd3a8" x="872" y="210">Checked</text>
+<text class="s w" style="fill:#8fd3a8" x="550" y="275">Checked, Failed</text>
+<text class="s w" style="fill:#8fd3a8" x="542" y="120">Guarded</text>
+<text class="s w" style="fill:#8fd3a8" x="542" y="185">Failed</text>
+<text class="s w" x="550" y="145">Installed</text>
+<text class="s w" x="228" y="275">NeedsDrawings</text>
+<text class="s w" x="228" y="80">NeedsGuard</text>
+<text class="s w" x="228" y="145">NeedsInstall</text>
+<text class="s w" style="fill:#8fd3a8" x="220" y="185">NeedsAnswer, Failed</text>
+<text class="s w" x="228" y="210">NeedsFiles</text>
+<text class="s w" x="1194" y="145">Reported</text>
+<text class="s w" textLength="104" lengthAdjust="spacingAndGlyphs" x="550" y="80">IsControllerGateway</text>
+<text class="s w" x="550" y="210">IsDfaDag</text>
+<text class="s w" style="fill:#8fd3a8" x="542" y="250">Failed</text>
+<text class="s w" style="fill:#8fd3a8" x="872" y="145">Tested</text>
+<g><title>Receiving</title><rect class="b state" x="34" y="133" width="172" height="34" rx="7"/><text x="120" y="154">Receiving</text></g>
+<g><title>Guarding</title><rect class="b state" x="356" y="68" width="172" height="34" rx="7"/><text x="442" y="90">Guarding</text></g>
+<g><title>Installing</title><rect class="b state" x="356" y="133" width="172" height="34" rx="7"/><text x="442" y="154">Installing</text></g>
+<g><title>Testing</title><rect class="b state" x="678" y="133" width="172" height="34" rx="7"/><text x="764" y="154">Testing</text></g>
+<g><title>Scanning</title><rect class="b state" x="356" y="198" width="172" height="34" rx="7"/><text x="442" y="220">Scanning</text></g>
+<g><title>CheckingDfaDag</title><rect class="b state" x="678" y="198" width="172" height="34" rx="7"/><text x="764" y="220">CheckingDfaDag</text></g>
+<g><title>CheckingControllerGateway</title><rect class="b state" x="678" y="68" width="172" height="34" rx="7"/><text x="764" y="90" textLength="160" lengthAdjust="spacingAndGlyphs">CheckingControllerGateway</text></g>
+<g><title>CheckingDrawings</title><rect class="b state" x="356" y="263" width="172" height="34" rx="7"/><text x="442" y="284">CheckingDrawings</text></g>
+<g><title>Reporting</title><rect class="b state" x="1000" y="133" width="172" height="34" rx="7"/><text x="1086" y="154">Reporting</text></g>
+<g><title>Done</title><rect class="b state" x="1322" y="133" width="172" height="34" rx="7"/><text x="1408" y="154">Done</text></g>
+<text class="h" x="20" y="353">CheckingControllerGateway</text>
+<path class="e" d="M192 600C224 600 224 768 255 768"><title>pre -&gt; check_actions </title></path>
+<path class="e" d="M192 600C224 600 224 816 255 816"><title>pre -&gt; check_entries </title></path>
+<path class="e" d="M192 600C224 600 224 432 255 432"><title>pre -&gt; check_connections </title></path>
+<path class="e" d="M192 600C224 600 224 720 255 720"><title>pre -&gt; check_gateway_arrows </title></path>
+<path class="e" d="M192 600C224 600 224 672 255 672"><title>pre -&gt; check_gateway_doors </title></path>
+<path class="e" d="M192 600C224 600 224 384 255 384"><title>pre -&gt; check_names </title></path>
+<path class="e" d="M192 600C224 600 224 576 255 576"><title>pre -&gt; check_plans </title></path>
+<path class="e" d="M192 600C224 600 224 480 255 480"><title>pre -&gt; check_shortcuts </title></path>
+<path class="e" d="M192 600C224 600 224 624 255 624"><title>pre -&gt; check_threads </title></path>
+<path class="e" d="M192 600C224 600 224 528 255 528"><title>pre -&gt; check_visuals </title></path>
+<path class="e" d="M428 768C460 768 460 600 491 600"><title>check_actions -&gt; post </title></path>
+<path class="e" d="M428 816C460 816 460 600 491 600"><title>check_entries -&gt; post </title></path>
+<path class="e" d="M428 432C460 432 460 600 491 600"><title>check_connections -&gt; post </title></path>
+<path class="e" d="M428 720C460 720 460 600 491 600"><title>check_gateway_arrows -&gt; post </title></path>
+<path class="e" d="M428 672C460 672 460 600 491 600"><title>check_gateway_doors -&gt; post </title></path>
+<path class="e" d="M428 384C460 384 460 600 491 600"><title>check_names -&gt; post </title></path>
+<path class="e" d="M428 576C460 576 460 600 491 600"><title>check_plans -&gt; post </title></path>
+<path class="e" d="M428 480C460 480 460 600 491 600"><title>check_shortcuts -&gt; post </title></path>
+<path class="e" d="M428 624C460 624 460 600 491 600"><title>check_threads -&gt; post </title></path>
+<path class="e" d="M428 528C460 528 460 600 491 600"><title>check_visuals -&gt; post </title></path>
+<g><title>pipelines/checking_controller_gateway/pre.py</title><rect class="b pre" x="20" y="583" width="172" height="34" rx="7"/><text x="106" y="604">pre</text></g>
+<g><title>shared/nodes/check_names.py</title><rect class="b shared-node" x="256" y="367" width="172" height="34" rx="7"/><text x="342" y="388">check_names</text></g>
+<g><title>shared/nodes/check_connections.py</title><rect class="b shared-node" x="256" y="415" width="172" height="34" rx="7"/><text x="342" y="436">check_connections</text></g>
+<g><title>shared/nodes/check_shortcuts.py</title><rect class="b shared-node" x="256" y="463" width="172" height="34" rx="7"/><text x="342" y="484">check_shortcuts</text></g>
+<g><title>shared/nodes/check_visuals.py</title><rect class="b shared-node" x="256" y="511" width="172" height="34" rx="7"/><text x="342" y="532">check_visuals</text></g>
+<g><title>shared/nodes/check_plans.py</title><rect class="b shared-node" x="256" y="559" width="172" height="34" rx="7"/><text x="342" y="580">check_plans</text></g>
+<g><title>shared/nodes/check_threads.py</title><rect class="b shared-node" x="256" y="607" width="172" height="34" rx="7"/><text x="342" y="628">check_threads</text></g>
+<g><title>shared/nodes/check_gateway_doors.py</title><rect class="b shared-node" x="256" y="655" width="172" height="34" rx="7"/><text x="342" y="676">check_gateway_doors</text></g>
+<g><title>shared/nodes/check_gateway_arrows.py</title><rect class="b shared-node" x="256" y="703" width="172" height="34" rx="7"/><text x="342" y="724">check_gateway_arrows</text></g>
+<g><title>pipelines/checking_controller_gateway/check_actions.py</title><rect class="b node" x="256" y="751" width="172" height="34" rx="7"/><text x="342" y="772">check_actions</text></g>
+<g><title>pipelines/checking_controller_gateway/check_entries.py</title><rect class="b node" x="256" y="799" width="172" height="34" rx="7"/><text x="342" y="820">check_entries</text></g>
+<g><title>pipelines/checking_controller_gateway/post.py</title><rect class="b post" x="492" y="583" width="172" height="34" rx="7"/><text x="578" y="604">post</text></g>
+<text class="h" x="20" y="889">CheckingDfaDag</text>
+<path class="e" d="M192 1208C224 1208 224 1448 255 1448"><title>pre -&gt; check_effects </title></path>
+<path class="e" d="M192 1208C224 1208 224 1304 255 1304"><title>pre -&gt; check_machine </title></path>
+<path class="e" d="M192 1208C224 1208 224 1496 255 1496"><title>pre -&gt; check_mediators </title></path>
+<path class="e" d="M192 1208C224 1208 224 968 255 968"><title>pre -&gt; check_connections </title></path>
+<path class="e" d="M192 1208C224 1208 224 1400 255 1400"><title>pre -&gt; check_dag_arrows </title></path>
+<path class="e" d="M192 1208C224 1208 224 1208 255 1208"><title>pre -&gt; check_dag_places </title></path>
+<path class="e" d="M192 1208C224 1208 224 1352 255 1352"><title>pre -&gt; check_dags </title></path>
+<path class="e" d="M192 1208C224 1208 224 920 255 920"><title>pre -&gt; check_names </title></path>
+<path class="e" d="M192 1208C224 1208 224 1112 255 1112"><title>pre -&gt; check_plans </title></path>
+<path class="e" d="M192 1208C224 1208 224 1016 255 1016"><title>pre -&gt; check_shortcuts </title></path>
+<path class="e" d="M192 1208C224 1208 224 1256 255 1256"><title>pre -&gt; check_states </title></path>
+<path class="e" d="M192 1208C224 1208 224 1160 255 1160"><title>pre -&gt; check_threads </title></path>
+<path class="e" d="M192 1208C224 1208 224 1064 255 1064"><title>pre -&gt; check_visuals </title></path>
+<path class="e" d="M428 1448C460 1448 460 1208 491 1208"><title>check_effects -&gt; post </title></path>
+<path class="e" d="M428 1304C460 1304 460 1208 491 1208"><title>check_machine -&gt; post </title></path>
+<path class="e" d="M428 1496C460 1496 460 1208 491 1208"><title>check_mediators -&gt; post </title></path>
+<path class="e" d="M428 968C460 968 460 1208 491 1208"><title>check_connections -&gt; post </title></path>
+<path class="e" d="M428 1400C460 1400 460 1208 491 1208"><title>check_dag_arrows -&gt; post </title></path>
+<path class="e" d="M428 1208C460 1208 460 1208 491 1208"><title>check_dag_places -&gt; post </title></path>
+<path class="e" d="M428 1352C460 1352 460 1208 491 1208"><title>check_dags -&gt; post </title></path>
+<path class="e" d="M428 920C460 920 460 1208 491 1208"><title>check_names -&gt; post </title></path>
+<path class="e" d="M428 1112C460 1112 460 1208 491 1208"><title>check_plans -&gt; post </title></path>
+<path class="e" d="M428 1016C460 1016 460 1208 491 1208"><title>check_shortcuts -&gt; post </title></path>
+<path class="e" d="M428 1256C460 1256 460 1208 491 1208"><title>check_states -&gt; post </title></path>
+<path class="e" d="M428 1160C460 1160 460 1208 491 1208"><title>check_threads -&gt; post </title></path>
+<path class="e" d="M428 1064C460 1064 460 1208 491 1208"><title>check_visuals -&gt; post </title></path>
+<g><title>pipelines/checking_dfa_dag/pre.py</title><rect class="b pre" x="20" y="1191" width="172" height="34" rx="7"/><text x="106" y="1212">pre</text></g>
+<g><title>shared/nodes/check_names.py</title><rect class="b shared-node" x="256" y="903" width="172" height="34" rx="7"/><text x="342" y="924">check_names</text></g>
+<g><title>shared/nodes/check_connections.py</title><rect class="b shared-node" x="256" y="951" width="172" height="34" rx="7"/><text x="342" y="972">check_connections</text></g>
+<g><title>shared/nodes/check_shortcuts.py</title><rect class="b shared-node" x="256" y="999" width="172" height="34" rx="7"/><text x="342" y="1020">check_shortcuts</text></g>
+<g><title>shared/nodes/check_visuals.py</title><rect class="b shared-node" x="256" y="1047" width="172" height="34" rx="7"/><text x="342" y="1068">check_visuals</text></g>
+<g><title>shared/nodes/check_plans.py</title><rect class="b shared-node" x="256" y="1095" width="172" height="34" rx="7"/><text x="342" y="1116">check_plans</text></g>
+<g><title>shared/nodes/check_threads.py</title><rect class="b shared-node" x="256" y="1143" width="172" height="34" rx="7"/><text x="342" y="1164">check_threads</text></g>
+<g><title>shared/nodes/check_dag_places.py</title><rect class="b shared-node" x="256" y="1191" width="172" height="34" rx="7"/><text x="342" y="1212">check_dag_places</text></g>
+<g><title>shared/nodes/check_states.py</title><rect class="b shared-node" x="256" y="1239" width="172" height="34" rx="7"/><text x="342" y="1260">check_states</text></g>
+<g><title>pipelines/checking_dfa_dag/check_machine.py</title><rect class="b node" x="256" y="1287" width="172" height="34" rx="7"/><text x="342" y="1308">check_machine</text></g>
+<g><title>shared/nodes/check_dags.py</title><rect class="b shared-node" x="256" y="1335" width="172" height="34" rx="7"/><text x="342" y="1356">check_dags</text></g>
+<g><title>shared/nodes/check_dag_arrows.py</title><rect class="b shared-node" x="256" y="1383" width="172" height="34" rx="7"/><text x="342" y="1404">check_dag_arrows</text></g>
+<g><title>pipelines/checking_dfa_dag/check_effects.py</title><rect class="b node" x="256" y="1431" width="172" height="34" rx="7"/><text x="342" y="1452">check_effects</text></g>
+<g><title>pipelines/checking_dfa_dag/check_mediators.py</title><rect class="b node" x="256" y="1479" width="172" height="34" rx="7"/><text x="342" y="1500">check_mediators</text></g>
+<g><title>pipelines/checking_dfa_dag/post.py</title><rect class="b post" x="492" y="1191" width="172" height="34" rx="7"/><text x="578" y="1212">post</text></g>
+<text class="h" x="20" y="1569">CheckingDrawings</text>
+<path class="e" d="M192 1600C224 1600 224 1600 255 1600"><title>pre -&gt; load_drawings </title></path>
+<path class="e" d="M428 1600C460 1600 460 1600 491 1600"><title>load_drawings -&gt; check_groups </title></path>
+<path class="e" d="M664 1600C696 1600 696 1600 727 1600"><title>check_groups -&gt; post </title></path>
+<path class="e" d="M428 1607H437V1649H710V1607H727"><title>load_drawings -&gt; post </title></path>
+<g><title>pipelines/checking_drawings/pre.py</title><rect class="b pre" x="20" y="1583" width="172" height="34" rx="7"/><text x="106" y="1604">pre</text></g>
+<g><title>pipelines/checking_drawings/load_drawings.py</title><rect class="b node" x="256" y="1583" width="172" height="34" rx="7"/><text x="342" y="1604">load_drawings</text></g>
+<g><title>pipelines/checking_drawings/check_groups.py</title><rect class="b node" x="492" y="1583" width="172" height="34" rx="7"/><text x="578" y="1604">check_groups</text></g>
+<g><title>pipelines/checking_drawings/post.py</title><rect class="b post" x="728" y="1583" width="172" height="34" rx="7"/><text x="814" y="1604">post</text></g>
+<text class="h" x="20" y="1691">Guarding</text>
+<path class="e" d="M192 1770C224 1770 224 1746 255 1746"><title>load_request -&gt; find_commands </title></path>
+<path class="e" d="M192 1722C224 1722 224 1746 255 1746"><title>pre -&gt; find_commands </title></path>
+<path class="e" d="M428 1746C460 1746 460 1746 491 1746"><title>find_commands -&gt; load_projects </title></path>
+<path class="e" d="M664 1746C696 1746 696 1746 727 1746"><title>load_projects -&gt; check_plan </title></path>
+<path class="e" d="M900 1746C932 1746 932 1746 963 1746"><title>check_plan -&gt; post </title></path>
+<path class="e" d="M192 1729H201V1819H474V1753H491"><title>pre -&gt; load_projects </title></path>
+<path class="e" d="M192 1729H205V1837H706V1753H727"><title>pre -&gt; check_plan </title></path>
+<g><title>pipelines/guarding/pre.py</title><rect class="b pre" x="20" y="1705" width="172" height="34" rx="7"/><text x="106" y="1726">pre</text></g>
+<g><title>pipelines/guarding/load_request.py</title><rect class="b node" x="20" y="1753" width="172" height="34" rx="7"/><text x="106" y="1774">load_request</text></g>
+<g><title>pipelines/guarding/find_commands.py</title><rect class="b node" x="256" y="1729" width="172" height="34" rx="7"/><text x="342" y="1750">find_commands</text></g>
+<g><title>pipelines/guarding/load_projects.py</title><rect class="b node" x="492" y="1729" width="172" height="34" rx="7"/><text x="578" y="1750">load_projects</text></g>
+<g><title>pipelines/guarding/check_plan.py</title><rect class="b node" x="728" y="1729" width="172" height="34" rx="7"/><text x="814" y="1750">check_plan</text></g>
+<g><title>pipelines/guarding/post.py</title><rect class="b post" x="964" y="1729" width="172" height="34" rx="7"/><text x="1050" y="1750">post</text></g>
+<text class="h" x="20" y="1879">Installing</text>
+<path class="e" d="M192 1910C224 1910 224 1934 255 1934"><title>pre -&gt; check_package </title></path>
+<path class="e" d="M192 1958C224 1958 224 1934 255 1934"><title>load_installation -&gt; check_package </title></path>
+<path class="e" d="M428 1934C460 1934 460 1934 491 1934"><title>check_package -&gt; build_plan </title></path>
+<path class="e" d="M664 1934C696 1934 696 1934 727 1934"><title>build_plan -&gt; post </title></path>
+<path class="e" d="M192 1917H201V2007H474V1941H491"><title>pre -&gt; build_plan </title></path>
+<path class="e" d="M192 1965H205V2025H470V1941H491"><title>load_installation -&gt; build_plan </title></path>
+<path class="e" d="M428 1941H445V2043H702V1941H727"><title>check_package -&gt; post </title></path>
+<g><title>pipelines/installing/pre.py</title><rect class="b pre" x="20" y="1893" width="172" height="34" rx="7"/><text x="106" y="1914">pre</text></g>
+<g><title>shared/nodes/load_installation.py</title><rect class="b shared-node" x="20" y="1941" width="172" height="34" rx="7"/><text x="106" y="1962">load_installation</text></g>
+<g><title>pipelines/installing/check_package.py</title><rect class="b node" x="256" y="1917" width="172" height="34" rx="7"/><text x="342" y="1938">check_package</text></g>
+<g><title>pipelines/installing/build_plan.py</title><rect class="b node" x="492" y="1917" width="172" height="34" rx="7"/><text x="578" y="1938">build_plan</text></g>
+<g><title>pipelines/installing/post.py</title><rect class="b post" x="728" y="1917" width="172" height="34" rx="7"/><text x="814" y="1938">post</text></g>
+<text class="h" x="20" y="2085">Receiving</text>
+<path class="e" d="M192 2116C224 2116 224 2116 255 2116"><title>pre -&gt; pick_command </title></path>
+<path class="e" d="M428 2116C460 2116 460 2116 491 2116"><title>pick_command -&gt; load_settings </title></path>
+<path class="e" d="M664 2116C696 2116 696 2116 727 2116"><title>load_settings -&gt; post </title></path>
+<path class="e" d="M428 2123H437V2165H710V2123H727"><title>pick_command -&gt; post </title></path>
+<g><title>pipelines/receiving/pre.py</title><rect class="b pre" x="20" y="2099" width="172" height="34" rx="7"/><text x="106" y="2120">pre</text></g>
+<g><title>pipelines/receiving/pick_command.py</title><rect class="b node" x="256" y="2099" width="172" height="34" rx="7"/><text x="342" y="2120">pick_command</text></g>
+<g><title>pipelines/receiving/load_settings.py</title><rect class="b node" x="492" y="2099" width="172" height="34" rx="7"/><text x="578" y="2120">load_settings</text></g>
+<g><title>pipelines/receiving/post.py</title><rect class="b post" x="728" y="2099" width="172" height="34" rx="7"/><text x="814" y="2120">post</text></g>
+<text class="h" x="20" y="2207">Reporting</text>
+<path class="e" d="M192 2262C224 2262 224 2262 255 2262"><title>pre -&gt; load_baseline </title></path>
+<path class="e" d="M428 2262C460 2262 460 2262 491 2262"><title>load_baseline -&gt; filter_findings </title></path>
+<path class="e" d="M664 2262C696 2262 696 2238 727 2238"><title>filter_findings -&gt; build_answer </title></path>
+<path class="e" d="M664 2262C696 2262 696 2286 727 2286"><title>filter_findings -&gt; build_graph </title></path>
+<path class="e" d="M900 2238C932 2238 932 2262 963 2262"><title>build_answer -&gt; post </title></path>
+<path class="e" d="M900 2286C932 2286 932 2262 963 2262"><title>build_graph -&gt; post </title></path>
+<path class="e" d="M192 2269H201V2335H474V2269H491"><title>pre -&gt; filter_findings </title></path>
+<path class="e" d="M664 2269H677V2353H942V2269H963"><title>filter_findings -&gt; post </title></path>
+<path class="e" d="M192 2269H209V2371H702V2245H727"><title>pre -&gt; build_answer </title></path>
+<path class="e" d="M192 2269H213V2389H698V2293H727"><title>pre -&gt; build_graph </title></path>
+<g><title>pipelines/reporting/pre.py</title><rect class="b pre" x="20" y="2245" width="172" height="34" rx="7"/><text x="106" y="2266">pre</text></g>
+<g><title>pipelines/reporting/load_baseline.py</title><rect class="b node" x="256" y="2245" width="172" height="34" rx="7"/><text x="342" y="2266">load_baseline</text></g>
+<g><title>pipelines/reporting/filter_findings.py</title><rect class="b node" x="492" y="2245" width="172" height="34" rx="7"/><text x="578" y="2266">filter_findings</text></g>
+<g><title>pipelines/reporting/build_answer.py</title><rect class="b node" x="728" y="2221" width="172" height="34" rx="7"/><text x="814" y="2242">build_answer</text></g>
+<g><title>pipelines/reporting/build_graph.py</title><rect class="b node" x="728" y="2269" width="172" height="34" rx="7"/><text x="814" y="2290">build_graph</text></g>
+<g><title>pipelines/reporting/post.py</title><rect class="b post" x="964" y="2245" width="172" height="34" rx="7"/><text x="1050" y="2266">post</text></g>
+<text class="h" x="20" y="2431">Scanning</text>
+<path class="e" d="M192 2510C224 2510 224 2462 255 2462"><title>pre -&gt; load_files </title></path>
+<path class="e" d="M192 2510C224 2510 224 2510 255 2510"><title>pre -&gt; load_visuals </title></path>
+<path class="e" d="M192 2510C224 2510 224 2558 255 2558"><title>pre -&gt; load_plans </title></path>
+<path class="e" d="M428 2462C460 2462 460 2534 491 2534"><title>load_files -&gt; parse_files </title></path>
+<path class="e" d="M428 2462C460 2462 460 2486 491 2486"><title>load_files -&gt; pick_pattern </title></path>
+<path class="e" d="M664 2534C696 2534 696 2510 727 2510"><title>parse_files -&gt; post </title></path>
+<path class="e" d="M664 2486C696 2486 696 2510 727 2510"><title>pick_pattern -&gt; post </title></path>
+<path class="e" d="M192 2517H201V2607H474V2493H491"><title>pre -&gt; pick_pattern </title></path>
+<path class="e" d="M428 2517H441V2625H706V2517H727"><title>load_visuals -&gt; post </title></path>
+<path class="e" d="M428 2565H445V2643H702V2517H727"><title>load_plans -&gt; post </title></path>
+<g><title>pipelines/scanning/pre.py</title><rect class="b pre" x="20" y="2493" width="172" height="34" rx="7"/><text x="106" y="2514">pre</text></g>
+<g><title>pipelines/scanning/load_files.py</title><rect class="b node" x="256" y="2445" width="172" height="34" rx="7"/><text x="342" y="2466">load_files</text></g>
+<g><title>pipelines/scanning/load_visuals.py</title><rect class="b node" x="256" y="2493" width="172" height="34" rx="7"/><text x="342" y="2514">load_visuals</text></g>
+<g><title>shared/nodes/load_plans.py</title><rect class="b shared-node" x="256" y="2541" width="172" height="34" rx="7"/><text x="342" y="2562">load_plans</text></g>
+<g><title>pipelines/scanning/pick_pattern.py</title><rect class="b node" x="492" y="2469" width="172" height="34" rx="7"/><text x="578" y="2490">pick_pattern</text></g>
+<g><title>pipelines/scanning/parse_files.py</title><rect class="b node" x="492" y="2517" width="172" height="34" rx="7"/><text x="578" y="2538">parse_files</text></g>
+<g><title>pipelines/scanning/post.py</title><rect class="b post" x="728" y="2493" width="172" height="34" rx="7"/><text x="814" y="2514">post</text></g>
+<text class="h" x="20" y="2685">Testing</text>
+<path class="e" d="M192 2716C224 2716 224 2764 255 2764"><title>pre -&gt; build_trial </title></path>
+<path class="e" d="M192 2716C224 2716 224 2716 255 2716"><title>pre -&gt; check_installation </title></path>
+<path class="e" d="M192 2764C224 2764 224 2764 255 2764"><title>load_installation -&gt; build_trial </title></path>
+<path class="e" d="M192 2764C224 2764 224 2716 255 2716"><title>load_installation -&gt; check_installation </title></path>
+<path class="e" d="M428 2764C460 2764 460 2740 491 2740"><title>build_trial -&gt; post </title></path>
+<path class="e" d="M428 2716C460 2716 460 2740 491 2740"><title>check_installation -&gt; post </title></path>
+<g><title>pipelines/testing/pre.py</title><rect class="b pre" x="20" y="2699" width="172" height="34" rx="7"/><text x="106" y="2720">pre</text></g>
+<g><title>shared/nodes/load_installation.py</title><rect class="b shared-node" x="20" y="2747" width="172" height="34" rx="7"/><text x="106" y="2768">load_installation</text></g>
+<g><title>pipelines/testing/check_installation.py</title><rect class="b node" x="256" y="2699" width="172" height="34" rx="7"/><text x="342" y="2720">check_installation</text></g>
+<g><title>pipelines/testing/build_trial.py</title><rect class="b node" x="256" y="2747" width="172" height="34" rx="7"/><text x="342" y="2768">build_trial</text></g>
+<g><title>pipelines/testing/post.py</title><rect class="b post" x="492" y="2723" width="172" height="34" rx="7"/><text x="578" y="2744">post</text></g>
+<text class="h" x="20" y="2857">Files</text><text class="s n" x="75" y="2857">Red breaks a rule, point at it to see why. Arrows into folders made to be shared are left out.</text>
+<path class="e" d="M250 2897C300 2897 300 2897 349 2897"><title>. -&gt; adapters/console</title></path>
+<path class="e" d="M250 2897C300 2897 300 2985 349 2985"><title>. -&gt; adapters/files</title></path>
+<path class="e" d="M250 2985C300 2985 300 3073 349 3073"><title>machine -&gt; pipelines/checking_controller_gateway</title></path>
+<path class="e" d="M250 2985C300 2985 300 3273 349 3273"><title>machine -&gt; pipelines/checking_dfa_dag</title></path>
+<path class="e" d="M250 2985C300 2985 300 3501 349 3501"><title>machine -&gt; pipelines/checking_drawings</title></path>
+<path class="e" d="M250 2985C300 2985 300 3701 349 3701"><title>machine -&gt; pipelines/guarding</title></path>
+<path class="e" d="M250 2985C300 2985 300 3957 349 3957"><title>machine -&gt; pipelines/installing</title></path>
+<path class="e" d="M250 2985C300 2985 300 4157 349 4157"><title>machine -&gt; pipelines/receiving</title></path>
+<path class="e" d="M250 2985C300 2985 300 4357 349 4357"><title>machine -&gt; pipelines/reporting</title></path>
+<path class="e" d="M250 2985C300 2985 300 4613 349 4613"><title>machine -&gt; pipelines/scanning</title></path>
+<path class="e" d="M250 2985C300 2985 300 4869 349 4869"><title>machine -&gt; pipelines/testing</title></path>
+<rect class="b f" x="20" y="2881" width="230" height="66" rx="10"/><text class="n" x="30" y="2901">top level/</text>
+<g><title>main.py</title><rect class="b " x="28" y="2911" width="214" height="24" rx="7"/><text x="135" y="2928">main.py</text></g>
+<rect class="b f" x="20" y="2969" width="230" height="150" rx="10"/><text class="n" x="30" y="2989">machine/</text>
+<g><title>machine/gate.py</title><rect class="b " x="28" y="2999" width="214" height="24" rx="7"/><text x="135" y="3016">gate.py</text></g>
+<g><title>machine/job.py</title><rect class="b " x="28" y="3027" width="214" height="24" rx="7"/><text x="135" y="3044">job.py</text></g>
+<g><title>machine/pipelines.py</title><rect class="b " x="28" y="3055" width="214" height="24" rx="7"/><text x="135" y="3072">pipelines.py</text></g>
+<g><title>machine/state.py</title><rect class="b " x="28" y="3083" width="214" height="24" rx="7"/><text x="135" y="3100">state.py</text></g>
+<rect class="b f" x="20" y="3141" width="230" height="122" rx="10"/><text class="n" x="30" y="3161">ports/</text>
+<g><title>ports/ports.py</title><rect class="b " x="28" y="3171" width="214" height="24" rx="7"/><text x="135" y="3188">ports.py</text></g>
+<g><title>ports/read.py</title><rect class="b " x="28" y="3199" width="214" height="24" rx="7"/><text x="135" y="3216">read.py</text></g>
+<g><title>ports/write.py</title><rect class="b " x="28" y="3227" width="214" height="24" rx="7"/><text x="135" y="3244">write.py</text></g>
+<rect class="b f" x="20" y="3285" width="230" height="444" rx="10"/><text class="n" x="30" y="3305">shared/nodes/</text>
+<g><title>shared/nodes/blank_code.py</title><rect class="b " x="28" y="3315" width="214" height="24" rx="7"/><text x="135" y="3332">blank_code.py</text></g>
+<g><title>shared/nodes/check_connections.py</title><rect class="b " x="28" y="3343" width="214" height="24" rx="7"/><text x="135" y="3360">check_connections.py</text></g>
+<g><title>shared/nodes/check_dag_arrows.py</title><rect class="b " x="28" y="3371" width="214" height="24" rx="7"/><text x="135" y="3388">check_dag_arrows.py</text></g>
+<g><title>shared/nodes/check_dag_places.py</title><rect class="b " x="28" y="3399" width="214" height="24" rx="7"/><text x="135" y="3416">check_dag_places.py</text></g>
+<g><title>shared/nodes/check_dags.py</title><rect class="b " x="28" y="3427" width="214" height="24" rx="7"/><text x="135" y="3444">check_dags.py</text></g>
+<g><title>shared/nodes/check_drawings.py</title><rect class="b " x="28" y="3455" width="214" height="24" rx="7"/><text x="135" y="3472">check_drawings.py</text></g>
+<g><title>shared/nodes/check_gateway_arrows.py</title><rect class="b " x="28" y="3483" width="214" height="24" rx="7"/><text x="135" y="3500">check_gateway_arrows.py</text></g>
+<g><title>shared/nodes/check_gateway_doors.py</title><rect class="b " x="28" y="3511" width="214" height="24" rx="7"/><text x="135" y="3528">check_gateway_doors.py</text></g>
+<g><title>shared/nodes/check_images.py</title><rect class="b " x="28" y="3539" width="214" height="24" rx="7"/><text x="135" y="3556">check_images.py</text></g>
+<g><title>shared/nodes/check_mirror.py</title><rect class="b " x="28" y="3567" width="214" height="24" rx="7"/><text x="135" y="3584">check_mirror.py</text></g>
+<g><title>shared/nodes/check_names.py</title><rect class="b " x="28" y="3595" width="214" height="24" rx="7"/><text x="135" y="3612">check_names.py</text></g>
+<g><title>shared/nodes/check_plans.py</title><rect class="b " x="28" y="3623" width="214" height="24" rx="7"/><text x="135" y="3640">check_plans.py</text></g>
+<g><title>shared/nodes/check_shortcuts.py</title><rect class="b " x="28" y="3651" width="214" height="24" rx="7"/><text x="135" y="3668">check_shortcuts.py</text></g>
+<g><title>shared/nodes/check_states.py</title><rect class="b " x="28" y="3679" width="214" height="24" rx="7"/><text x="135" y="3696">check_states.py</text></g>
+<text class="s" x="135" y="3723">and 24 more files</text>
+<rect class="b f" x="350" y="2881" width="230" height="66" rx="10"/><text class="n" x="360" y="2901">adapters/console/</text>
+<g><title>adapters/console/terminal.py</title><rect class="b " x="358" y="2911" width="214" height="24" rx="7"/><text x="465" y="2928">terminal.py</text></g>
+<rect class="b f" x="350" y="2969" width="230" height="66" rx="10"/><text class="n" x="360" y="2989">adapters/files/</text>
+<g><title>adapters/files/disk.py</title><rect class="b " x="358" y="2999" width="214" height="24" rx="7"/><text x="465" y="3016">disk.py</text></g>
+<rect class="b f" x="350" y="3057" width="230" height="178" rx="10"/><text class="n" x="360" y="3077" textLength="210" lengthAdjust="spacingAndGlyphs">pipelines/checking_controller_gateway/</text>
+<g><title>pipelines/checking_controller_gateway/check_actions.py</title><rect class="b " x="358" y="3087" width="214" height="24" rx="7"/><text x="465" y="3104">check_actions.py</text></g>
+<g><title>pipelines/checking_controller_gateway/check_entries.py</title><rect class="b " x="358" y="3115" width="214" height="24" rx="7"/><text x="465" y="3132">check_entries.py</text></g>
+<g><title>pipelines/checking_controller_gateway/flow.py</title><rect class="b " x="358" y="3143" width="214" height="24" rx="7"/><text x="465" y="3160">flow.py</text></g>
+<g><title>pipelines/checking_controller_gateway/post.py</title><rect class="b " x="358" y="3171" width="214" height="24" rx="7"/><text x="465" y="3188">post.py</text></g>
+<g><title>pipelines/checking_controller_gateway/pre.py</title><rect class="b " x="358" y="3199" width="214" height="24" rx="7"/><text x="465" y="3216">pre.py</text></g>
+<rect class="b f" x="350" y="3257" width="230" height="206" rx="10"/><text class="n" x="360" y="3277">pipelines/checking_dfa_dag/</text>
+<g><title>pipelines/checking_dfa_dag/check_effects.py</title><rect class="b " x="358" y="3287" width="214" height="24" rx="7"/><text x="465" y="3304">check_effects.py</text></g>
+<g><title>pipelines/checking_dfa_dag/check_machine.py</title><rect class="b " x="358" y="3315" width="214" height="24" rx="7"/><text x="465" y="3332">check_machine.py</text></g>
+<g><title>pipelines/checking_dfa_dag/check_mediators.py</title><rect class="b " x="358" y="3343" width="214" height="24" rx="7"/><text x="465" y="3360">check_mediators.py</text></g>
+<g><title>pipelines/checking_dfa_dag/flow.py</title><rect class="b " x="358" y="3371" width="214" height="24" rx="7"/><text x="465" y="3388">flow.py</text></g>
+<g><title>pipelines/checking_dfa_dag/post.py</title><rect class="b " x="358" y="3399" width="214" height="24" rx="7"/><text x="465" y="3416">post.py</text></g>
+<g><title>pipelines/checking_dfa_dag/pre.py</title><rect class="b " x="358" y="3427" width="214" height="24" rx="7"/><text x="465" y="3444">pre.py</text></g>
+<rect class="b f" x="350" y="3485" width="230" height="178" rx="10"/><text class="n" x="360" y="3505">pipelines/checking_drawings/</text>
+<g><title>pipelines/checking_drawings/check_groups.py</title><rect class="b " x="358" y="3515" width="214" height="24" rx="7"/><text x="465" y="3532">check_groups.py</text></g>
+<g><title>pipelines/checking_drawings/flow.py</title><rect class="b " x="358" y="3543" width="214" height="24" rx="7"/><text x="465" y="3560">flow.py</text></g>
+<g><title>pipelines/checking_drawings/load_drawings.py</title><rect class="b " x="358" y="3571" width="214" height="24" rx="7"/><text x="465" y="3588">load_drawings.py</text></g>
+<g><title>pipelines/checking_drawings/post.py</title><rect class="b " x="358" y="3599" width="214" height="24" rx="7"/><text x="465" y="3616">post.py</text></g>
+<g><title>pipelines/checking_drawings/pre.py</title><rect class="b " x="358" y="3627" width="214" height="24" rx="7"/><text x="465" y="3644">pre.py</text></g>
+<rect class="b f" x="350" y="3685" width="230" height="234" rx="10"/><text class="n" x="360" y="3705">pipelines/guarding/</text>
+<g><title>pipelines/guarding/check_plan.py</title><rect class="b " x="358" y="3715" width="214" height="24" rx="7"/><text x="465" y="3732">check_plan.py</text></g>
+<g><title>pipelines/guarding/find_commands.py</title><rect class="b " x="358" y="3743" width="214" height="24" rx="7"/><text x="465" y="3760">find_commands.py</text></g>
+<g><title>pipelines/guarding/flow.py</title><rect class="b " x="358" y="3771" width="214" height="24" rx="7"/><text x="465" y="3788">flow.py</text></g>
+<g><title>pipelines/guarding/load_projects.py</title><rect class="b " x="358" y="3799" width="214" height="24" rx="7"/><text x="465" y="3816">load_projects.py</text></g>
+<g><title>pipelines/guarding/load_request.py</title><rect class="b " x="358" y="3827" width="214" height="24" rx="7"/><text x="465" y="3844">load_request.py</text></g>
+<g><title>pipelines/guarding/post.py</title><rect class="b " x="358" y="3855" width="214" height="24" rx="7"/><text x="465" y="3872">post.py</text></g>
+<g><title>pipelines/guarding/pre.py</title><rect class="b " x="358" y="3883" width="214" height="24" rx="7"/><text x="465" y="3900">pre.py</text></g>
+<rect class="b f" x="350" y="3941" width="230" height="178" rx="10"/><text class="n" x="360" y="3961">pipelines/installing/</text>
+<g><title>pipelines/installing/build_plan.py</title><rect class="b " x="358" y="3971" width="214" height="24" rx="7"/><text x="465" y="3988">build_plan.py</text></g>
+<g><title>pipelines/installing/check_package.py</title><rect class="b " x="358" y="3999" width="214" height="24" rx="7"/><text x="465" y="4016">check_package.py</text></g>
+<g><title>pipelines/installing/flow.py</title><rect class="b " x="358" y="4027" width="214" height="24" rx="7"/><text x="465" y="4044">flow.py</text></g>
+<g><title>pipelines/installing/post.py</title><rect class="b " x="358" y="4055" width="214" height="24" rx="7"/><text x="465" y="4072">post.py</text></g>
+<g><title>pipelines/installing/pre.py</title><rect class="b " x="358" y="4083" width="214" height="24" rx="7"/><text x="465" y="4100">pre.py</text></g>
+<rect class="b f" x="350" y="4141" width="230" height="178" rx="10"/><text class="n" x="360" y="4161">pipelines/receiving/</text>
+<g><title>pipelines/receiving/flow.py</title><rect class="b " x="358" y="4171" width="214" height="24" rx="7"/><text x="465" y="4188">flow.py</text></g>
+<g><title>pipelines/receiving/load_settings.py</title><rect class="b " x="358" y="4199" width="214" height="24" rx="7"/><text x="465" y="4216">load_settings.py</text></g>
+<g><title>pipelines/receiving/pick_command.py</title><rect class="b " x="358" y="4227" width="214" height="24" rx="7"/><text x="465" y="4244">pick_command.py</text></g>
+<g><title>pipelines/receiving/post.py</title><rect class="b " x="358" y="4255" width="214" height="24" rx="7"/><text x="465" y="4272">post.py</text></g>
+<g><title>pipelines/receiving/pre.py</title><rect class="b " x="358" y="4283" width="214" height="24" rx="7"/><text x="465" y="4300">pre.py</text></g>
+<rect class="b f" x="350" y="4341" width="230" height="234" rx="10"/><text class="n" x="360" y="4361">pipelines/reporting/</text>
+<g><title>pipelines/reporting/build_answer.py</title><rect class="b " x="358" y="4371" width="214" height="24" rx="7"/><text x="465" y="4388">build_answer.py</text></g>
+<g><title>pipelines/reporting/build_graph.py</title><rect class="b " x="358" y="4399" width="214" height="24" rx="7"/><text x="465" y="4416">build_graph.py</text></g>
+<g><title>pipelines/reporting/filter_findings.py</title><rect class="b " x="358" y="4427" width="214" height="24" rx="7"/><text x="465" y="4444">filter_findings.py</text></g>
+<g><title>pipelines/reporting/flow.py</title><rect class="b " x="358" y="4455" width="214" height="24" rx="7"/><text x="465" y="4472">flow.py</text></g>
+<g><title>pipelines/reporting/load_baseline.py</title><rect class="b " x="358" y="4483" width="214" height="24" rx="7"/><text x="465" y="4500">load_baseline.py</text></g>
+<g><title>pipelines/reporting/post.py</title><rect class="b " x="358" y="4511" width="214" height="24" rx="7"/><text x="465" y="4528">post.py</text></g>
+<g><title>pipelines/reporting/pre.py</title><rect class="b " x="358" y="4539" width="214" height="24" rx="7"/><text x="465" y="4556">pre.py</text></g>
+<rect class="b f" x="350" y="4597" width="230" height="234" rx="10"/><text class="n" x="360" y="4617">pipelines/scanning/</text>
+<g><title>pipelines/scanning/flow.py</title><rect class="b " x="358" y="4627" width="214" height="24" rx="7"/><text x="465" y="4644">flow.py</text></g>
+<g><title>pipelines/scanning/load_files.py</title><rect class="b " x="358" y="4655" width="214" height="24" rx="7"/><text x="465" y="4672">load_files.py</text></g>
+<g><title>pipelines/scanning/load_visuals.py</title><rect class="b " x="358" y="4683" width="214" height="24" rx="7"/><text x="465" y="4700">load_visuals.py</text></g>
+<g><title>pipelines/scanning/parse_files.py</title><rect class="b " x="358" y="4711" width="214" height="24" rx="7"/><text x="465" y="4728">parse_files.py</text></g>
+<g><title>pipelines/scanning/pick_pattern.py</title><rect class="b " x="358" y="4739" width="214" height="24" rx="7"/><text x="465" y="4756">pick_pattern.py</text></g>
+<g><title>pipelines/scanning/post.py</title><rect class="b " x="358" y="4767" width="214" height="24" rx="7"/><text x="465" y="4784">post.py</text></g>
+<g><title>pipelines/scanning/pre.py</title><rect class="b " x="358" y="4795" width="214" height="24" rx="7"/><text x="465" y="4812">pre.py</text></g>
+<rect class="b f" x="350" y="4853" width="230" height="178" rx="10"/><text class="n" x="360" y="4873">pipelines/testing/</text>
+<g><title>pipelines/testing/build_trial.py</title><rect class="b " x="358" y="4883" width="214" height="24" rx="7"/><text x="465" y="4900">build_trial.py</text></g>
+<g><title>pipelines/testing/check_installation.py</title><rect class="b " x="358" y="4911" width="214" height="24" rx="7"/><text x="465" y="4928">check_installation.py</text></g>
+<g><title>pipelines/testing/flow.py</title><rect class="b " x="358" y="4939" width="214" height="24" rx="7"/><text x="465" y="4956">flow.py</text></g>
+<g><title>pipelines/testing/post.py</title><rect class="b " x="358" y="4967" width="214" height="24" rx="7"/><text x="465" y="4984">post.py</text></g>
+<g><title>pipelines/testing/pre.py</title><rect class="b " x="358" y="4995" width="214" height="24" rx="7"/><text x="465" y="5012">pre.py</text></g>
 </svg>

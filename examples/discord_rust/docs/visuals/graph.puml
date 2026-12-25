@@ -154,8 +154,10 @@ component "adapters/storage/postgres.rs" as adapters_sstorage_spostgres_drs
 component "adapters/storage/sqlite.rs" as adapters_sstorage_ssqlite_drs
 component "machine/gate.rs" as machine_sgate_drs
 component "machine/job.rs" as machine_sjob_drs
+component "machine/pipelines.rs" as machine_spipelines_drs
 component "machine/state.rs" as machine_sstate_drs
 component "mediators/send_log_mediator.threaded.rs" as mediators_ssend__log__mediator_dthreaded_drs
+component "pipelines/mod.rs" as pipelines_smod_drs
 component "pipelines/drafting/check_draft.rs" as pipelines_sdrafting_scheck__draft_drs
 component "pipelines/drafting/load_past.rs" as pipelines_sdrafting_sload__past_drs
 component "pipelines/drafting/load_persona.rs" as pipelines_sdrafting_sload__persona_drs
@@ -218,15 +220,8 @@ main_drs --> adapters_sstorage_spostgres_drs
 main_drs --> adapters_sstorage_ssqlite_drs
 main_drs --> machine_sgate_drs
 main_drs --> machine_sjob_drs
+main_drs --> machine_spipelines_drs
 main_drs --> machine_sstate_drs
-main_drs --> pipelines_sdrafting_smod_drs
-main_drs --> pipelines_sescalating_smod_drs
-main_drs --> pipelines_sreceiving_smod_drs
-main_drs --> pipelines_srecording_smod_drs
-main_drs --> pipelines_sreviewing_smod_drs
-main_drs --> pipelines_ssending_smod_drs
-main_drs --> pipelines_ssummarizing_smod_drs
-main_drs --> pipelines_sunderstanding_smod_drs
 main_drs --> ports_sread_drs
 main_drs --> ports_swrite_drs
 adapters_sai_sclaude_drs --> machine_sjob_drs
@@ -241,6 +236,16 @@ adapters_smessenger_sdiscord_drs --> ports_swrite_drs
 adapters_sstorage_spostgres_drs --> ports_swrite_drs
 adapters_sstorage_ssqlite_drs --> ports_swrite_drs
 machine_sgate_drs --> machine_sstate_drs
+machine_spipelines_drs --> machine_sjob_drs
+machine_spipelines_drs --> machine_sstate_drs
+machine_spipelines_drs --> pipelines_sdrafting_smod_drs
+machine_spipelines_drs --> pipelines_sescalating_smod_drs
+machine_spipelines_drs --> pipelines_sreceiving_smod_drs
+machine_spipelines_drs --> pipelines_srecording_smod_drs
+machine_spipelines_drs --> pipelines_sreviewing_smod_drs
+machine_spipelines_drs --> pipelines_ssending_smod_drs
+machine_spipelines_drs --> pipelines_ssummarizing_smod_drs
+machine_spipelines_drs --> pipelines_sunderstanding_smod_drs
 mediators_ssend__log__mediator_dthreaded_drs --> ports_swrite_drs
 mediators_ssend__log__mediator_dthreaded_drs --> shared_seffects_ssave__record_drs
 mediators_ssend__log__mediator_dthreaded_drs --> shared_seffects_ssend__message_drs

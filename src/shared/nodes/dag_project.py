@@ -18,6 +18,7 @@ class DagProject:
     states: dict[str, tuple[str, int]]  # state -> (file, line)
     one_at_a_time: dict[str, str]
     visuals: Visuals | None = None
+    plans: dict[str, str] | None = None
 
 
 def snake(name: str) -> str:
@@ -25,7 +26,7 @@ def snake(name: str) -> str:
 
 
 def role_of(unit: Unit) -> str:
-    """main | machine | flow | pre | node | post | shared-node | effect | port | adapter | mediator | client | other"""
+    """main | machine | table | flow | pre | node | post | shared-node | effect | port | adapter | mediator | client | other"""
     *folders, _ = unit.path.split("/")
     if not folders:
         return "main" if unit.stem in MAIN else "other"
@@ -35,11 +36,14 @@ def role_of(unit: Unit) -> str:
         return "flow" if unit.stem in FLOW else unit.stem if unit.stem in ("pre", "post") else "node"
     if folders[0] == "shared":
         return {"nodes": "shared-node", "effects": "effect"}.get(folders[1] if len(folders) > 1 else "", "other")
+    if folders == ["machine"] and unit.stem == "pipelines":
+        return "table"
     return {"machine": "machine", "ports": "port", "adapters": "adapter", "mediators": "mediator",
             "clients": "client"}.get(folders[0], "other")
 
 
-def dag_project(units: tuple[Unit, ...], config: dict, visuals: Visuals | None = None) -> DagProject:
+def dag_project(units: tuple[Unit, ...], config: dict, visuals: Visuals | None = None,
+                plans: dict[str, str] | None = None) -> DagProject:
     roles = {unit.path: role_of(unit) for unit in units}
     pipelines: dict[str, dict[str, Unit]] = {}
     for unit in units:
@@ -50,4 +54,4 @@ def dag_project(units: tuple[Unit, ...], config: dict, visuals: Visuals | None =
     single = {"main": "main runs the machine, one state after another", "post": "post acts on the outside, in order",
               "effect": "effects act on the outside, in order"}
     return DagProject(units, config, config["dfa-dag"], roles, pipelines, states,
-                      {path: single[role] for path, role in roles.items() if role in single}, visuals)
+                      {path: single[role] for path, role in roles.items() if role in single}, visuals, plans)

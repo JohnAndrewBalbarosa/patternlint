@@ -39,6 +39,24 @@ def swap(base: dict, path: str, old: str, new: str) -> dict:
     return {path: base[path].replace(old, new)}
 
 
+PLAN = "docs/visuals/plan.puml"
+
+
+def plan(*lines: str, name: str = PLAN) -> dict:
+    return {name: "\n".join(["@startuml", *lines, "@enduml", ""] if name.endswith(".puml") else [*lines, ""])}
+
+
+def gate(*arrows: str) -> dict:
+    """A machine with these arrows, and a folder for every state."""
+    states = list(dict.fromkeys(state for arrow in arrows for state in arrow.split()))
+    rows = "".join(f"    (State.{a}, Outcome.To{b}): State.{b},\n" for a, b in map(str.split, arrows))
+    return {"machine/state.py": "from enum import Enum, auto\n\n\nclass State(Enum):\n" + "".join(f"    {s} = auto()\n" for s in states),
+            "machine/gate.py": f"from machine.state import Outcome, State\n\nNEXT = {{\n{rows}}}\n"}
+
+
+FLOW = ("Receiving Connecting", "Connecting SigningIn", "SigningIn Identifying", "Identifying Answering", "Answering Done")
+STATES = ("[*] --> Receiving", "Receiving --> Connecting : Account", "Connecting --> SigningIn", "SigningIn --> Identifying", "Identifying --> [*]")
+
 # rule: [(base, changes that must trigger it, changes that must not, and sometimes: only look at files with this in the name)]
 CASES = {
     "common/snake-case": [
@@ -218,8 +236,21 @@ CASES = {
     "dag/transition-outside-gate": [
         ("dag-py", {R + "check_author.py": "from machine.state import State\n\n\ndef check_author(e):\n    return State.Sending\n"}, {R + "check_author.py": "from machine.state import Outcome\n\n\ndef check_author(e):\n    return Outcome.Ready\n"}),
         ("dag-rs", {R + "check_author.rs": "pub fn check_author() -> State { State::Sending }\n"}, {R + "check_author.rs": "pub fn check_author() -> Kind { Kind::Sending } // State::Sending\n"})],
-    "dag/state-not-in-main": [
-        ("dag-py", swap(DAG_PY, "main.py", ", State.Sending: sending", ""), {}), ("dag-rs", swap(DAG_RS, "main.rs", "State::Sending =>", "State::Receiving =>"), {})],
+    "dag/state-not-in-table": [
+        ("dag-py", swap(DAG_PY, "machine/pipelines.py", ", State.Sending: sending", ""), {}),
+        ("dag-rs", swap(DAG_RS, "machine/pipelines.rs", "State::Sending =>", "State::Receiving =>"), {})],
+    "dag/state-wrong-pipeline": [
+        ("dag-py", swap(DAG_PY, "machine/pipelines.py", "State.Sending: sending", "State.Sending: receiving"), {}),
+        ("dag-py", more(DAG_PY, "machine/pipelines.py", "from pipelines.sending.flow import sending as send_it\n") | swap(DAG_PY, "machine/pipelines.py", "State.Sending: sending", "State.Sending: send_it"), {}),
+        ("dag-ts", swap(DAG_TS, "machine/pipelines.ts", "[State.Receiving]: receiving", "[State.Receiving]: receiveIt"), {}),
+        ("dag-rs", swap(DAG_RS, "machine/pipelines.rs", "State::Sending => sending::sending(job)", "State::Sending => receiving::receiving(job)"),
+         swap(DAG_RS, "machine/pipelines.rs", "State::Sending => sending::sending(job)", "State::Sending => { sending::sending(job) }"))],
+    "dag/main-knows-pipeline": [
+        ("dag-py", more(DAG_PY, "main.py", "from pipelines.sending.flow import sending\n"), more(DAG_PY, "main.py", "from machine import pipelines\n")),
+        ("dag-py", more(DAG_PY, "main.py", "from pipelines.sending.pre import pre\n"), {}),
+        # Rust has to declare its folders in main.rs; that is not a call
+        ("dag-rs", more(DAG_RS, "main.rs", "", "\nuse crate::pipelines::sending;\n"), {}),
+        ("dag-ts", more(DAG_TS, "main.ts", 'import { receiving } from "./pipelines/receiving/flow";\n'), {})],
     "dag/state-not-in-gate": [
         ("dag-py", {"machine/gate.py": "\n".join(line for line in GATE_PY.split("\n") if "(State.Sending" not in line)}, {}),
         ("dag-rs", {"machine/gate.rs": "\n".join(line for line in GATE_RS.split("\n") if "(State::Sending" not in line)}, {})],
@@ -231,6 +262,49 @@ CASES = {
     "dag/state-dead-end": [
         ("dag-py", swap(DAG_PY, "machine/gate.py", "Outcome.Sent): State.Done", "Outcome.Sent): State.Receiving"), {}),
         ("dag-rs", swap(DAG_RS, "machine/gate.rs", "Outcome::Ready) => State::Done", "Outcome::Ready) => State::Receiving"), {})],
+    "dag/state-shortcut": [
+        ("dag-py", gate(*FLOW, "Receiving SigningIn"), gate(*FLOW)),
+        # early to the state that ends it, and back to an earlier state
+        ("dag-py", gate(*FLOW, "Connecting Identifying"), gate(*FLOW, "Connecting Answering", "SigningIn Receiving", "Identifying Receiving")),
+        # an exit that most states share
+        ("dag-py", gate(*FLOW, "Receiving Identifying", "Connecting Identifying"),
+         gate(*FLOW, *(f"{s} Failing" for s in ("Receiving", "Connecting", "SigningIn", "Identifying")), "Failing Closing", "Closing Answering")),
+        ("dag-rs", {"machine/state.rs": "pub enum State {\n    Receiving,\n    Connecting,\n    SigningIn,\n    Identifying,\n    Done,\n}\n\npub enum Outcome { X, Y }\n",
+                    "machine/gate.rs": "use crate::machine::state::{Outcome, State};\n\npub fn next_state(state: State, outcome: Outcome) -> State {\n    match (state, outcome) {\n"
+                    "        (State::Receiving, Outcome::X) => State::Connecting,\n        (State::Receiving, Outcome::Y) => State::SigningIn,\n        (State::Connecting, _) => State::SigningIn,\n"
+                    "        (State::SigningIn, _) => State::Identifying,\n        (State::Identifying, _) => State::Done,\n        (State::Done, _) => State::Done,\n    }\n}\n"}, {})],
+    "uml/triangle": [
+        # Done is the end, so the state before it may be reached early, the same as in code
+        ("dag-py", plan(*STATES[:4], "Identifying --> Answering", "Answering --> Done", "Done --> [*]", "Connecting --> Identifying"),
+         plan(*STATES[:4], "Identifying --> Answering", "Answering --> Done", "Done --> [*]", "Connecting --> Answering")),
+        ("dag-py", plan(*STATES, "Receiving --> SigningIn : SignIn"), plan(*STATES, "Receiving --> [*]", "SigningIn --> Receiving")),
+        ("cg-py", plan("[a] --> [b]", "[b] -down-> [c]", "[c] <-- [a]"), plan("[a] --> [b]", "[b] -down-> [c]", "[d] --> [c]")),
+        ("dag-py", plan("component main", "main --> shared", "main --> x", "x --> y", "main --> y"), plan("component main", "main --> shared", "main --> x", "x --> shared")),
+        # the steps of a pipeline hand data on, so a step may use what came two steps before
+        ("dag-py", plan("[pre] --> [load]", "[load] --> [cut]", "[pre] --> [cut]"), plan("[pre] --> [load]", "[load] --> [post]", "[pre] --> [post]")),
+        ("dag-ts", plan("flowchart LR", 'A["one (1)"] -->|yes| B(two) --> C{three}', "A -- no --> C", name="docs/visuals/plan.mmd"),
+         plan("flowchart LR", "%% A --> C", "A --> B & D --> C;", name="docs/visuals/plan.mmd")),
+        ("dag-ts", plan("stateDiagram-v2", *STATES, "Receiving --> SigningIn", name="docs/visuals/plan.mmd"), plan("stateDiagram-v2", *STATES, name="docs/visuals/plan.mmd"))],
+    "uml/many-to-many": [
+        ("dag-py", plan("[a] --> [x]", "[a] --> [y]", "[b] --> [x]", "[b] --> [y]"), plan("[a] --> [x]", "[a] --> [y]", "[b] --> [y]"))],
+    "uml/cycle": [
+        ("dag-py", plan("[a] --> [b]", "[b] --> [a]"), plan(*STATES, "SigningIn --> Receiving")),
+        ("dag-py", plan("[pre] --> [cut]", "[cut] --> [cut]", "[cut] --> [post]"), plan("[pre] --> [cut]", "[cut] --> [post]"))],
+    "uml/unreachable": [
+        ("dag-py", plan(*STATES, "Waiting --> Identifying"), plan(*STATES)),
+        ("dag-py", plan(*STATES, "state Waiting"), plan(*STATES, 'state "Signs in" as SigningIn'))],
+    "uml/dead-end": [
+        ("dag-py", plan(*STATES, "Receiving --> Waiting", "Waiting --> Asking", "Asking --> Waiting"), plan(*STATES, "Receiving --> Waiting"))],
+    "uml/not-checked": [
+        ("dag-py", plan("Ana -> Ben : hello"), plan("[Ana] -> [Ben] : hello")),
+        ("dag-py", plan("participant Ana", "Ana -> Ben"), {}),
+        ("dag-py", {PLAN: "just text"}, plan(*STATES, "note left of Receiving : a --> b", "note right", "x ==> y", "end note", "' a => b")),
+        ("dag-py", plan(*STATES, "Receiving ==> Identifying ==> x"), {}),
+        ("dag-ts", plan("sequenceDiagram", "A->>B: x", name="docs/visuals/plan.mmd"), plan("graph TD", "A --> B", name="docs/visuals/plan.mmd")),
+        ("dag-ts", plan("flowchart LR", "A --> B", "A ~~> C", name="docs/visuals/plan.mmd"), {})],
+    "uml/image-differs": [
+        ("dag-py", plan(*STATES) | {"docs/visuals/plan.svg": "<svg><text>Receiving</text><text>Connecting</text></svg>"},
+         plan("[a & b] --> [c d]") | {"docs/visuals/plan.svg": "<svg><g><text>a &amp; b</text><text>c</text><text><tspan>d</tspan></text></g></svg>"})],
     "dag/catch-all": [
         ("dag-py", more(DAG_PY, "machine/gate.py", "", "\n\ndef other(state):\n    match state:\n        case State.Done:\n            return 1\n        case _:\n            return 2\n"),
          more(DAG_PY, "main.py", "", "\n\ndef setup(provider):\n    match provider:\n        case 'claude':\n            return 1\n        case _:\n            return 2\n")),
@@ -293,6 +367,13 @@ class Rules(unittest.TestCase):
         files = {name: "pub fn cut_text() {}\n", "shared/nodes/mod.rs": '#[path = "cut_text.threadsafe.rs"]\npub mod cut_text;\n', "shared/mod.rs": "pub mod nodes;\n"}
         self.assertNotIn("common/rust-path", {f["rule"] for f in findings(DAG_RS | files)})
         self.assertIn("common/rust-path", {f["rule"] for f in findings(DAG_RS | files | {"shared/nodes/mod.rs": "pub mod cut_text;\n"})})
+
+    def test_a_triangle_names_the_line_and_the_way_round(self):
+        code = [f for f in findings(DAG_PY | gate(*FLOW, "Receiving SigningIn")) if f["rule"] == "dag/state-shortcut"]
+        self.assertEqual([(f["path"], f["line"]) for f in code], [("machine/gate.py", 9)])
+        self.assertIn("Receiving goes straight to SigningIn, but Connecting already leads there", code[0]["message"])
+        drawn = [f for f in findings(DAG_PY | plan(*STATES, "Receiving --> SigningIn")) if f["rule"] == "uml/triangle"]
+        self.assertEqual([(f["path"], f["line"]) for f in drawn], [(PLAN, 7)])
 
     def test_every_rule_has_a_test(self):
         _, out, _ = run("rules")

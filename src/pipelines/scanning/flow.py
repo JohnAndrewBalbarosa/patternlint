@@ -4,6 +4,7 @@ from pipelines.scanning.load_files import load_files
 from pipelines.scanning.load_visuals import load_visuals
 from pipelines.scanning.parse_files import parse_files
 from pipelines.scanning.pick_pattern import pick_pattern
+from shared.nodes.load_plans import load_plans
 
 
 def scanning(job, ports):
@@ -12,4 +13,5 @@ def scanning(job, ports):
     pattern = pick_pattern(config, files)
     units = parse_files(files)
     visuals = load_visuals(config, ports.read)
-    return post.post(job, pattern, units, visuals)
+    plans = load_plans(config["project"], config["visuals"]["folder"], ports.read)
+    return post.post(job, pattern, units, visuals, plans)

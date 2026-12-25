@@ -25,7 +25,7 @@ SNIPPETS = [
 
 def rules() -> list[dict]:
     found = []
-    for group in ("common", "cg", "dag"):
+    for group in ("common", "uml", "cg", "dag"):
         table = tomllib.loads((DOCS.parent / f"src/config/rules/{group}.toml").read_text())
         found += [{"id": f"{group}/{name}", "group": group, **rule} for name, rule in table.items()]
     return found

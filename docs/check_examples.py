@@ -30,7 +30,8 @@ for _group, _cut, _pack, _save, _send in (("content", "cut_text", "pack_text", "
     }
 
 DAG = {
-    "main.py": "from machine import gate\nfrom machine.state import State\nfrom pipelines.receiving.flow import receiving\nfrom pipelines.drafting.flow import drafting\nfrom pipelines.sending.flow import sending\n\nPIPELINES = {State.Receiving: receiving, State.Drafting: drafting, State.Sending: sending}\n\n\ndef main(job, ports):\n    state = State.Receiving\n    while state is not State.Done:\n        job, outcome = PIPELINES[state](job, ports)\n        state = gate.next_state(state, outcome)\n",
+    "main.py": "from machine import gate, pipelines\nfrom machine.state import State\n\n\ndef main(job, ports):\n    state = State.Receiving\n    while state is not State.Done:\n        job, outcome = pipelines.run(state, job, ports)\n        state = gate.next_state(state, outcome)\n",
+    "machine/pipelines.py": "from machine.state import State\nfrom pipelines.receiving.flow import receiving\nfrom pipelines.drafting.flow import drafting\nfrom pipelines.sending.flow import sending\n\nPIPELINES = {State.Receiving: receiving, State.Drafting: drafting, State.Sending: sending}\n\n\ndef run(state, job, ports):\n    return PIPELINES[state](job, ports)\n",
     "machine/state.py": "from enum import Enum, auto\n\n\nclass State(Enum):\n    Receiving = auto()\n    Drafting = auto()\n    Sending = auto()\n    Done = auto()\n\n\nclass Outcome(Enum):\n    Asked = auto()\n    Ready = auto()\n    Retry = auto()\n    Sent = auto()\n",
     "machine/gate.py": "from machine.state import Outcome, State\n\nNEXT = {\n    (State.Receiving, Outcome.Asked): State.Drafting,\n    (State.Drafting, Outcome.Ready): State.Sending,\n    (State.Sending, Outcome.Retry): State.Drafting,\n    (State.Sending, Outcome.Sent): State.Done,\n}\n\n\ndef next_state(state, outcome):\n    return NEXT[state, outcome]\n",
     "machine/job.py": "from dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass Job:\n    text: str = ''\n",
@@ -145,8 +146,6 @@ def main() -> int:
         pattern = "controller-gateway" if base is CG else "dfa-dag"
         out = run({**base, **changes, "patternlint.toml": f'pattern = "{pattern}"\n'}, "check", "--json")
         rules = sorted({f["rule"] for f in out["findings"]})
-        if "Rust" in name:      # its lib.rs stands beside the Python main.py of the base project
-            rules = [r for r in rules if r != "dag/state-not-in-main"]
         ok = rule in rules if rule else not rules
         bad += not ok
         print("ok  " if ok else "FAIL", name, "->", ", ".join(rules) or "clean")

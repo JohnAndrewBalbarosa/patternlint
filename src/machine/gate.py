@@ -4,6 +4,7 @@ from machine.state import Outcome, State
 NEXT = {
     (State.Receiving, Outcome.NeedsFiles): State.Scanning,
     (State.Receiving, Outcome.NeedsAnswer): State.Reporting,
+    (State.Receiving, Outcome.NeedsDrawings): State.CheckingDrawings,
     (State.Receiving, Outcome.NeedsGuard): State.Guarding,
     (State.Receiving, Outcome.NeedsInstall): State.Installing,
     (State.Receiving, Outcome.Failed): State.Reporting,
@@ -16,6 +17,8 @@ NEXT = {
     (State.Scanning, Outcome.Failed): State.Reporting,
     (State.CheckingDfaDag, Outcome.Checked): State.Reporting,
     (State.CheckingControllerGateway, Outcome.Checked): State.Reporting,
+    (State.CheckingDrawings, Outcome.Checked): State.Reporting,
+    (State.CheckingDrawings, Outcome.Failed): State.Reporting,
     (State.Reporting, Outcome.Reported): State.Done,
 }
 

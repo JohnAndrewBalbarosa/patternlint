@@ -6,6 +6,7 @@ COMMANDS = {
     "threads": "show which files use threads, could use them, or must run one at a time",
     "flow": "draw the workflow as text: the machine and its DAGs, or the drill-down tree",
     "graph": "draw the workflow and the files as an SVG picture",
+    "uml": "check the drawings themselves: every .puml and .mmd file in a folder, or one file",
     "gate": "stop git and gh when the project has no picture yet, or an old one (reads the hook input from stdin)",
     "install": "set up the command, the /patternlint skill and the hooks for Claude Code, then test them",
     "uninstall": "take out what install added",
@@ -20,7 +21,7 @@ def pick_command(argv: list[str]) -> dict:
     commands = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
     for name, text in COMMANDS.items():
         sub = commands.add_parser(name, help=text, description=text)
-        if name in ("check", "threads", "flow", "graph"):
+        if name in ("check", "threads", "flow", "graph", "uml"):
             sub.add_argument("path", nargs="?", default=".")
             sub.add_argument("--config", help="use this patternlint.toml instead of the one in the project")
             sub.add_argument("--json", action="store_true", help="machine readable output")

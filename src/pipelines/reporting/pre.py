@@ -16,8 +16,9 @@ class Result:
     error: str
     visuals: Visuals | None
     answer: str
+    plans: dict[str, str]
 
 
 def pre(job: Job) -> Result:
     return Result(job.command, job.options, job.config, job.rules, job.units, job.findings, job.threads, job.error, job.visuals,
-                  job.answer)
+                  job.answer, job.plans)

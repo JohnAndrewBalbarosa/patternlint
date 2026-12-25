@@ -32,7 +32,7 @@ def near(text: list[str], line: int) -> list[str]:
 def is_edited(path: str, config: dict) -> bool:
     """Is this finding about the file Claude just edited? The code may start at the project, at its root or at src/."""
     project, root = config["project"], config["root"]
-    return config["edited"] in {f"{project}/{folder}{path}" for folder in ([f"{root.strip('/')}/"] if root else ["", "src/"])}
+    return config["edited"] in {f"{project}/{folder}{path}" for folder in ([f"{root.strip('/')}/"] if root else ["", "src/"])} | {f"{project}/{path}"}
 
 
 def filter_findings(result, accepted: tuple[str, ...]) -> Filtered:

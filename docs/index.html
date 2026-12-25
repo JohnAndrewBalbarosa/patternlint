@@ -45,7 +45,11 @@
 <p>Tinatawag ni A si B, at tinatawag ni B si C. Bawal nang tawagin ni A si C nang diretso.</p>
 <div id="tBtns"></div>
 <div class="canvas mid"><svg id="t" viewBox="0 0 940 280" role="img" aria-label="Triangle ng mailctl, gmail at base, at mga paraan para ayusin"></svg></div>
-<p id="tSay" aria-live="polite" style="min-height:6.5em"></p></section>
+<p id="tSay" aria-live="polite" style="min-height:6.5em"></p>
+<h3>Bawal din sa states at sa drawings</h3>
+<p>Example: <code>Receiving → Connecting → SigningIn</code>, tapos may <code>Receiving → SigningIn</code> pa. Error na yan sa code (<code>dag/state-shortcut</code>), at error din sa <code>.puml</code> o <code>.mmd</code> na drawing (<code>uml/triangle</code>).</p>
+<p><b>Mirror ng code lint ang lint ng drawings.</b> Ginagawang parehong facts ang drawing at ang code, tapos iisang check ang tumitingin. Kaya kapag nagbago ang isang rule, sabay silang nagbabago. Kasama ang pangalan ng states, isang pipeline bawat state, <code>pre → nodes → post</code>, at kung sino ang pwedeng tumawag kanino.</p>
+<p>Tatlo ang okay na triangle sa states, kasi hindi sila pumapasok sa gitna ng flow: papunta sa ending o sa state na ending na lang ang kasunod, papunta sa exit na gamit ng karamihan (4 o higit pa, at lampas kalahati ng states), at pabalik sa naunang state.</p></section>
 
 <section id="s7"><h2>7. Thread tags</h2>
 <div class="canvas mid"><svg id="tag" viewBox="0 0 980 205" role="img" aria-label="Tatlong klase ng file name: threaded, threadsafe, at walang tag"></svg></div>
@@ -80,7 +84,8 @@
 <div class="sl"><label>Luma ng ilang minutes <input id="late" type="range" min="0" max="15" value="3"><b id="lateV"></b></label></div>
 <div class="canvas"><svg id="gate" viewBox="0 0 1180 345" role="img" aria-label="git commit papunta sa patternlint gate, tapos tuloy o stop"></svg></div>
 <p id="gateSay" aria-live="polite" style="min-height:5em"></p>
-<p><b>May limit din ito.</b> Names at oras lang ng files ang tinitingnan. Alam niyang may plan, pero hindi niya alam kung maganda yung plan.</p>
+<p><b>May limit din ito.</b> Sa pictures, names at oras lang ng files ang tinitingnan. Alam niyang may plan, pero hindi niya alam kung maganda yung plan.</p>
+<p><b>Pero binabasa na niya ang arrows</b> ng mga <code>.puml</code> at <code>.mmd</code> na ginawa mo. Kapag may triangle, many-to-many o maling loop, stop din ang commit. Hindi niya nababasa ang SVG o PNG, kaya dapat galing sa UML file ang picture.</p>
 <p>Kasama lang ang projects na may <code>patternlint.toml</code> at yung repos na wala pang first commit. Hindi pa nagagawa ang toold. Kapag nandyan na, itong gate din ang tatawagin niya.</p></section>
 
 <section id="s11"><h2>11. Installer</h2>
@@ -98,7 +103,7 @@
 <div id="rules"></div></section>
 
 <section id="s13"><h2>13. Commands</h2>
-<div class="canvas mid"><svg id="cmd" viewBox="0 0 850 406" role="img" aria-label="Mga command at kung ano ang ibinibigay nila"></svg></div>
+<div class="canvas mid"><svg id="cmd" viewBox="0 0 850 462" role="img" aria-label="Mga command at kung ano ang ibinibigay nila"></svg></div>
 <p>Nasa <code>docs/visuals/</code> ang mga drawing na galing sa code: <code>graph.svg</code>, <code>graph.puml</code> at <code>index.html</code>. Inuulit ang mga ito sa bawat <code>patternlint check</code>, at pagkatapos ng bawat edit ni Claude kapag naka-install yung hook. Huwag i-edit nang mano-mano.</p>
 <p>Para sa lumang project: <code>patternlint check --save-baseline</code> nang isang beses. Pagkatapos nun, bagong problema na lang ang lalabas.</p></section>
 </main><script src="js/draw.js"></script><script src="js/data.js"></script><script src="js/kit.js"></script><script src="js/patterns.js"></script><script src="js/shapes.js"></script><script src="js/guard.js"></script><script src="js/linter.js"></script></body></html>

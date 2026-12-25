@@ -6,6 +6,7 @@ from shared.nodes.find_vendor import find_vendor
 PURE = {"machine", "port", "shared-node", "index"}
 ALLOWED = {
     "machine": {"machine", "index"},
+    "table": {"machine", "port", "flow", "index"},      # the only one that knows the pipelines
     "port": {"port", "machine", "index"},
     "flow": PURE | {"pre", "node", "post", "mediator"},
     "pre": PURE,
@@ -16,7 +17,7 @@ ALLOWED = {
     "mediator": PURE | {"node", "effect", "adapter"},
     "adapter": PURE | {"adapter"},
     "client": PURE | {"client"},
-    "main": {"machine", "port", "adapter", "flow", "index", "client"},
+    "main": {"machine", "table", "port", "adapter", "index", "client"},
 }
 
 
@@ -26,7 +27,7 @@ def adapter_mediators(project: DagProject) -> set[str]:
             and any(project.roles.get(i.target) == "adapter" for i in unit.imports)}
 
 
-def check_arrows(project: DagProject) -> list[Finding]:
+def check_dag_arrows(project: DagProject) -> list[Finding]:
     found, outside = [], adapter_mediators(project)
     for unit in project.units:
         role = project.roles[unit.path]
@@ -45,6 +46,8 @@ def check_arrows(project: DagProject) -> list[Finding]:
                 if role not in ("main", "adapter"):
                     found.append(Finding("dag/wrong-import", unit.path, item.line,
                                          f"{role} reaches an adapter through {item.target}, around the ports: only main or an adapter may"))
+            elif role == "main" and to in ("flow", "pre", "node", "post"):
+                found.append(Finding("dag/main-knows-pipeline", unit.path, item.line, f"imports {item.target}"))
             elif role in ("pre", "node", "post") and to in ("pre", "node", "post") and same_pipeline:
                 found.append(Finding("dag/node-calls-node", unit.path, item.line, f"imports {item.target}"))
             elif to not in ALLOWED[role] or (role == "flow" and to in ("pre", "node", "post") and not same_pipeline):

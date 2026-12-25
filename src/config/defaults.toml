@@ -12,6 +12,18 @@ vendors = [
 # Files made to be used by many. Everything else must stay one-to-one, one-to-many or many-to-one.
 hubs = ["shared/*", "*/shared/*", "ports/*", "machine/*", "data_sources/*", "settings.*", "*/__init__.py"]
 
+# Rules about code that are checked in drawings as well, by the same check. Rules on arrows have a uml/ twin instead:
+# shortcut and state-shortcut: triangle, many-to-many, import-cycle and flow-cycle: cycle, state-unreachable, state-dead-end.
+# All others need the code itself: imports of libraries, effects, threads, functions.
+drawing_rules = [
+  "common/snake-case", "common/vague-name", "common/bad-tag",
+  "dag/missing-file", "dag/unknown-place", "dag/deep-folder", "dag/pipeline-parts", "dag/state-name", "dag/state-no-pipeline",
+  "dag/pipeline-no-state", "dag/node-verb", "dag/node-not-wired", "dag/node-not-reaching-post", "dag/node-calls-node",
+  "dag/wrong-import", "dag/main-knows-pipeline",
+  "cg/missing-main", "cg/sub-no-main", "cg/skip-level", "cg/upward-import", "cg/cross-group", "cg/gateway-calls-controller",
+  "cg/library-up", "cg/library-cross", "cg/connection-outside-gateway", "cg/sub-crosses", "cg/core-to-core",
+]
+
 [visuals]
 folder = "docs/visuals"      # graph.svg, graph.puml and index.html are drawn here; plan.* is yours
 margin_minutes = 5           # how far the pictures may be behind the code

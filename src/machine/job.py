@@ -77,6 +77,24 @@ class Visuals:
 
 
 @dataclass(frozen=True)
+class Drawing:
+    """One diagram of a .puml or .mmd file."""
+    path: str
+    name: str
+    line: int
+    kind: str                                # states | pipeline | boxes | unknown
+    boxes: tuple[str, ...] = ()
+    arrows: tuple[tuple[str, str, int], ...] = ()    # from, to, line
+    starts: tuple[str, ...] = ()
+    ends: tuple[str, ...] = ()
+    unread: tuple[int, ...] = ()             # lines that look like an arrow but could not be read
+    places: tuple[tuple[str, int], ...] = ()         # box, the line that shows it first
+
+    def where(self, box: str) -> int:
+        return dict(self.places).get(box, self.line)
+
+
+@dataclass(frozen=True)
 class Job:
     argv: tuple[str, ...]
     command: str = "check"
@@ -87,6 +105,7 @@ class Job:
     findings: tuple[Finding, ...] = ()
     threads: tuple[ThreadStatus, ...] = ()
     visuals: Visuals | None = None
+    plans: dict[str, str] = field(default_factory=dict)      # UML files and their pictures, by path
     answer: str = ""            # already final, Reporting only shows it
     error: str = ""
     exit_code: int = 0

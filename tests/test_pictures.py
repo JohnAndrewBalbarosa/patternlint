@@ -1,4 +1,5 @@
 """The pictures: well formed, the same for the same code, true to the calls in the code, and there when they must be."""
+import json
 import os
 import re
 import tempfile
@@ -29,6 +30,39 @@ class Picture(unittest.TestCase):
         return (self.folder / V / "graph.svg").read_text()
 
 
+class Uml(Picture):
+    BAD = "@startuml\n[a] --> [b]\n[b] --> [c]\n[a] --> [c]\n@enduml\n"
+
+    def test_the_command_needs_no_code(self):
+        write(self.folder, {"one.puml": self.BAD, "sub/two.mmd": "flowchart LR\nA --> B\n"})
+        code, out, _ = run("uml", self.folder)
+        self.assertEqual(code, 1)
+        self.assertIn("one.puml:4: error uml/triangle", out)
+        self.assertIn("2 UML files: 1 errors, 0 warnings", out)
+        self.assertEqual(run("uml", self.folder / "sub/two.mmd")[0], 0)
+        self.assertEqual(run("uml", self.folder / "sub/none")[0], 2)
+
+    def test_nothing_to_read_is_not_a_pass(self):
+        code, out, err = run("uml", self.folder)
+        self.assertEqual(code, 2)
+        self.assertIn("no .puml or .mmd files found here", out + err)
+
+    def test_what_patternlint_draws_can_be_read_again(self):
+        for name, files in (("dag", DAG), ("rust", DAG_RS), ("ts", DAG_TS), ("cg", CG)):
+            with self.subTest(name), tempfile.TemporaryDirectory() as folder:
+                write(folder, files)
+                run("graph", folder)
+                code, out, _ = run("uml", folder)
+                self.assertEqual((code, out.count(" 0 errors, 0 warnings")), (0, 1), out)
+
+    def test_the_hook_reads_a_plan(self):
+        write(self.folder, DAG | {V + "plan.puml": self.BAD})
+        given = json.dumps({"cwd": str(self.folder), "tool_input": {"file_path": str(self.folder / V / "plan.puml")}})
+        code, _, err = run("hook", stdin=given)
+        self.assertEqual(code, 2)
+        self.assertIn("uml/triangle", err)
+
+
 class Drawing(Picture):
     def test_well_formed(self):
         odd = {"mail_lib/a.py": "import data_sources.disk\n", "sub_controllers/notes.py": "", "sub_gateways/more.py": "", "text_lib/<b>&'.py": ""}
@@ -49,7 +83,7 @@ class Drawing(Picture):
             names = re.findall(r'^component ".*" as (\w+)$', block, re.M)
             self.assertEqual(len(names), len(set(names)))
             for line in block.splitlines():
-                self.assertRegex(line, r'^component "[^"]*" as \w+$|^(\w+|\[\*\]) --> (\w+|\[\*\])( : \w+)?$')
+                self.assertRegex(line, r'^component "[^"]*" as \w+$|^state \w+$|^(\w+|\[\*\]) --> (\w+|\[\*\])( : \w+)?$')
                 arrow = re.match(r"(\w+) --> (\w+)", line)
                 if arrow and title != "machine":
                     self.assertLessEqual({arrow[1], arrow[2]}, set(names))

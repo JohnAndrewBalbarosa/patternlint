@@ -1,7 +1,7 @@
 """Loads the rule catalogue and the project settings."""
 from ports.read import ReadPort
+from shared.nodes.merge_settings import MERGED, merge_settings
 
-MERGED = ("severity", "visuals", "dfa-dag", "controller-gateway")
 LEVELS = ("error", "warning", "hint", "off")
 KINDS = {dict: "table", list: "list", int: "number"}
 
@@ -39,6 +39,5 @@ def load_settings(command: dict, read: ReadPort) -> dict:
             read.baseline(project)              # a broken one must stop here, not half way
     except (OSError, ValueError) as error:
         return {"rules": rules, "config": tool, "error": str(error)}
-    config = tool | {k: v for k, v in own.items() if k not in MERGED} | {k: tool.get(k, {}) | own.get(k, {}) for k in MERGED}
-    config["exclude"] = [*tool["exclude"], *own.get("exclude", [])]
+    config = merge_settings(tool, own)
     return {"rules": rules, "config": config | {"project": project, "edited": edited, "follows": bool(own) and not command.get("config")}}

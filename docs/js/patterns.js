@@ -51,7 +51,7 @@ function showB(i){press("bBtns",i);const v=BV[i-1],dead=v&&v[2]==="Polling",src=
  const cone=el("path",{d:"M305 172L20 335H870L475 172Z",fill:INK.y,"fill-opacity":.06});s.insertBefore(cone,s.querySelector(".fo").nextSibling);
  label(s,254,140,"Asked");label(s,534,140,"Ready");label(s,900,140,"Sent");label(s,528,66,"Retry");
  if(v){arrow(s,v[4],{c:"r",a:v[2],b:v[3],w:3.5});N[v[2]].classList.add("bad");N[v[3]].classList.add("bad");pill(s,...v[5],v[0]);say("bSay",v[7],v[8],v[9]);center(s)}
- else $("bSay").innerHTML="<div><b>Sa labas: machine</b><p>Bawat state ay isang function call sa main. Dito lang pwede ang loop, tulad ng Retry.</p></div><div><b>Sa loob: DAG</b><p>pre, tapos nodes, tapos post. Laging pa-kanan, walang balikan.</p></div><div><b>Isang labasan</b><p>Si post lang ang pwedeng mag-send, mag-save o mag-log.</p></div>"}
+ else $("bSay").innerHTML="<div><b>Sa labas: machine</b><p>Nasa <code>machine/pipelines</code> kung aling pipeline ang para sa bawat state, at pareho ang pangalan nila. Hindi kilala ng main ang mga pipeline. Sa main lang pwede ang loop, tulad ng Retry.</p></div><div><b>Sa loob: DAG</b><p>pre, tapos nodes, tapos post. Laging pa-kanan, walang balikan.</p></div><div><b>Isang labasan</b><p>Si post lang ang pwedeng mag-send, mag-save o mag-log.</p></div>"}
 ["Tamang flow",...BV.map(v=>v[0])].forEach((t,i)=>btn("bBtns",t,()=>showB(i)));showB(0);
 
 // Mediator

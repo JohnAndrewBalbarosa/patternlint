@@ -56,7 +56,8 @@ def check_text(result, filtered) -> str:
     text = [f"{f.path}:{f.line}: {f.severity} {f.rule}: {f.message}\n    fix: {result.rules[f.rule]['fix']}" for f in shown]
     if result.command == "gate":
         return "\n".join(text)
-    total = f"{len(result.units)} files, pattern {result.config.get('pattern')}: {count['error']} errors, {count['warning']} warnings"
+    what = f"{sum(not path.endswith('.svg') for path in result.plans)} UML files" if result.command == "uml" else f"{len(result.units)} files, pattern {result.config.get('pattern')}"
+    total = f"{what}: {count['error']} errors, {count['warning']} warnings"
     extra = [f"{len(hints)} hints (--hints)" if hints and not result.options.get("hints") else "",
              f"{filtered.redrawn}, drawn again now" if filtered.redrawn else "",
              f"{filtered.accepted} accepted in the baseline" if filtered.accepted else "",

@@ -16,7 +16,7 @@ def post(job: Job, answer: str, findings, pictures, write) -> tuple[Job, Outcome
     elif job.command == "explain":
         code = 0 if job.options["rule"] in job.rules else 2
     else:
-        code = 1 if errors and job.command == "check" else 0
+        code = 1 if errors and job.command in ("check", "uml") else 0
     if pictures.files:
         try:
             write.save_visuals(pictures.folder, pictures.files)

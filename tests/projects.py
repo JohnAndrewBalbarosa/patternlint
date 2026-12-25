@@ -19,7 +19,17 @@ CG_TOML = f'pattern = "controller-gateway"\n{QUIET}'
 DAG_PY = {
     "patternlint.toml": DAG_TOML,
     "main.py": """
-from machine import gate
+from machine import gate, pipelines
+from machine.state import State
+
+
+def main(job, ports):
+    state = State.Receiving
+    while state is not State.Done:
+        job, outcome = pipelines.run(state, job, ports)
+        state = gate.next_state(state, outcome)
+""",
+    "machine/pipelines.py": """
 from machine.state import State
 from pipelines.receiving.flow import receiving
 from pipelines.sending.flow import sending
@@ -27,11 +37,8 @@ from pipelines.sending.flow import sending
 PIPELINES = {State.Receiving: receiving, State.Sending: sending}
 
 
-def main(job, ports):
-    state = State.Receiving
-    while state is not State.Done:
-        job, outcome = PIPELINES[state](job, ports)
-        state = gate.next_state(state, outcome)
+def run(state, job, ports):
+    return PIPELINES[state](job, ports)
 """,
     "machine/state.py": """
 from enum import Enum, auto
@@ -104,24 +111,31 @@ def post(job, text, write):
 DAG_RS = {
     "patternlint.toml": DAG_TOML,
     "main.rs": """
-mod machine { pub mod gate; pub mod job; pub mod state; }
+mod machine { pub mod gate; pub mod job; pub mod pipelines; pub mod state; }
 mod ports { pub mod read; pub mod write; }
 mod shared { pub mod effects { pub mod send_message; } }
 mod pipelines { pub mod receiving; pub mod sending; }
 
-use machine::{gate, job::Job, state::State};
-use pipelines::{receiving, sending};
+use machine::{gate, job::Job, pipelines::run, state::State};
 
 fn main() {
     let (mut job, mut state) = (Job::default(), State::Receiving);
     while state != State::Done {
-        let (next, outcome) = match state {
-            State::Receiving => receiving::receiving(job),
-            State::Sending => sending::sending(job),
-            State::Done => break,
-        };
+        let (next, outcome) = run(state, job);
         job = next;
         state = gate::next_state(state, outcome);
+    }
+}
+""",
+    "machine/pipelines.rs": """
+use crate::machine::{job::Job, state::{Outcome, State}};
+use crate::pipelines::{receiving, sending};
+
+pub fn run(state: State, job: Job) -> (Job, Outcome) {
+    match state {
+        State::Receiving => receiving::receiving(job),
+        State::Sending => sending::sending(job),
+        State::Done => unreachable!("the loop stops before this"),
     }
 }
 """,
@@ -191,18 +205,24 @@ DAG_TS = {
     "main.ts": """
 import { State } from "./machine/state";
 import { nextState } from "./machine/gate";
-import { receiving } from "./pipelines/receiving/flow";
-
-const PIPELINES = { [State.Receiving]: receiving };
+import { run } from "./machine/pipelines";
 
 export async function main(job, ports) {
   let state = State.Receiving;
   while (state !== State.Done) {
-    const [next, outcome] = await PIPELINES[state](job, ports);
+    const [next, outcome] = await run(state, job, ports);
     job = next;
     state = nextState(state, outcome);
   }
 }
+""",
+    "machine/pipelines.ts": """
+import { State } from "./state";
+import { receiving } from "../pipelines/receiving/flow";
+
+const PIPELINES = { [State.Receiving]: receiving };
+
+export const run = (state, job, ports) => PIPELINES[state](job, ports);
 """,
     "machine/state.ts": 'export enum State {\n  Receiving = "Receiving",\n  Done = "Done",\n}\nexport enum Outcome { Ready }\n',
     "machine/gate.ts": """

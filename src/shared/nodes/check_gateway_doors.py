@@ -3,7 +3,7 @@ from machine.job import Finding
 from shared.nodes.gateway_project import GatewayProject
 
 
-def check_doors(project: GatewayProject) -> list[Finding]:
+def check_gateway_doors(project: GatewayProject) -> list[Finding]:
     found, settings = [], project.settings
     sides = {place.side for place in project.places.values()}
     for side, name in (("main-controller", settings["main_controller"]), ("main-gateway", settings["main_gateway"])):

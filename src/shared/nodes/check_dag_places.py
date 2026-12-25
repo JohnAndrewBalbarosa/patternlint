@@ -3,9 +3,9 @@ from machine.job import Finding
 from shared.nodes.dag_project import DagProject
 
 
-def check_places(project: DagProject) -> list[Finding]:
+def check_dag_places(project: DagProject) -> list[Finding]:
     found, stems = [], {unit.path.rsplit(".", 1)[0].split(".")[0]: unit for unit in project.units}
-    for needed in ("main", "machine/state", "machine/gate", "machine/job"):
+    for needed in ("main", "machine/state", "machine/gate", "machine/job", "machine/pipelines"):
         if needed not in stems:
             found.append(Finding("dag/missing-file", needed, 1, f"{needed} does not exist"))
     allowed = set(project.settings["folders"])

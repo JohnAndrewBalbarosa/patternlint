@@ -1,0 +1,35 @@
+[triangle]
+severity = "error"
+title = "No triangles in a drawing"
+why = "If A goes to B and B goes to C, an arrow from A to C gives two ways to the same place."
+fix = "Take the direct arrow out and go through the box in between. If the design really needs it, change the design first, then the drawing."
+[many-to-many]
+severity = "error"
+title = "No many-to-many in a drawing"
+why = "Two boxes that both point to the same two boxes already cross. Every box more makes it worse."
+fix = "Put one box in the middle, or move what everyone needs to shared/."
+[cycle]
+severity = "error"
+title = "Only a state machine may loop"
+why = "Files and the steps of a pipeline go one way."
+fix = "Take the arrow back out. If this is a state machine, draw it as one: [*] --> FirstState."
+[unreachable]
+severity = "error"
+title = "No arrow leads to this state"
+why = "It can never run, so the drawing or the plan misses something."
+fix = "Add the arrow, or take the state out."
+[dead-end]
+severity = "error"
+title = "This state can never reach the end"
+why = "The machine would run forever."
+fix = "Add a way out, like a retry limit that gives up."
+[not-checked]
+severity = "warning"
+title = "This part of the drawing could not be read"
+why = "No finding here does not mean it is right. State, component and flow diagrams are read, others are not."
+fix = "Draw it with simple arrows (A --> B), one per line. For a sequence or class diagram, check it by eye."
+[image-differs]
+severity = "error"
+title = "The picture and its UML file show the same boxes"
+why = "People look at the picture, programs read the UML. If they differ, one of them is wrong."
+fix = "Make the picture again from the UML file."

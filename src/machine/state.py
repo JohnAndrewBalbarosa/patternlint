@@ -10,6 +10,7 @@ class State(Enum):
     Scanning = auto()
     CheckingDfaDag = auto()
     CheckingControllerGateway = auto()
+    CheckingDrawings = auto()
     Reporting = auto()
     Done = auto()
 
@@ -17,6 +18,7 @@ class State(Enum):
 class Outcome(Enum):
     NeedsFiles = auto()
     NeedsAnswer = auto()
+    NeedsDrawings = auto()
     NeedsGuard = auto()
     NeedsInstall = auto()
     Guarded = auto()

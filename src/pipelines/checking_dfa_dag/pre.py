@@ -4,4 +4,4 @@ from shared.nodes.dag_project import DagProject, dag_project
 
 
 def pre(job: Job) -> DagProject:
-    return dag_project(job.units, job.config, job.visuals)
+    return dag_project(job.units, job.config, job.visuals, job.plans)

@@ -1,7 +1,7 @@
 [missing-file]
 severity = "error"
 title = "The machine files are missing"
-why = "main, machine/state, machine/gate and machine/job are where the story of the program is read."
+why = "main, machine/state, machine/gate, machine/pipelines and machine/job are where the story of the program is read."
 fix = "Create the missing file."
 [unknown-place]
 severity = "error"
@@ -16,7 +16,7 @@ fix = "Move the file up. If it is really another pipeline, make it a state."
 [state-no-pipeline]
 severity = "error"
 title = "A state has no pipeline folder"
-why = "Each state is one function call in main and one folder."
+why = "Each state is one line in machine/pipelines and one folder with the same name."
 fix = "Create pipelines/<state>/, or list the state as terminal or parked."
 [pipeline-no-state]
 severity = "error"
@@ -83,11 +83,21 @@ severity = "error"
 title = "The next state is chosen outside the gate"
 why = "All transitions are read in one file."
 fix = "Return an Outcome and let machine/gate choose."
-[state-not-in-main]
+[state-not-in-table]
 severity = "error"
-title = "main never runs this state"
-why = "The machine would stop with an error when it gets there."
-fix = "Add it to the table or match in main."
+title = "The machine has no pipeline for this state"
+why = "The program would stop with an error when it gets there."
+fix = "Add it to the table or match in machine/pipelines."
+[state-wrong-pipeline]
+severity = "error"
+title = "A state runs the pipeline of another state"
+why = "State, folder and function have one name, so finding one is finding all three."
+fix = "Give State.Drafting the pipeline drafting, from pipelines/drafting/."
+[main-knows-pipeline]
+severity = "error"
+title = "main names a pipeline"
+why = "Which pipeline belongs to which state is part of the machine. main only starts it, so a new state does not touch main."
+fix = "Name it in machine/pipelines, and let main call run(state, job, ports) from there."
 [state-not-in-gate]
 severity = "error"
 title = "The gate has no way out of this state"
@@ -103,9 +113,14 @@ severity = "error"
 title = "This state can never reach the end"
 why = "The machine would run forever."
 fix = "Add a path to a terminal or parked state, like a retry limit that gives up."
+[state-shortcut]
+severity = "error"
+title = "No triangles between states"
+why = "If Receiving goes to Connecting and Connecting goes to SigningIn, an arrow from Receiving into SigningIn enters the flow half way. Then the row can no longer be read from left to right."
+fix = "Always go through the state in between and let it pass on when it has nothing to do. Ends, states that only lead to the end, and exits most states share are fine."
 [catch-all]
 severity = "error"
-title = "No catch-all in main and the gate"
+title = "No catch-all in main, machine/pipelines and the gate"
 why = "With _ => the compiler can no longer tell you that you forgot a state."
 fix = "Name every state."
 [effect-outside-post]

@@ -5,6 +5,7 @@
 mod machine {
     pub mod gate;
     pub mod job;
+    pub mod pipelines;
     pub mod state;
 }
 mod ports {
@@ -36,16 +37,7 @@ mod mediators {
     #[path = "send_log_mediator.threaded.rs"]
     pub mod send_log_mediator;
 }
-mod pipelines {
-    pub mod drafting;
-    pub mod escalating;
-    pub mod receiving;
-    pub mod recording;
-    pub mod reviewing;
-    pub mod sending;
-    pub mod summarizing;
-    pub mod understanding;
-}
+mod pipelines;
 mod shared {
     pub mod effects {
         pub mod save_record;
@@ -60,24 +52,13 @@ use std::sync::Arc;
 
 use adapters::{ai::claude::Claude, ai::gemini::Gemini, config::files::Files, messenger::discord::Discord};
 use adapters::{storage::postgres::Postgres, storage::sqlite::Sqlite};
-use machine::{gate, job::Job, state::State};
-use pipelines::{drafting, escalating, receiving, recording, reviewing, sending, summarizing, understanding};
+use machine::{gate, job::Job, pipelines::run_state, state::State};
 use ports::{read::Ai, read::ReadPort, write::Store, write::WritePort, Ports};
 
 /// Runs one job until it is done, or parked until the owner answers.
 async fn run(mut job: Job, mut state: State, ports: &Ports) -> (Job, State) {
     while !matches!(state, State::Done | State::Waiting) {
-        let (next_job, outcome) = match state {
-            State::Receiving => receiving::receiving(job, ports).await,
-            State::Understanding => understanding::understanding(job, ports).await,
-            State::Drafting => drafting::drafting(job, ports).await,
-            State::Reviewing => reviewing::reviewing(job, ports).await,
-            State::Summarizing => summarizing::summarizing(job, ports).await,
-            State::Sending => sending::sending(job, ports).await,
-            State::Escalating => escalating::escalating(job, ports).await,
-            State::Recording => recording::recording(job, ports).await,
-            State::Waiting | State::Done => unreachable!("the loop stops before these"),
-        };
+        let (next_job, outcome) = run_state(state, job, ports).await;
         job = next_job;
         state = gate::next_state(state, outcome);
     }

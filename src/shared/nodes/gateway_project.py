@@ -21,6 +21,7 @@ class GatewayProject:
     places: dict[str, Place]
     one_at_a_time: dict[str, str]
     visuals: Visuals | None = None
+    plans: dict[str, str] | None = None
 
 
 def place_of(unit: Unit, doors: set[str], settings: dict) -> Place:
@@ -48,9 +49,10 @@ def place_of(unit: Unit, doors: set[str], settings: dict) -> Place:
     return Place("source" if folders[0] in settings["sources"] else "library", folders[0], folders[0])
 
 
-def gateway_project(units: tuple[Unit, ...], config: dict, visuals: Visuals | None = None) -> GatewayProject:
+def gateway_project(units: tuple[Unit, ...], config: dict, visuals: Visuals | None = None,
+                    plans: dict[str, str] | None = None) -> GatewayProject:
     settings = config["controller-gateway"]
     doors = {unit.path.rsplit("/", 1)[0] for unit in units if unit.stem in ("main", "controller", "gateway") and "/" in unit.path}
     places = {unit.path: place_of(unit, doors, settings) for unit in units}
     single = {path: "gateways act on the outside, in order" for path, p in places.items() if p.side in ("main-gateway", "gateway")}
-    return GatewayProject(units, config, settings, places, single, visuals)
+    return GatewayProject(units, config, settings, places, single, visuals, plans)

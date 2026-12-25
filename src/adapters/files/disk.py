@@ -11,6 +11,7 @@ from machine.job import Visuals
 
 CONFIG = "patternlint.toml"
 EXTENSIONS = (".py", ".rs", ".ts", ".tsx")
+DRAWINGS = (".puml", ".mmd")
 SKIP = {".git", "node_modules", "target", "__pycache__", ".venv", "venv", "dist", "build", ".next"}
 
 
@@ -62,6 +63,26 @@ class Disk:
         code = [(path.stat().st_mtime, name) for name, path in self.source_paths(project, exclude).items()]
         date, newest = max(code, default=(0.0, ""))
         return Visuals(folder, tuple(files), newest, date)
+
+    def drawings(self, path: str) -> dict[str, str]:
+        """The text of every UML file in this folder, or of this one file, and of the SVG beside it with the same name.
+        graph.svg is left out: patternlint draws it from the code itself, with short names."""
+        start = Path(path)
+        if start.is_file():
+            found = [start] if start.name.endswith(DRAWINGS) else []
+        else:
+            found = []
+            for folder, folders, names in os.walk(start):
+                folders[:] = sorted(f for f in folders if f not in SKIP and not f.startswith("."))
+                found += [Path(folder, name) for name in sorted(names) if name.endswith(DRAWINGS) and Path(folder, name).is_file()]
+        images = [p.with_suffix(".svg") for p in found if p.stem != "graph" and p.with_suffix(".svg").is_file()]
+        top = start.parent if start.is_file() else start
+        return {p.relative_to(top).as_posix(): p.read_text("utf-8-sig", "replace") for p in dict.fromkeys([*found, *images])}
+
+    def folder_of(self, start: str, name: str) -> str:
+        """The folder of a file that drawings() found."""
+        place = Path(start)
+        return str(((place.parent if place.is_file() else place) / name).parent)
 
     def repository(self, folder: str) -> tuple[str, bool]:
         """The top folder of the git repository around this folder, and whether it already has a commit."""

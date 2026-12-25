@@ -70,6 +70,15 @@ class Gate(unittest.TestCase):
         write(self.folder, {V + "plan.puml": "x", V + "plan.svg": "x"})
         self.assertEqual(self.gate(), (0, "", ""))
 
+    def test_a_plan_that_breaks_a_rule_stops_the_commit(self):
+        write(self.folder, {"patternlint.toml": 'pattern = "dfa-dag"\n', V + "plan.svg": "x",
+                            V + "plan.puml": "@startuml\n[a] --> [b]\n[b] --> [c]\n[a] --> [c]\n@enduml\n"})
+        code, _, err = self.gate()
+        self.assertEqual(code, 2)
+        self.assertIn("git commit stopped: a goes straight to c, but b already leads there", err)
+        write(self.folder, {V + "plan.puml": "@startuml\n[a] --> [b]\n[b] --> [c]\n@enduml\n"})
+        self.assertEqual(self.gate(), (0, "", ""))
+
     def test_old_repository_is_left_alone(self):
         write(self.folder, {".git/refs/heads/feature/one": "abc\n", "main.py": "", "sub/a.py": ""})
         self.assertEqual(self.gate(), (0, "", ""))

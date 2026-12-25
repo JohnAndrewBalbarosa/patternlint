@@ -42,7 +42,7 @@ def broken_rule(a: Place, b: Place) -> tuple[str, str] | None:
     return None
 
 
-def check_arrows(project: GatewayProject) -> list[Finding]:
+def check_gateway_arrows(project: GatewayProject) -> list[Finding]:
     found = {}
     for unit in project.units:
         for item in unit.imports:

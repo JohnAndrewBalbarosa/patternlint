@@ -36,7 +36,7 @@ async function all(){const bad=new Set(),ids=new Set(RULES.map(r=>r.id));let cli
  for(let m=1;m<7;m++)for(let n=1;n<7;n++){$("mR").value=m;$("nR").value=n;$("mR").oninput();if(m*n!==document.querySelectorAll('#k path[data-b^="b0"]').length)bad.add(`wrong arrows ${m}x${n}`)}check("sliders 6x6");
  press1($("gateBtns").children[1],"gate");for(const m of [0,MARGIN,MARGIN+1,15]){$("late").value=m;$("late").oninput();check("late "+m);if(!!document.querySelector("#gate .nd.bad")!==(m>MARGIN))bad.add("gate slider is wrong at "+m)}
  $("q").value="thread";filterRules();const hit=document.querySelectorAll("#rules details:not([hidden])").length;$("q").value="zzzz";filterRules();if(!hit||document.querySelectorAll("#rules details:not([hidden])").length)bad.add("search is wrong");
- for(const m of document.body.innerHTML.matchAll(/\b(?:cg|dag|common)\/[a-z]+(?:-[a-z]+)*\b/g))if(!ids.has(m[0]))bad.add("text names unknown rule "+m[0]);
+ for(const m of document.body.innerHTML.matchAll(/\b(?:cg|dag|common|uml)\/[a-z]+(?:-[a-z]+)*\b/g))if(!ids.has(m[0]))bad.add("text names unknown rule "+m[0]);
  const seen=new Set();document.querySelectorAll("[id]").forEach(e=>{if(seen.has(e.id))bad.add("same id twice "+e.id);seen.add(e.id)});
  if(document.documentElement.scrollWidth>innerWidth)bad.add("page scrolls sideways at "+innerWidth);
  return{clicks,states,width:innerWidth,rules:ids.size,"crossings no order can avoid":[...look.known],problems:[...errors,...bad]}}
